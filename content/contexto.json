@@ -1,0 +1,38 @@
+{
+  "tamanhoTime": [
+    { "id": "ate-3", "rotulo": "Até 3 pessoas" },
+    { "id": "4-6", "rotulo": "4 a 6 pessoas" },
+    { "id": "7-10", "rotulo": "7 a 10 pessoas" },
+    { "id": "mais-10", "rotulo": "Mais de 10 pessoas" }
+  ],
+  "senioridade": [
+    { "id": "junior", "rotulo": "Mais júnior" },
+    { "id": "misto", "rotulo": "Misturado" },
+    { "id": "senior", "rotulo": "Mais sênior" }
+  ],
+  "modalidade": [
+    { "id": "presencial", "rotulo": "Presencial" },
+    { "id": "hibrido", "rotulo": "Híbrido" },
+    { "id": "remoto", "rotulo": "Remoto" }
+  ],
+  "agentesIA": [
+    { "id": "nao", "rotulo": "Não" },
+    { "id": "comecando", "rotulo": "Estamos começando" },
+    { "id": "sim", "rotulo": "Sim, no dia a dia" }
+  ],
+  "medos": [
+    { "id": "relevancia", "rotulo": "Perder a relevância técnica" },
+    { "id": "conversas", "rotulo": "Ter conversas difíceis" },
+    { "id": "chefe", "rotulo": "Virar \"chefe\" e me afastar do time" },
+    { "id": "prazo", "rotulo": "Não dar conta das entregas" }
+  ],
+  "desafios": [
+    { "id": "feedback", "rotulo": "Dar feedback" },
+    { "id": "delegar", "rotulo": "Delegar sem largar" },
+    { "id": "conflito", "rotulo": "Conflito dentro do time" },
+    { "id": "performance", "rotulo": "Alguém com baixa performance" },
+    { "id": "stakeholders", "rotulo": "Lidar com stakeholders" },
+    { "id": "tempo", "rotulo": "Organizar o meu tempo" },
+    { "id": "remoto", "rotulo": "Time remoto ou híbrido" }
+  ]
+}

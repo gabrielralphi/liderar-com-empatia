@@ -1,0 +1,18 @@
+{
+  "escala": ["Quase nunca", "Raramente", "Às vezes", "Com frequência", "Quase sempre"],
+  "instrucao": "Pense nas últimas 4 semanas de trabalho. Responda pelo que você faz, não pelo que gostaria de fazer. Ninguém além de você vê estas respostas.",
+  "perguntas": [
+    { "id": "esc-1", "competencia": "escuta", "afirmacao": "Em 1:1s, deixo a pessoa terminar o raciocínio antes de propor uma solução.", "invertida": false },
+    { "id": "esc-2", "competencia": "escuta", "afirmacao": "Em reuniões, me pego pensando na minha resposta enquanto a outra pessoa ainda está falando.", "invertida": true },
+    { "id": "fbk-1", "competencia": "feedback", "afirmacao": "Quando algo no trabalho de alguém me incomoda, falo com a pessoa em até uma semana.", "invertida": false },
+    { "id": "fbk-2", "competencia": "feedback", "afirmacao": "Meus elogios citam um comportamento específico e o impacto dele, e não só \"bom trabalho\".", "invertida": false },
+    { "id": "del-1", "competencia": "delegacao", "afirmacao": "Quando um PR ou uma tarefa trava, acabo resolvendo eu mesmo porque é mais rápido.", "invertida": true },
+    { "id": "del-2", "competencia": "delegacao", "afirmacao": "Ao passar uma tarefa, explico o porquê e o resultado esperado e deixo o como com a pessoa.", "invertida": false },
+    { "id": "con-1", "competencia": "conflito", "afirmacao": "Adio conversas difíceis esperando que a situação se resolva sozinha.", "invertida": true },
+    { "id": "con-2", "competencia": "conflito", "afirmacao": "Quando duas pessoas do time se desentendem num code review, ajudo a separar a discussão técnica da pessoal.", "invertida": false },
+    { "id": "seg-1", "competencia": "seguranca", "afirmacao": "Admito na frente do time quando errei ou quando não sei alguma coisa.", "invertida": false },
+    { "id": "seg-2", "competencia": "seguranca", "afirmacao": "Depois de um incidente, minhas perguntas são sobre como aconteceu, e não sobre quem fez.", "invertida": false },
+    { "id": "ene-1", "competencia": "energia", "afirmacao": "Percebo quando o meu humor está afetando o clima do time e ajusto a forma como me comporto.", "invertida": false },
+    { "id": "ene-2", "competencia": "energia", "afirmacao": "Termino a semana sem energia para pensar no que é importante, só no que é urgente.", "invertida": true }
+  ]
+}

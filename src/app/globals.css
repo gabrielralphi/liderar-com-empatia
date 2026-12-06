@@ -1,26 +1,167 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
 
+/*
+ * Design tokens do Liderar com Empatia.
+ * Todas as cores de texto passam de 4,5:1 sobre o fundo e a superfície (WCAG 2.1 AA).
+ * Erro nunca é vermelho: uma escolha ruim aparece em âmbar, como "tentador, mas…".
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fundo: #fbf7f2; /* areia */
+  --superficie: #ffffff;
+  --superficie-2: #f4ede4;
+  --borda: #e6dace;
+  --borda-forte: #94826f;
+  --texto: #2a211c; /* tinta */
+  --texto-suave: #6b5d52;
+  --primaria: #a8471f; /* argila: ação principal */
+  --primaria-hover: #8f3b18;
+  --primaria-contraste: #ffffff;
+  --primaria-suave: #f6e3d9;
+  --apoio: #2e6b5e; /* sálvia: acerto, calma, diário */
+  --apoio-suave: #e0eee9;
+  --atencao: #8a5a00; /* âmbar: escolha mista ou ruim */
+  --atencao-suave: #f7ebd2;
+  --foco: #a8471f;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root[data-theme="escuro"] {
+  --fundo: #1c1714;
+  --superficie: #26201b;
+  --superficie-2: #2f2822;
+  --borda: #3d342d;
+  --borda-forte: #7d6c5e;
+  --texto: #f3ece4;
+  --texto-suave: #b3a79c;
+  --primaria: #ee9a70;
+  --primaria-hover: #f4b08e;
+  --primaria-contraste: #1c1714;
+  --primaria-suave: #4a2c1f;
+  --apoio: #86c7b5;
+  --apoio-suave: #1f3631;
+  --atencao: #e8b45a;
+  --atencao-suave: #3f3018;
+  --foco: #ee9a70;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="claro"]) {
+    --fundo: #1c1714;
+    --superficie: #26201b;
+    --superficie-2: #2f2822;
+    --borda: #3d342d;
+    --borda-forte: #7d6c5e;
+    --texto: #f3ece4;
+    --texto-suave: #b3a79c;
+    --primaria: #ee9a70;
+    --primaria-hover: #f4b08e;
+    --primaria-contraste: #1c1714;
+    --primaria-suave: #4a2c1f;
+    --apoio: #86c7b5;
+    --apoio-suave: #1f3631;
+    --atencao: #e8b45a;
+    --atencao-suave: #3f3018;
+    --foco: #ee9a70;
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-borda: var(--borda);
+  --color-borda-forte: var(--borda-forte);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-primaria: var(--primaria);
+  --color-primaria-hover: var(--primaria-hover);
+  --color-primaria-contraste: var(--primaria-contraste);
+  --color-primaria-suave: var(--primaria-suave);
+  --color-apoio: var(--apoio);
+  --color-apoio-suave: var(--apoio-suave);
+  --color-atencao: var(--atencao);
+  --color-atencao-suave: var(--atencao-suave);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  /* Escala tipográfica: 14, 16, 18, 22, 28, 36 */
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --ease-suave: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--primaria-suave);
+}
+
+/* Entrada suave de telas e feedbacks */
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animar-entrada {
+  animation: surgir 220ms var(--ease-suave) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

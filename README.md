@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Liderar com Empatia
 
-## Getting Started
+Curso interativo para novos líderes de tecnologia. Next.js (App Router) + TypeScript + Tailwind CSS, conteúdo em `/content`, dados do aluno no navegador (IndexedDB).
 
-First, run the development server:
+## Rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm test           # testes unitários (Vitest)
+npm run build      # build de produção (também valida todo o conteúdo)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Onde fica cada coisa
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Pasta | O que tem |
+| --- | --- |
+| `content/` | Conteúdo editável: diagnóstico, competências, módulos, opções de contexto e cenários (`content/cenarios/*.json`). Edite aqui sem mexer em componentes. |
+| `src/lib/content/schema.ts` | Formato de cada arquivo de conteúdo. Um JSON fora do formato, ou um cenário com escolha apontando para nó inexistente, quebra o build com mensagem clara. |
+| `src/lib/cenario.ts` | Motor de cenário ramificado: soma os efeitos (time, resultado, confiança) e escolhe o final pelas `endingRules`. |
+| `src/lib/diagnostico.ts`, `src/lib/trilha.ts` | Notas do radar (0 a 100) e trilha recomendada. |
+| `src/lib/storage/` | Camada de persistência. `Repositorio` é a interface; `RepositorioIndexedDB` é a implementação da v1. Para um backend, escreva outra implementação. |
+| `src/components/ui/` | Design system (botão, card, alternativa, feedback, radar, formulários). Veja tudo em `/design`. |
+| `src/app/comecar/` | Onboarding em 6 passos. |
+| `src/app/(app)/` | Área principal: Hoje, Trilha, Biblioteca, Diário, Progresso, Configurações. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estado
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Fase 1 concluída: estrutura, design system, persistência e onboarding completo. Próxima: motor de lições e quiz, com os Módulos 1 e 5.
