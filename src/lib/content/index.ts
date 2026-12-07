@@ -32,11 +32,15 @@ import m6Json from "@content/modulos/m6.json";
 import cenarioM6Json from "@content/cenarios/m6-cenario-incidente-sexta.json";
 import m7Json from "@content/modulos/m7.json";
 import cenarioM7Json from "@content/cenarios/m7-cenario-migracao-leticia.json";
+import m8Json from "@content/modulos/m8.json";
+import cenarioM8Json from "@content/cenarios/m8-cenario-tres-sprints.json";
+import m9Json from "@content/modulos/m9.json";
+import cenarioM9Json from "@content/cenarios/m9-cenario-thiago-limite.json";
 import { ConteudoModulo } from "./schema";
 
 // Para incluir um módulo novo: importe os dois JSON acima e acrescente nas listas abaixo.
-const cenariosJson = [cenarioM1Json, cenarioM2Json, cenarioM3Json, cenarioM5Json, cenarioM4Json, cenarioM6Json, cenarioM7Json];
-const conteudosJson = [m1Json, m2Json, m3Json, m5Json, m4Json, m6Json, m7Json];
+const cenariosJson = [cenarioM1Json, cenarioM2Json, cenarioM3Json, cenarioM5Json, cenarioM4Json, cenarioM6Json, cenarioM7Json, cenarioM8Json, cenarioM9Json];
+const conteudosJson = [m1Json, m2Json, m3Json, m5Json, m4Json, m6Json, m7Json, m8Json, m9Json];
 
 export const cenarios: Record<string, Cenario> = Object.fromEntries(
   [cenarioOnboarding, ...cenariosJson.map((c) => Cenario.parse(c))].map((c) => [c.id, c]),

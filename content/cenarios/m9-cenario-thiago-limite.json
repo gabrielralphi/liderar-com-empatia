@@ -1,0 +1,368 @@
+{
+  "id": "m9-cenario-thiago-limite",
+  "moduleId": "m9",
+  "kind": "branching-scenario",
+  "title": "O Thiago no limite",
+  "subtitle": "O melhor SRE do time, entregas impecáveis e sinais que ninguém quer ver",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "energia",
+    "feedback",
+    "escuta"
+  ],
+  "techniques": [
+    "burnout-maslach",
+    "pdi",
+    "carreira-em-y",
+    "reconhecimento"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "thiago",
+      "name": "Thiago",
+      "role": "SRE do time."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena, 2 anos de casa."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-esgotado",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "carga",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "carga"
+          }
+        ]
+      },
+      "why": "Você respondeu ao cansaço com mais carga ou com reconhecimento pelo excesso."
+    },
+    {
+      "ending": "fim-crescimento",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 5
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 5
+            }
+          }
+        ]
+      },
+      "why": "Você percebeu os sinais, mexeu na carga, deu um caminho e defendeu o Thiago com evidências."
+    },
+    {
+      "ending": "fim-saida",
+      "when": "default",
+      "why": "Em algum momento a conversa demorou, foi dispensada ou virou só uma questão de salário."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Terça-feira",
+      "narrative": [
+        "O Thiago é o SRE mais competente que você já viu. Nos últimos dois meses, ele segurou três incidentes grandes, quase sempre de madrugada.",
+        "Nas últimas semanas, você reparou: ele recusou o convite para palestrar no meetup interno, coisa que adorava. Na retro, disse: \"Pra que mexer no alerta, se vai quebrar de novo?\" E há commits dele às 3h quase todo dia.",
+        "As entregas dele continuam impecáveis."
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Nada por enquanto. As entregas estão ótimas, e o Thiago sempre foi assim, intenso.",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Entrega boa não é sinal de que está tudo bem",
+            "body": "Quem está no limite costuma manter a entrega até o último momento. Os sinais estão lá: cinismo, recusa do que gostava, madrugadas. Você escolheu não olhar."
+          },
+          "next": "n2",
+          "tags": [
+            "ignorou"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Oferecer a ele a liderança técnica do novo projeto de multi-região. Um desafio grande pode reacender a motivação.",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Mais carga para quem já está no limite",
+            "body": "A intenção é boa: maestria motiva. Mas o problema do Thiago parece ser excesso, e não falta de desafio. Ele aceita, porque sempre aceita."
+          },
+          "next": "n2",
+          "tags": [
+            "carga"
+          ]
+        },
+        {
+          "id": "n1-c",
+          "text": "No 1:1, descrever o que você reparou (as madrugadas, o meetup, o comentário na retro), sem diagnosticar, e perguntar como ele está.",
+          "effects": {
+            "time": 2,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Sinais, não diagnóstico",
+            "body": "Ele fica um tempo calado. Depois diz: \"Estou cansado de um jeito que eu nunca fiquei. E, sinceramente, tenho pensado em sair.\""
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-d",
+          "text": "Elogiar o Thiago no canal do time pelos incidentes que ele resolveu.",
+          "effects": {
+            "time": 0,
+            "resultado": 0,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Reconhecimento ajuda, mas não chega na causa",
+            "body": "Ele agradece com um emoji. O reconhecimento é merecido, mas também reforça a ideia de que o valor dele está em segurar incidentes de madrugada."
+          },
+          "next": "n2",
+          "tags": [
+            "carga"
+          ]
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "Algumas semanas depois, no 1:1",
+      "narrative": [
+        "Em algum momento, a conversa chega lá. O Thiago conta: o on-call está pesado demais, ele é o único que conhece a infra do Pix, e não dorme direito há semanas.",
+        "E diz uma coisa que você não sabia: \"Eu queria ir para a trilha de staff. Mas nunca ninguém falou disso comigo, e eu também não perguntei. Recebi uma proposta de outra empresa.\""
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "\"Não vai embora! Vou falar com o Paulo agora sobre um aumento para você cobrir a proposta.\"",
+          "effects": {
+            "time": 0,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Contraproposta resolve o sintoma",
+            "body": "O aumento pode até vir. Mas o problema que ele descreveu (on-call, cansaço, falta de caminho) continua igual. Pesquisas sobre contrapropostas mostram que muita gente sai alguns meses depois de aceitar."
+          },
+          "next": "n3",
+          "tags": [
+            "atalho"
+          ]
+        },
+        {
+          "id": "n2-b",
+          "text": "Agradecer a confiança e combinar três coisas: tirar o Thiago do on-call por um mês, com a Letícia e o Bruno aprendendo a infra do Pix com ele de dia; montar juntos um PDI para staff; e levar ao Paulo o caso dele para a trilha técnica. E mencionar o programa de apoio da empresa, se ele quiser.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Carga, caminho e apoio",
+            "body": "Você mexeu no que causou o cansaço (carga e dependência de uma pessoa só), deu um caminho para o que ele quer e deixou a porta aberta para apoio. Ele diz: \"Me dá um mês para pensar na proposta.\""
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2-c",
+          "text": "\"Todo mundo está cansado, Thiago. É uma fase difícil para o time inteiro.\"",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Normalizar é dispensar",
+            "body": "Pode até ser verdade, mas ele ouviu: \"o seu cansaço não é especial, aguenta\". A conversa sobre staff nem chega a acontecer."
+          },
+          "next": "n3",
+          "tags": [
+            "ignorou"
+          ]
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Dois meses depois",
+      "narrative": [
+        "O ciclo de promoções está chegando, e o Paulo pediu uma lista curta de indicações do seu time."
+      ],
+      "prompt": "Como você trata o caso do Thiago?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "Indicar o Thiago para staff, com um documento dos últimos meses: os incidentes, o conhecimento que ele passou para a Letícia e o Bruno, e o PDI em andamento. E contar a ele que fez a indicação.",
+          "effects": {
+            "time": 2,
+            "resultado": 2,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Reconhecimento que vira carreira",
+            "body": "O documento mostra impacto, e não só esforço. O Thiago sabe que você defendeu o caso dele, mesmo sem garantia do resultado."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-b",
+          "text": "Indicar o Thiago só pelos incidentes que ele segurou.",
+          "effects": {
+            "time": 0,
+            "resultado": 1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "O critério errado",
+            "body": "A indicação reforça a imagem dele como o herói das madrugadas, e não como alguém que multiplica conhecimento. E, se for promovido assim, a mensagem para o time é: aguente o on-call sozinho."
+          },
+          "next": null,
+          "tags": [
+            "carga"
+          ]
+        },
+        {
+          "id": "n3-c",
+          "text": "Não indicar ninguém neste ciclo. Ainda é cedo para o Thiago.",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "O silêncio pesa",
+            "body": "Pode até ser cedo, mas você não explicou isso a ele, nem disse o que falta. Para quem estava com uma proposta na mão, \"ninguém falou nada\" é uma resposta."
+          },
+          "next": null,
+          "tags": [
+            "ignorou"
+          ]
+        }
+      ]
+    },
+    "fim-crescimento": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: o Thiago fica, e cresce",
+      "when": "Seis meses depois",
+      "narrative": [
+        "O Thiago recusou a proposta. Foi promovido a staff no ciclo seguinte e está desenhando o on-call de três times.",
+        "A Letícia e o Bruno seguram a infra do Pix sozinhos. O Thiago voltou a palestrar no meetup, sobre como deixar de ser o único que sabe."
+      ],
+      "lesson": "Você percebeu os sinais, perguntou sem diagnosticar, mexeu na carga, deu um caminho e defendeu a pessoa com evidências.",
+      "takeaways": [
+        "Entrega boa não é sinal de que está tudo bem.",
+        "Para burnout, mexa na carga e no controle, e não só na motivação.",
+        "Carreira é uma conversa contínua, e não um formulário no fim do ano."
+      ],
+      "relatedLessons": [
+        "m9-l2",
+        "m9-l3",
+        "m9-l4",
+        "m9-l5"
+      ]
+    },
+    "fim-esgotado": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o herói esgotado",
+      "when": "Seis meses depois",
+      "narrative": [
+        "O Thiago aceitou tudo: o projeto de multi-região, o reconhecimento, a promoção pelo heroísmo. Continuou sendo o único que conhecia o Pix.",
+        "Em março, ele tirou licença médica por burnout. O time ficou três semanas sem conseguir fazer deploy no Pix."
+      ],
+      "lesson": "Você respondeu ao cansaço com mais desafio e mais reconhecimento pelo excesso. A carga, que era a causa, nunca diminuiu.",
+      "takeaways": [
+        "Desafio motiva quem tem energia sobrando, e não quem está no limite.",
+        "Reconhecer o heroísmo ensina o time a ser herói.",
+        "Um time que depende de uma pessoa só tem um risco, e essa pessoa tem um problema."
+      ],
+      "relatedLessons": [
+        "m9-l4",
+        "m9-l5"
+      ]
+    },
+    "fim-saida": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a saída",
+      "when": "Seis meses depois",
+      "narrative": [
+        "O Thiago aceitou a outra proposta, como staff engineer. Na conversa de saída, disse: \"Eu teria ficado se alguém tivesse conversado comigo sobre carreira.\"",
+        "Ninguém mais no time conhecia a infra do Pix."
+      ],
+      "lesson": "Os sinais estavam lá, e a conversa demorou ou ficou no lugar errado. Uma contraproposta ou um \"todo mundo está cansado\" não respondem ao que ele precisava.",
+      "takeaways": [
+        "Contraproposta resolve o salário, e não o motivo.",
+        "Quem para de se importar está avisando.",
+        "A saída-surpresa quase nunca é surpresa: é uma conversa que não aconteceu."
+      ],
+      "relatedLessons": [
+        "m9-l1",
+        "m9-l4",
+        "m9-l5"
+      ]
+    }
+  }
+}

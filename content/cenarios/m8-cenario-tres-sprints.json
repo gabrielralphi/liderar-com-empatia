@@ -1,0 +1,365 @@
+{
+  "id": "m8-cenario-tres-sprints",
+  "moduleId": "m8",
+  "kind": "branching-scenario",
+  "title": "Três sprints abaixo",
+  "subtitle": "A pessoa mais confiável do time entregando abaixo, e um motivo que ninguém sabe",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "conflito",
+    "feedback",
+    "escuta"
+  ],
+  "techniques": [
+    "conversas-cruciais",
+    "state",
+    "baixa-performance"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "renata",
+      "name": "Renata",
+      "role": "QA sênior do time."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena, 2 anos de casa."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-dureza",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "dureza",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "dureza"
+          }
+        ]
+      },
+      "why": "Você cobrou sem cuidado mais de uma vez, ou na decisão final."
+    },
+    {
+      "ending": "fim-cuidado",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 5
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 5
+            }
+          }
+        ]
+      },
+      "why": "Você investigou, acolheu com clareza e defendeu a Renata com um plano."
+    },
+    {
+      "ending": "fim-indefinicao",
+      "when": "default",
+      "why": "Em algum momento você adiou ou deixou tudo vago, e a cobrança veio depois, de surpresa."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Segunda-feira",
+      "narrative": [
+        "Pela terceira sprint seguida, os testes de regressão da Renata chegaram com dias de atraso. Na última, um bug passou para produção.",
+        "A Renata sempre foi a pessoa mais confiável do time. Nas dailies, ela anda calada e com a câmera desligada.",
+        "O Bruno comentou no canal, meio de brincadeira: \"QA virou gargalo, hein\"."
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Esperar mais uma sprint. Ela sempre foi ótima, deve ser uma fase.",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Uma sprint a mais de silêncio",
+            "body": "Pode ser uma fase, mas ninguém sabe qual. O bug em produção já aconteceu, o comentário do Bruno já circulou, e a Renata continua sem saber que você percebeu."
+          },
+          "next": "n2",
+          "tags": [
+            "adiou"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Comentar na daily: \"Renata, a regressão precisa voltar a sair no prazo, combinado?\"",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Cobrança pública, causa desconhecida",
+            "body": "Na frente do time, logo depois do comentário do Bruno. Ela responde \"combinado\" com a voz baixa. Você cobrou um resultado sem saber o que está acontecendo."
+          },
+          "next": "n2",
+          "tags": [
+            "dureza"
+          ]
+        },
+        {
+          "id": "n1-c",
+          "text": "No 1:1, usar o STATE: os fatos das três sprints, a sua hipótese com dúvida (\"fiquei pensando se está tudo bem\") e perguntar como ela está vendo isso.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Fatos, hipótese e pergunta",
+            "body": "Ela fica em silêncio por alguns segundos. Depois conta: a mãe teve um AVC há cinco semanas e foi morar com ela. Ela está dormindo pouco e não quis \"trazer problema pessoal para o trabalho\"."
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-d",
+          "text": "Falar com o RH antes, para saber como registrar um problema de desempenho.",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "O processo antes da pessoa",
+            "body": "O RH explica o processo. Mas você ainda não falou com a Renata, e já começou a tratar o caso como um problema de desempenho, sem saber a causa."
+          },
+          "next": "n2",
+          "tags": [
+            "dureza"
+          ]
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "No 1:1 com a Renata",
+      "narrative": [
+        "Em algum momento, a conversa chega onde precisava: a mãe da Renata teve um AVC, foi morar com ela, e há semanas ela divide o dia entre o trabalho, médicos e noites mal dormidas.",
+        "\"Eu sei que estou atrasando o time. Desculpa. Eu vou dar um jeito.\""
+      ],
+      "prompt": "O que você diz?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "\"Nossa, Renata, sinto muito. Tire o tempo que precisar e não se preocupe com nada aqui.\"",
+          "effects": {
+            "time": 0,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Acolhedor, e indefinido",
+            "body": "Ela agradece, aliviada. Mas o que é \"não se preocupar\"? Ela continua tentando entregar tudo, à noite, porque ninguém disse o que mudou de fato."
+          },
+          "next": "n3",
+          "tags": [
+            "indefinido"
+          ]
+        },
+        {
+          "id": "n2-b",
+          "text": "\"Sinto muito. Mas a gente tem uma release em três semanas e eu preciso que a regressão volte ao normal.\"",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Clareza sem cuidado",
+            "body": "A demanda é real. Mas veio logo depois de ela contar sobre a mãe. Ela ouve: \"o seu problema não importa aqui\". Vai entregar no prazo, às custas do sono, até não conseguir mais."
+          },
+          "next": "n3",
+          "tags": [
+            "dureza"
+          ]
+        },
+        {
+          "id": "n2-c",
+          "text": "\"Obrigado por me contar, sei que não é fácil. Não precisa pedir desculpa. Vamos combinar algo concreto por 4 semanas: a Letícia assume a regressão do fiscal, você fica com o checkout, e o seu horário fica flexível. A empresa tem um programa de apoio e licença para cuidar de familiar; quer que eu veja com o RH? No dia 30 a gente revisa juntos.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Cuidado com clareza",
+            "body": "Ela chora um pouco, e depois respira. Agora ela sabe exatamente o que se espera dela, por quanto tempo, e com que apoio. E sabe que vocês vão conversar de novo."
+          },
+          "next": "n3"
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Quatro semanas depois",
+      "narrative": [
+        "A situação da mãe da Renata estabilizou um pouco. As entregas melhoraram, mas ainda não voltaram ao nível de antes.",
+        "O Paulo te chama: \"Vi os números de QA do trimestre. Acho que é caso de colocar a Renata num plano de melhoria formal.\""
+      ],
+      "prompt": "O que você responde?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "\"Concordo. Vou preparar o plano.\"",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Formal antes de humano",
+            "body": "Um plano formal agora, depois do que ela contou e no meio da recuperação, vai soar como punição. E o Paulo nem sabe do contexto."
+          },
+          "next": null,
+          "tags": [
+            "dureza"
+          ]
+        },
+        {
+          "id": "n3-b",
+          "text": "Explicar ao Paulo o contexto, com a autorização da Renata, mostrar a evolução das últimas semanas e propor revisar juntos com ela no dia 30, com metas claras para as próximas 4 semanas. Se não melhorar, aí sim um plano formal.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Justo com a pessoa, claro com a liderança",
+            "body": "O Paulo não sabia de nada. Ele concorda em esperar a revisão. No dia 30, você e a Renata combinam metas concretas, e ela volta ao ritmo normal em seis semanas."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-c",
+          "text": "\"Ela está passando por um problema pessoal, Paulo. Vamos deixar quieto por enquanto.\"",
+          "effects": {
+            "time": 0,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Proteção sem plano",
+            "body": "O Paulo aceita, contrariado. Mas \"deixar quieto\" não tem data nem meta. Daqui a dois meses, ele vai trazer o assunto de novo, com menos paciência."
+          },
+          "next": null,
+          "tags": [
+            "indefinido"
+          ]
+        }
+      ]
+    },
+    "fim-cuidado": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: cuidado com clareza",
+      "when": "Três meses depois",
+      "narrative": [
+        "A Renata voltou ao ritmo de antes e propôs, sozinha, automatizar parte da regressão para depender menos de uma pessoa só.",
+        "Numa retro, ela comentou: \"Aqui dá para ser gente e profissional ao mesmo tempo\"."
+      ],
+      "lesson": "Você investigou antes de cobrar, acolheu sem deixar tudo indefinido e defendeu a Renata para cima com dados e um plano.",
+      "takeaways": [
+        "Antes de cobrar, descubra a causa.",
+        "Cuidado sem clareza deixa a pessoa sozinha; clareza sem cuidado a machuca.",
+        "Defender alguém para cima funciona melhor com contexto, dados e uma data."
+      ],
+      "relatedLessons": [
+        "m8-l3",
+        "m8-l5"
+      ]
+    },
+    "fim-dureza": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a dureza",
+      "when": "Três meses depois",
+      "narrative": [
+        "A Renata entregou tudo no prazo, dormindo quatro horas por noite. No mês seguinte, ela tirou licença médica por esgotamento.",
+        "Quando voltou, pediu transferência. O time perdeu a QA mais experiente da empresa."
+      ],
+      "lesson": "Você tratou como um problema de desempenho algo que era de contexto. A cobrança funcionou por um tempo, e depois quebrou a pessoa.",
+      "takeaways": [
+        "Cobrança sem causa conhecida trata todo mundo como se fosse falta de vontade.",
+        "Um plano formal no momento errado é lido como punição.",
+        "Quem é tratado com dureza na pior fase lembra disso para sempre."
+      ],
+      "relatedLessons": [
+        "m8-l1",
+        "m8-l5"
+      ]
+    },
+    "fim-indefinicao": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a indefinição",
+      "when": "Três meses depois",
+      "narrative": [
+        "Ninguém cobrou a Renata, mas ninguém combinou nada também. Ela continuou tentando dar conta de tudo, à noite.",
+        "O Paulo, sem contexto, colocou o caso no ciclo de avaliação. A Renata recebeu uma nota baixa sem ter ouvido antes que havia um problema."
+      ],
+      "lesson": "Você quis cuidar, mas deixou tudo vago: sem ajuste concreto, sem data, sem conversa com a liderança. A cobrança veio de qualquer jeito, só que de surpresa.",
+      "takeaways": [
+        "\"Não se preocupe\" não é um plano.",
+        "Empatia ruinosa também acontece em conversas sobre desempenho.",
+        "Uma avaliação nunca deve ser a primeira vez que a pessoa ouve sobre um problema."
+      ],
+      "relatedLessons": [
+        "m8-l3",
+        "m8-l5"
+      ]
+    }
+  }
+}
