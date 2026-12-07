@@ -9,9 +9,9 @@ export default function Trilha() {
       <h1 className="text-3xl">Sua trilha</h1>
       <p className="mt-2 text-texto-suave">
         12 módulos na ordem sugerida pelo seu diagnóstico. Cada um abre com uma situação real e termina com uma missão para o
-        seu time. As lições chegam a partir da Fase 2.
+        seu time.
       </p>
-      <ListaTrilha trilha={lider.perfil?.trilha ?? []} className="mt-6" />
+      <ListaTrilha trilha={lider.perfil?.trilha ?? []} className="mt-6" links />
     </div>
   );
 }

@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { Flame, Lock } from "lucide-react";
 import { useLider } from "@/components/app/lider-provider";
-import { EmBreve } from "@/components/app/em-breve";
 import { Card, Rotulo } from "@/components/ui/card";
 import { RadarLideranca } from "@/components/ui/radar";
-import { modulos } from "@/lib/content";
+import { Button } from "@/components/ui/button";
+import { conteudos, modulos } from "@/lib/content";
+import { progressoModulo, proximaLicao } from "@/lib/progresso";
 import { dataReaberturaCarta } from "@/lib/onboarding";
 import { sequenciaAtual } from "@/lib/sequencia";
 
@@ -16,7 +17,12 @@ function saudacao() {
 
 export default function Hoje() {
   const lider = useLider();
-  const proximo = modulos.find((m) => m.id === lider.perfil?.trilha?.[0]?.moduloId) ?? modulos[0];
+  // Primeiro módulo da trilha que já tem conteúdo e ainda não foi concluído.
+  const ordem = lider.perfil?.trilha?.map((t) => t.moduloId) ?? modulos.map((m) => m.id);
+  const proximoId = ordem.find((id) => conteudos[id] && progressoModulo(conteudos[id], lider.progresso, lider.missoes) < 1);
+  const proximo = modulos.find((m) => m.id === proximoId);
+  const licao = proximo ? proximaLicao(conteudos[proximo.id], lider.progresso, lider.missoes) : null;
+  const missaoAberta = lider.missoes.find((m) => m.status !== "feita");
   const inicio = lider.diagnosticos.find((d) => d.momento === "inicio");
   const seq = sequenciaAtual(lider.diasAtivos);
   const reabre = dataReaberturaCarta(lider.perfil!.iniciadoEm).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
@@ -30,17 +36,25 @@ export default function Hoje() {
 
       <Card>
         <Rotulo>Próximo passo</Rotulo>
-        <p className="mt-2 font-serif text-2xl font-semibold">
-          Módulo {proximo.numero} · {proximo.titulo}
-        </p>
-        <p className="mt-1 text-texto-suave">{proximo.promessa}</p>
-        <p className="mt-4 text-sm text-texto-suave">
-          As lições começam a ser liberadas na Fase 2. Enquanto isso, a sua trilha completa está em{" "}
-          <Link href="/trilha" className="font-medium text-primaria underline underline-offset-4">
-            Trilha
-          </Link>
-          .
-        </p>
+        {proximo && licao ? (
+          <>
+            <p className="mt-2 font-serif text-2xl font-semibold">{licao.titulo}</p>
+            <p className="mt-1 text-texto-suave">
+              Módulo {proximo.numero} · {proximo.titulo} · {licao.duracaoMin} min
+            </p>
+            <Button asChild className="mt-4">
+              <Link href={`/trilha/${proximo.id}/${licao.id}`}>Continuar</Link>
+            </Button>
+          </>
+        ) : (
+          <p className="mt-2 text-texto-suave">
+            Você fez tudo o que já está disponível. Os próximos módulos chegam em breve; veja a{" "}
+            <Link href="/trilha" className="font-medium text-primaria underline underline-offset-4">
+              Trilha
+            </Link>
+            .
+          </p>
+        )}
       </Card>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -62,7 +76,21 @@ export default function Hoje() {
         </Card>
       </div>
 
-      <EmBreve fase={3} titulo="Missão da semana" texto="Cada módulo termina com uma ação real para fazer no seu time. Ela vai aparecer aqui, com um espaço para anotar o que você aprendeu." />
+      {missaoAberta ? (
+        <Card className="border-primaria/40">
+          <Rotulo>Missão da semana</Rotulo>
+          <p className="mt-2 font-serif text-xl font-semibold">
+            {conteudos[missaoAberta.moduloId]?.licoes.find((l) => l.id === missaoAberta.missaoId)?.titulo}
+          </p>
+          <p className="mt-1 text-sm text-texto-suave">
+            {missaoAberta.passos.filter(Boolean).length} de {missaoAberta.passos.length} passos
+            {missaoAberta.status === "adiada" && " · adiada uma vez"}
+          </p>
+          <Button asChild variant="secundaria" className="mt-4">
+            <Link href={`/trilha/${missaoAberta.moduloId}/${missaoAberta.missaoId}`}>Abrir a missão</Link>
+          </Button>
+        </Card>
+      ) : null}
 
       {inicio && (
         <Card>

@@ -5,7 +5,10 @@ import {
   type EntradaDiario,
   type Perfil,
   type Preferencias,
+  type ProgressoLicao,
+  type RespostaQuestao,
   type ResultadoDiagnostico,
+  type StatusMissao,
   type TentativaCenario,
 } from "@/lib/storage";
 import { diaLocal } from "@/lib/utils";
@@ -18,6 +21,9 @@ type Estado = {
   diario: EntradaDiario[];
   diasAtivos: string[];
   preferencias: Preferencias;
+  progresso: ProgressoLicao[];
+  respostas: RespostaQuestao[];
+  missoes: StatusMissao[];
 };
 
 type Acoes = {
@@ -27,6 +33,9 @@ type Acoes = {
   salvarTentativa: (t: TentativaCenario) => Promise<void>;
   salvarEntrada: (e: EntradaDiario) => Promise<void>;
   salvarPreferencias: (p: Preferencias) => Promise<void>;
+  salvarProgresso: (p: ProgressoLicao) => Promise<void>;
+  salvarResposta: (r: RespostaQuestao) => Promise<void>;
+  salvarMissao: (m: StatusMissao) => Promise<void>;
   recarregar: () => Promise<void>;
 };
 
@@ -40,6 +49,9 @@ const vazio: Estado = {
   diario: [],
   diasAtivos: [],
   preferencias: { tema: "sistema" },
+  progresso: [],
+  respostas: [],
+  missoes: [],
 };
 
 export function aplicarTema(tema: Preferencias["tema"]) {
@@ -56,15 +68,18 @@ export function LiderProvider({ children }: { children: React.ReactNode }) {
 
   const recarregar = useCallback(async () => {
     const repo = repositorio();
-    const [perfil, diagnosticos, tentativas, diario, diasAtivos, preferencias] = await Promise.all([
+    const [perfil, diagnosticos, tentativas, diario, diasAtivos, preferencias, progresso, respostas, missoes] = await Promise.all([
       repo.obterPerfil(),
       repo.listarDiagnosticos(),
       repo.listarTentativas(),
       repo.listarDiario(),
       repo.listarDiasAtivos(),
       repo.obterPreferencias(),
+      repo.listarProgresso(),
+      repo.listarRespostas(),
+      repo.listarMissoes(),
     ]);
-    setEstado({ carregado: true, perfil, diagnosticos, tentativas, diario, diasAtivos, preferencias });
+    setEstado({ carregado: true, perfil, diagnosticos, tentativas, diario, diasAtivos, preferencias, progresso, respostas, missoes });
   }, []);
 
   useEffect(() => {
@@ -108,6 +123,18 @@ export function LiderProvider({ children }: { children: React.ReactNode }) {
       salvarEntrada: async (en) => {
         await repositorio().salvarEntrada(en);
         setEstado((e) => ({ ...e, diario: [en, ...e.diario.filter((x) => x.id !== en.id)] }));
+      },
+      salvarProgresso: async (p) => {
+        setEstado((e) => ({ ...e, progresso: [...e.progresso.filter((x) => x.licaoId !== p.licaoId), p] }));
+        await repositorio().salvarProgresso(p);
+      },
+      salvarResposta: async (r) => {
+        setEstado((e) => ({ ...e, respostas: [...e.respostas.filter((x) => x.id !== r.id), r] }));
+        await repositorio().salvarResposta(r);
+      },
+      salvarMissao: async (m) => {
+        setEstado((e) => ({ ...e, missoes: [...e.missoes.filter((x) => x.missaoId !== m.missaoId), m] }));
+        await repositorio().salvarMissao(m);
       },
       salvarPreferencias: async (p) => {
         // A interface muda na hora; o IndexedDB grava em seguida.

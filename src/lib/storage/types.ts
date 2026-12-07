@@ -1,7 +1,7 @@
 import type { CompetenciaId } from "../content/schema";
 import type { Caminho } from "../cenario";
 
-export const VERSAO_ESQUEMA = 1;
+export const VERSAO_ESQUEMA = 2;
 
 export type Perfil = {
   tamanhoTime?: string;
@@ -43,6 +43,35 @@ export type EntradaDiario = {
   editadaEm: string;
 };
 
+export type ProgressoLicao = {
+  licaoId: string;
+  moduloId: string;
+  telaAtual: number;
+  /** Respostas das telas interativas, por índice da tela, para retomar de onde parou. */
+  estado: Record<number, unknown>;
+  iniciadaEm: string;
+  concluidaEm?: string;
+};
+
+export type RespostaQuestao = {
+  id: string; // `${contexto}:${questaoId}`
+  questaoId: string;
+  contexto: string; // id da lição ou "simulado-final"
+  alternativa: number;
+  correta: boolean;
+  respondidaEm: string;
+};
+
+export type StatusMissao = {
+  missaoId: string;
+  moduloId: string;
+  passos: boolean[];
+  status: "aberta" | "feita" | "adiada";
+  aprendizado?: string;
+  motivoAdiamento?: string;
+  feitaEm?: string;
+};
+
 export type Preferencias = { tema: "sistema" | "claro" | "escuro" };
 
 export type Backup = {
@@ -55,6 +84,9 @@ export type Backup = {
   diario: EntradaDiario[];
   diasAtivos: string[];
   preferencias: Preferencias;
+  progresso?: ProgressoLicao[];
+  respostas?: RespostaQuestao[];
+  missoes?: StatusMissao[];
 };
 
 /**
@@ -76,6 +108,15 @@ export interface Repositorio {
 
   registrarDiaAtivo(dia: string): Promise<void>;
   listarDiasAtivos(): Promise<string[]>;
+
+  listarProgresso(): Promise<ProgressoLicao[]>;
+  salvarProgresso(p: ProgressoLicao): Promise<void>;
+
+  listarRespostas(): Promise<RespostaQuestao[]>;
+  salvarResposta(r: RespostaQuestao): Promise<void>;
+
+  listarMissoes(): Promise<StatusMissao[]>;
+  salvarMissao(m: StatusMissao): Promise<void>;
 
   obterPreferencias(): Promise<Preferencias>;
   salvarPreferencias(p: Preferencias): Promise<void>;

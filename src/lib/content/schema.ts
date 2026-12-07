@@ -143,3 +143,113 @@ export const Cenario = z
     if (c.endingRules.at(-1)?.when !== "default") ctx.addIssue({ code: "custom", message: "a última endingRule precisa ser \"default\"" });
   });
 export type Cenario = z.infer<typeof Cenario>;
+
+/* ---------- Lições e telas ---------- */
+
+const Md = z.string().min(1); // texto em Markdown
+
+export const TelaTexto = z.object({ tipo: z.literal("texto"), rotulo: z.string().optional(), titulo: z.string(), corpo: Md });
+export const TelaEnquete = z.object({
+  tipo: z.literal("enquete"),
+  rotulo: z.string().optional(),
+  narrativa: Md,
+  pergunta: z.string(),
+  opcoes: z.array(z.string()).min(2),
+  devolutiva: Md,
+});
+export const TelaBomRuim = z.object({
+  tipo: z.literal("bom-ruim"),
+  titulo: z.string(),
+  versoes: z
+    .array(z.object({ rotulo: z.string(), tom: z.enum(["bom", "ruim"]), texto: Md, consequencia: Md.optional() }))
+    .length(2),
+  nota: Md.optional(),
+});
+export const TelaClassificacao = z
+  .object({
+    tipo: z.literal("classificacao"),
+    titulo: z.string(),
+    instrucao: Md,
+    categorias: z.array(z.string()).min(2).max(4),
+    itens: z.array(z.object({ id: z.string(), texto: z.string(), correta: z.number().int(), porque: Md })).min(2),
+  })
+  .refine((t) => t.itens.every((i) => i.correta >= 0 && i.correta < t.categorias.length), "item com categoria correta fora da lista");
+export const Questao = z
+  .object({
+    id: z.string(),
+    enunciado: z.string(),
+    contexto: z.string().optional(),
+    alternativas: z.array(z.object({ texto: z.string(), correta: z.boolean(), explicacao: Md })).min(2).max(5),
+  })
+  .refine((q) => q.alternativas.filter((a) => a.correta).length === 1, "cada questão precisa de exatamente uma alternativa correta");
+export type Questao = z.infer<typeof Questao>;
+export const TelaQuiz = z.object({ tipo: z.literal("quiz"), titulo: z.string(), instrucao: Md.optional(), questoes: z.array(Questao).min(1) });
+export const TelaEscrita = z.object({
+  tipo: z.literal("escrita"),
+  titulo: z.string(),
+  instrucao: Md,
+  campos: z.array(z.object({ id: z.string(), rotulo: z.string(), placeholder: z.string().optional(), exemplo: z.string().optional() })).min(1),
+});
+export const TelaReescrita = z.object({
+  tipo: z.literal("reescrita"),
+  titulo: z.string(),
+  contexto: Md,
+  original: z.string(),
+  instrucao: z.string(),
+  referencia: Md,
+  checklist: z.array(z.string()).min(2),
+});
+export const TelaCenario = z.object({ tipo: z.literal("cenario"), cenarioId: z.string() });
+export const TelaAcao = z.object({ tipo: z.literal("acao"), texto: Md });
+export const TelaReflexao = z.object({ tipo: z.literal("reflexao"), perguntas: z.array(z.string()).min(1), minimo: z.number().int().min(1) });
+export const TelaMissao = z.object({
+  tipo: z.literal("missao"),
+  titulo: z.string(),
+  contexto: Md,
+  passos: z.array(z.string()).min(1),
+  pergunta: z.string(),
+  conquista: z.object({ titulo: z.string(), mensagem: z.string() }),
+});
+
+export const Tela = z.discriminatedUnion("tipo", [
+  TelaTexto,
+  TelaEnquete,
+  TelaBomRuim,
+  TelaClassificacao,
+  TelaQuiz,
+  TelaEscrita,
+  TelaReescrita,
+  TelaCenario,
+  TelaAcao,
+  TelaReflexao,
+  TelaMissao,
+]);
+export type Tela = z.infer<typeof Tela>;
+
+export const Licao = z.object({
+  id: z.string(),
+  numero: z.string(),
+  titulo: z.string(),
+  ideia: z.string().optional(),
+  etapa: z.enum(["licao", "simulado", "quiz", "reflexao", "missao"]),
+  duracaoMin: z.number().int().positive(),
+  telas: z.array(Tela).min(1),
+});
+export type Licao = z.infer<typeof Licao>;
+
+export const ConteudoModulo = z
+  .object({
+    moduloId: z.string(),
+    licoes: z.array(Licao).min(1),
+    referencias: z.array(z.string()),
+  })
+  .superRefine((m, ctx) => {
+    const ids = new Set<string>();
+    for (const l of m.licoes) {
+      if (ids.has(l.id)) ctx.addIssue({ code: "custom", message: `lição repetida: ${l.id}` });
+      ids.add(l.id);
+      if (!l.id.startsWith(`${m.moduloId}-`)) ctx.addIssue({ code: "custom", message: `lição ${l.id} não começa com ${m.moduloId}-` });
+    }
+    if (m.licoes.filter((l) => l.etapa === "missao").length !== 1) ctx.addIssue({ code: "custom", message: "o módulo precisa de exatamente uma missão" });
+  });
+export type ConteudoModulo = z.infer<typeof ConteudoModulo>;

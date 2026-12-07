@@ -5,6 +5,9 @@ import {
   type EntradaDiario,
   type Perfil,
   type Preferencias,
+  type ProgressoLicao,
+  type RespostaQuestao,
+  type StatusMissao,
   type Repositorio,
   type ResultadoDiagnostico,
   type TentativaCenario,
@@ -16,7 +19,12 @@ interface Esquema extends DBSchema {
   tentativas: { key: string; value: TentativaCenario; indexes: { porCenario: string } };
   diario: { key: string; value: EntradaDiario };
   dias: { key: string; value: string };
+  progresso: { key: string; value: ProgressoLicao };
+  respostas: { key: string; value: RespostaQuestao };
+  missoes: { key: string; value: StatusMissao };
 }
+
+const LOJAS = ["meta", "diagnosticos", "tentativas", "diario", "dias", "progresso", "respostas", "missoes"] as const;
 
 const PREFS_PADRAO: Preferencias = { tema: "sistema" };
 
@@ -34,6 +42,11 @@ export class RepositorioIndexedDB implements Repositorio {
           t.createIndex("porCenario", "cenarioId");
           db.createObjectStore("diario", { keyPath: "id" });
           db.createObjectStore("dias");
+        }
+        if (versaoAntiga < 2) {
+          db.createObjectStore("progresso", { keyPath: "licaoId" });
+          db.createObjectStore("respostas", { keyPath: "id" });
+          db.createObjectStore("missoes", { keyPath: "missaoId" });
         }
       },
     });
@@ -77,6 +90,27 @@ export class RepositorioIndexedDB implements Repositorio {
     return (await (await this.db).getAllKeys("dias")).sort();
   }
 
+  async listarProgresso() {
+    return (await this.db).getAll("progresso");
+  }
+  async salvarProgresso(p: ProgressoLicao) {
+    await (await this.db).put("progresso", p);
+  }
+
+  async listarRespostas() {
+    return (await this.db).getAll("respostas");
+  }
+  async salvarResposta(r: RespostaQuestao) {
+    await (await this.db).put("respostas", r);
+  }
+
+  async listarMissoes() {
+    return (await this.db).getAll("missoes");
+  }
+  async salvarMissao(m: StatusMissao) {
+    await (await this.db).put("missoes", m);
+  }
+
   async obterPreferencias() {
     return ((await (await this.db).get("meta", "preferencias")) as Preferencias | undefined) ?? PREFS_PADRAO;
   }
@@ -95,6 +129,9 @@ export class RepositorioIndexedDB implements Repositorio {
       diario: await this.listarDiario(),
       diasAtivos: await this.listarDiasAtivos(),
       preferencias: await this.obterPreferencias(),
+      progresso: await this.listarProgresso(),
+      respostas: await this.listarRespostas(),
+      missoes: await this.listarMissoes(),
     };
   }
 
@@ -103,26 +140,23 @@ export class RepositorioIndexedDB implements Repositorio {
     if (b.versao > VERSAO_ESQUEMA) throw new Error("Este backup é de uma versão mais nova do app.");
     await this.apagarTudo();
     const db = await this.db;
-    const tx = db.transaction(["meta", "diagnosticos", "tentativas", "diario", "dias"], "readwrite");
+    const tx = db.transaction(LOJAS, "readwrite");
     if (b.perfil) await tx.objectStore("meta").put(b.perfil, "perfil");
     await tx.objectStore("meta").put(b.preferencias ?? PREFS_PADRAO, "preferencias");
     for (const d of b.diagnosticos) await tx.objectStore("diagnosticos").put(d);
     for (const t of b.tentativas) await tx.objectStore("tentativas").put(t);
     for (const e of b.diario) await tx.objectStore("diario").put(e);
     for (const dia of b.diasAtivos) await tx.objectStore("dias").put(dia, dia);
+    for (const p of b.progresso ?? []) await tx.objectStore("progresso").put(p);
+    for (const r of b.respostas ?? []) await tx.objectStore("respostas").put(r);
+    for (const m of b.missoes ?? []) await tx.objectStore("missoes").put(m);
     await tx.done;
   }
 
   async apagarTudo() {
     const db = await this.db;
-    const tx = db.transaction(["meta", "diagnosticos", "tentativas", "diario", "dias"], "readwrite");
-    await Promise.all([
-      tx.objectStore("meta").clear(),
-      tx.objectStore("diagnosticos").clear(),
-      tx.objectStore("tentativas").clear(),
-      tx.objectStore("diario").clear(),
-      tx.objectStore("dias").clear(),
-    ]);
+    const tx = db.transaction(LOJAS, "readwrite");
+    await Promise.all(LOJAS.map((l) => tx.objectStore(l).clear()));
     await tx.done;
   }
 }
