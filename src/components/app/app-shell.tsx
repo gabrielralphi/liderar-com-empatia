@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const ativa = (href: string) => casa(href) || (abas.find((a) => a.href === href)?.tambem?.some(casa) ?? false);
 
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
+    <div data-casca className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
       <aside className="hidden border-r border-borda lg:flex lg:flex-col lg:gap-1 lg:p-5">
         <p className="mb-6 px-3 font-serif text-lg font-semibold">Liderar com Empatia</p>
         <nav aria-label="Principal" className="flex flex-col gap-1">
@@ -83,7 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Link>
       </aside>
 
-      <div className="flex min-h-dvh flex-col pb-20 lg:pb-0">
+      <div className="flex min-h-dvh flex-col pb-20 lg:pb-0 print:min-h-0 print:pb-0">
         <header className="sticky top-0 z-10 border-b border-borda bg-fundo/90 backdrop-blur">
           <div className="mx-auto flex max-w-3xl items-center gap-3 px-5 py-3">
             <p className="hidden whitespace-nowrap font-serif text-lg font-semibold sm:block lg:hidden">Liderar com Empatia</p>
@@ -100,7 +100,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
           </div>
         </header>
-        <main id="conteudo" className="animar-entrada mx-auto w-full max-w-3xl flex-1 px-5 py-8">
+        <main id="conteudo" className="animar-entrada mx-auto w-full max-w-3xl flex-1 px-5 py-8 print:max-w-none print:p-0">
           {children}
         </main>
       </div>

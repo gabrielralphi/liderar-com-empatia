@@ -50,7 +50,7 @@ export default function Certificado() {
   const minutos = modulos.reduce((s, m) => s + m.duracaoMin, 0);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-0">
       <style>{"@page { size: A4 landscape; margin: 10mm; }"}</style>
       <VoltarEncerramento />
       <div className="print:hidden">
@@ -80,7 +80,7 @@ export default function Certificado() {
         <>
           <article
             aria-label="Certificado de conclusão"
-            className="relative mx-auto flex aspect-[1.414] w-full flex-col items-center justify-center overflow-hidden rounded-lg border border-borda bg-superficie px-6 py-8 text-center shadow-sm sm:px-14 print:aspect-auto print:h-[185mm] print:rounded-none print:border-0 print:shadow-none"
+            className="relative mx-auto flex min-h-[28rem] w-full sm:aspect-[1.414] sm:min-h-0 flex-col items-center justify-center overflow-hidden rounded-lg border border-borda bg-superficie px-8 py-12 text-center sm:px-14 sm:py-8 shadow-sm print:mt-0 print:aspect-auto print:h-[180mm] print:break-inside-avoid print:rounded-none print:border-0 print:shadow-none"
           >
             <div aria-hidden className="pointer-events-none absolute inset-3 rounded-md border-2 border-primaria/25 sm:inset-5" />
             <p className="text-xs font-semibold tracking-[0.25em] text-primaria uppercase sm:text-sm">Certificado de conclusão</p>

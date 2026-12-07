@@ -168,7 +168,15 @@ p {
 
 /* Impressão (exportar o diário em PDF): só o conteúdo, sem navegação. */
 @media print {
+  [data-casca] {
+    display: block !important;
+  }
+  [data-casca],
+  [data-casca] > div {
+    min-height: 0 !important;
+  }
   header,
+  aside,
   nav,
   [data-sem-impressao] {
     display: none !important;

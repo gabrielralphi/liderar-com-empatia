@@ -10,8 +10,8 @@ import { Card, Rotulo } from "@/components/ui/card";
 import { Md } from "@/components/ui/md";
 import { Progresso } from "@/components/ui/progress";
 import { RadarLideranca } from "@/components/ui/radar";
-import { biblioteca, competencias, modulos, nomeCompetencia, simuladoFinal } from "@/lib/content";
-import { CONTEXTO_SIMULADO_FINAL, relatorioSimulado } from "@/lib/encerramento";
+import { competencias, modulos, nomeCompetencia, simuladoFinal, tecnicaPorId } from "@/lib/content";
+import { CONTEXTO_SIMULADO_FINAL, reforcoPorCompetencia, relatorioSimulado } from "@/lib/encerramento";
 import { cn } from "@/lib/utils";
 
 const letras = ["A", "B", "C", "D"];
@@ -75,8 +75,8 @@ function Relatorio({ onRefazer }: { onRefazer: () => void }) {
           <h2 className="text-xl">Para reforçar</h2>
           <ul className="mt-3 space-y-4">
             {r.reforcar.slice(0, 3).map((c) => {
-              const mods = modulos.filter((m) => m.competencias.includes(c) && m.id !== "m12").slice(0, 2);
-              const tecs = biblioteca.tecnicas.filter((t) => mods.some((m) => m.id === t.moduloId)).slice(0, 2);
+              const mods = reforcoPorCompetencia[c].modulos.map((id) => modulos.find((m) => m.id === id)!);
+              const tecs = reforcoPorCompetencia[c].tecnicas.map((id) => tecnicaPorId[id]);
               return (
                 <li key={c}>
                   <p className="font-semibold">{nomeCompetencia[c]}</p>

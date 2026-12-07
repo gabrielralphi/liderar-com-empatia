@@ -129,3 +129,13 @@ export function cargaHoraria(minutos: number): string {
   const h = Math.round((minutos / 60) * 2) / 2;
   return `${String(h).replace(".", ",")} horas`;
 }
+
+/** Para onde voltar quando uma competência fica abaixo de 75 no simulado final. */
+export const reforcoPorCompetencia: Record<CompetenciaId, { modulos: string[]; tecnicas: string[] }> = {
+  escuta: { modulos: ["m3", "m4"], tecnicas: ["escuta-em-3-niveis", "perguntas-abertas"] },
+  feedback: { modulos: ["m5"], tecnicas: ["sbi", "radical-candor"] },
+  delegacao: { modulos: ["m7", "m1"], tecnicas: ["niveis-de-delegacao", "commanders-intent"] },
+  conflito: { modulos: ["m8", "m10"], tecnicas: ["conversas-cruciais", "state"] },
+  seguranca: { modulos: ["m6", "m11"], tecnicas: ["seguranca-psicologica", "postmortem-sem-culpa"] },
+  energia: { modulos: ["m2", "m9"], tecnicas: ["pausa", "burnout-maslach"] },
+};

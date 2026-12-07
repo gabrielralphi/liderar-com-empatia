@@ -121,3 +121,15 @@ describe("Plano 30-60-90", () => {
     expect(cargaHoraria(540)).toBe("9 horas");
   });
 });
+
+describe("Reforço por competência", () => {
+  it("aponta para módulos e técnicas que existem e tratam da competência", async () => {
+    const { reforcoPorCompetencia } = await import("@/lib/encerramento");
+    const { modulos, tecnicaPorId } = await import("@/lib/content");
+    for (const c of competenciaIds) {
+      const r = reforcoPorCompetencia[c];
+      for (const m of r.modulos) expect(modulos.find((x) => x.id === m)?.competencias, `${c}/${m}`).toContain(c);
+      for (const t of r.tecnicas) expect(tecnicaPorId[t], `${c}/${t}`).toBeDefined();
+    }
+  });
+});
