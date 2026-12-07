@@ -165,3 +165,16 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* Impressão (exportar o diário em PDF): só o conteúdo, sem navegação. */
+@media print {
+  header,
+  nav,
+  [data-sem-impressao] {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}
