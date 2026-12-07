@@ -1,0 +1,359 @@
+{
+  "id": "m10-cenario-commits-por-dev",
+  "moduleId": "m10",
+  "kind": "branching-scenario",
+  "title": "Commits por dev",
+  "subtitle": "A diretoria quer um ranking, a PM quer mais uma feature e o time quer ser deixado em paz",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "conflito",
+    "delegacao",
+    "seguranca"
+  ],
+  "techniques": [
+    "bluf",
+    "managing-up",
+    "dizer-nao",
+    "dora",
+    "daci"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    },
+    {
+      "id": "fernanda",
+      "name": "Fernanda",
+      "role": "Product manager do time."
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "role": "Dev júnior, 6 meses de casa. Fala pouco nas cerimônias."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena, 2 anos de casa."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-ranking",
+      "when": {
+        "tagCountAtLeast": {
+          "tag": "ranking",
+          "count": 1
+        }
+      },
+      "why": "Você entregou um ranking individual, e ele virou indicador."
+    },
+    {
+      "ending": "fim-ponte",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 5
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 5
+            }
+          }
+        ]
+      },
+      "why": "Você entendeu as perguntas por trás dos pedidos e respondeu com opções, na língua de quem decide."
+    },
+    {
+      "ending": "fim-silo",
+      "when": "default",
+      "why": "Em algum momento você disse sim a tudo, não sem alternativa ou apontou culpados, e o time perdeu pontes."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Segunda-feira, 9h",
+      "narrative": [
+        "O Paulo te chama: \"A diretoria quer entender a produtividade da engenharia. Pediram um ranking de commits por dev de cada time, até sexta.\"",
+        "Ele parece desconfortável, mas não contesta. \"Consegue me mandar o do seu time?\""
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Gerar o ranking e mandar. É um pedido da diretoria.",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Você entregou o que pediram, e não o que precisavam",
+            "body": "O ranking chega. O Caio, com poucos commits grandes, aparece em último. A Letícia, que passou o mês em desenho de arquitetura, em penúltimo. O Bruno, que faz muitos commits pequenos, em primeiro."
+          },
+          "next": "n2",
+          "tags": [
+            "ranking"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "\"Não faço isso, Paulo. Commits por dev é uma métrica absurda.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Certo no conteúdo, errado na forma",
+            "body": "Você tem razão sobre a métrica. Mas deixou o Paulo sozinho com um pedido da diretoria e nenhuma alternativa. Ele vai ter que gerar o ranking sem você, ou contestar sem argumentos."
+          },
+          "next": "n2",
+          "tags": [
+            "atrito"
+          ]
+        },
+        {
+          "id": "n1-c",
+          "text": "\"Entendo. Me ajuda a entender a pergunta por trás: o que a diretoria quer saber? Se for sobre entregas, proponho levar métricas de time, como DORA, e explicar em uma página por que commits por pessoa enganam. Te mando até quarta.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Entender a pergunta e oferecer uma resposta melhor",
+            "body": "O Paulo respira aliviado. \"Acho que a preocupação real é que o trimestre atrasou.\" Agora vocês sabem o que precisa ser respondido."
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-d",
+          "text": "Mandar o ranking, mas com um parágrafo explicando por que a métrica é ruim.",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "A ressalva não sai junto com o número",
+            "body": "O Paulo encaminha a planilha. O parágrafo fica no e-mail, e ninguém na diretoria lê. O número, sim, vai circular."
+          },
+          "next": "n2",
+          "tags": [
+            "ranking"
+          ]
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "Quinta-feira",
+      "narrative": [
+        "A diretoria quer, na verdade, entender por que as entregas do trimestre atrasaram. O Paulo pede que você apresente o caso do seu time na reunião de sexta. Você terá 5 minutos.",
+        "Os motivos reais: dependência de Plataforma, que atrasou o ambiente novo em 3 semanas; dois incidentes que consumiram uma sprint; e escopo que entrou no meio do trimestre."
+      ],
+      "prompt": "Como você prepara a apresentação?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "Um documento técnico detalhado, com a cronologia de cada atraso e os gráficos de cada incidente.",
+          "effects": {
+            "time": 0,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Completo, e longo demais",
+            "body": "Você chega no terceiro slide quando o tempo acaba. A diretoria sai sem entender o que precisa decidir."
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2-b",
+          "text": "Abrir com a conclusão: \"atrasamos 4 semanas por 3 motivos; dois dependem de decisões fora do time\". Três motivos, um slide cada. E fechar com duas propostas: um acordo de prazo com Plataforma e um limite para escopo que entra no meio do trimestre.",
+          "effects": {
+            "time": 2,
+            "resultado": 2,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Pirâmide de Minto em 5 minutos",
+            "body": "A diretora de produto pergunta sobre o acordo com Plataforma, e a decisão é tomada ali mesmo. Ninguém falou de commits."
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2-c",
+          "text": "Mostrar que o atraso foi culpa de Plataforma e do escopo da Fernanda.",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Defender o time criando um inimigo",
+            "body": "Os fatos estão certos, mas o tom não. O head de Plataforma estava na sala. A Fernanda soube no mesmo dia. Você protegeu o time e criou dois atritos."
+          },
+          "next": "n3",
+          "tags": [
+            "atrito"
+          ]
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Duas semanas depois",
+      "narrative": [
+        "A Fernanda chega com um pedido urgente: o maior cliente quer o Pix parcelado na release do dia 30. O time já está com a sprint cheia.",
+        "\"Eu sei que está apertado. Mas é o nosso maior cliente.\""
+      ],
+      "prompt": "Como você responde?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "\"Tá, a gente dá um jeito.\"",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Sim para tudo",
+            "body": "O time trabalha dois fins de semana. A release sai, com um bug. A Fernanda conclui que o planejamento é negociável sempre que o cliente é grande."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-b",
+          "text": "\"Não dá, a sprint está fechada.\"",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Não sem alternativa",
+            "body": "A Fernanda leva o pedido ao Paulo, que leva à diretoria. O pedido volta de cima, como ordem, e o time perde até a chance de negociar o escopo."
+          },
+          "next": null,
+          "tags": [
+            "atrito"
+          ]
+        },
+        {
+          "id": "n3-c",
+          "text": "\"Entendo a importância. Dá para o dia 30 se tirarmos os relatórios de conciliação desta release; eles iriam para o dia 14. Ou mantemos tudo e o parcelamento vai dia 14. A decisão é sua, e eu registro no documento da release quem decidiu o quê.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 2,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Sim, se, e quem decide",
+            "body": "A Fernanda decide em dez minutos: o cliente prefere o parcelamento. Ninguém trabalha no fim de semana, e a decisão está registrada."
+          },
+          "next": null
+        }
+      ]
+    },
+    "fim-ponte": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: a ponte",
+      "when": "No fim do trimestre",
+      "narrative": [
+        "A diretoria adotou as métricas DORA como indicador de engenharia, por time. Ninguém mais falou em ranking de commits.",
+        "O Paulo passou a te chamar para as reuniões de planejamento com a diretoria. A Fernanda diz que o seu time é o mais previsível da área."
+      ],
+      "lesson": "Você entendeu a pergunta por trás de cada pedido, respondeu na língua de quem decide e transformou os nãos em escolhas com custo à vista.",
+      "takeaways": [
+        "Por trás de um pedido ruim, quase sempre há uma pergunta legítima.",
+        "Para quem decide, a conclusão vem primeiro.",
+        "\"Sim, se\" protege o time sem fechar portas."
+      ],
+      "relatedLessons": [
+        "m10-l1",
+        "m10-l3",
+        "m10-l5"
+      ]
+    },
+    "fim-ranking": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a fazenda de commits",
+      "when": "No fim do trimestre",
+      "narrative": [
+        "O ranking virou indicador oficial. Em dois meses, o número de commits do time dobrou. As entregas, não.",
+        "O Caio começou a dividir cada mudança em cinco commits. A Letícia parou de fazer desenho de arquitetura, \"porque não conta\"."
+      ],
+      "lesson": "Você entregou a métrica que pediram, e ela fez o que métricas ruins fazem: mudou o comportamento do time para a direção errada.",
+      "takeaways": [
+        "Quando uma medida vira meta, ela deixa de medir (Lei de Goodhart).",
+        "Uma ressalva num e-mail não acompanha o número na planilha.",
+        "Métricas são do sistema e do time, nunca de pessoas."
+      ],
+      "relatedLessons": [
+        "m10-l4",
+        "m10-l5"
+      ]
+    },
+    "fim-silo": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o escudo",
+      "when": "No fim do trimestre",
+      "narrative": [
+        "O time está protegido, mas isolado. Plataforma evita trabalhar com vocês, a Fernanda leva os pedidos direto ao Paulo, e a diretoria vê o seu time como \"difícil\".",
+        "O Paulo te diz: \"Você tem razão muitas vezes. Mas está ficando difícil te defender.\""
+      ],
+      "lesson": "Você defendeu o time com nãos secos, culpados e documentos longos. O time ficou protegido por um tempo, e depois sem aliados.",
+      "takeaways": [
+        "Proteger o time não é isolar o time.",
+        "Um não sem alternativa transfere o problema para cima.",
+        "Quem cria inimigos para defender o time deixa o time sem pontes."
+      ],
+      "relatedLessons": [
+        "m10-l2",
+        "m10-l3"
+      ]
+    }
+  }
+}

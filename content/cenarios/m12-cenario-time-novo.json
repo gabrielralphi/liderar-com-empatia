@@ -1,0 +1,343 @@
+{
+  "id": "m12-cenario-time-novo",
+  "moduleId": "m12",
+  "kind": "branching-scenario",
+  "title": "O time novo",
+  "subtitle": "Você assume Antifraude: um time \"lento\", uma referência informal e 90 dias para mostrar resultado",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "escuta",
+    "delegacao",
+    "conflito",
+    "seguranca",
+    "feedback",
+    "energia"
+  ],
+  "techniques": [
+    "listening-tour",
+    "plano-30-60-90",
+    "vitoria-rapida",
+    "reconhecimento"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead de Pagamentos, e agora também de Antifraude."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    },
+    {
+      "id": "marina",
+      "name": "Marina",
+      "role": "Dev sênior de Antifraude, a referência informal do time."
+    },
+    {
+      "id": "diego",
+      "name": "Diego",
+      "role": "Dev pleno de Antifraude."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-reforma",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "pressa",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "credito"
+          }
+        ]
+      },
+      "why": "Você mudou antes de entender, ou tomou para si o crédito do time."
+    },
+    {
+      "ending": "fim-dois-times",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 5
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 5
+            }
+          }
+        ]
+      },
+      "why": "Você ouviu, deu ao problema um dono dentro do time e dividiu o palco."
+    },
+    {
+      "ending": "fim-morno",
+      "when": "default",
+      "why": "Em algum momento você evitou o atrito, ou pegou um atalho, e a mudança ficou pela metade."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Primeira semana com Antifraude",
+      "narrative": [
+        "O time de Antifraude passou para a sua liderança. Na primeira reunião, você percebe que todos olham para a Marina antes de responder qualquer coisa.",
+        "O Paulo te diz, no corredor: \"Esse time é lento. Espero ver mudança logo.\""
+      ],
+      "prompt": "Como você começa?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Apresentar, já na primeira semana, um plano com cinco melhorias: deploy, testes, rituais, métricas e documentação.",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Plano antes de contexto",
+            "body": "O time ouve em silêncio. A Marina pergunta: \"Você sabe por que o deploy é manual?\" Você não sabe. Existe uma exigência do Banco Central."
+          },
+          "next": "n2",
+          "tags": [
+            "pressa"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Dizer ao time que, no primeiro mês, vai ouvir. Marcar 1:1 com cada pessoa, com as mesmas cinco perguntas, e contar ao Paulo que em 30 dias ele recebe um diagnóstico.",
+          "effects": {
+            "time": 2,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Listening tour, com prazo para o Paulo",
+            "body": "O time relaxa. O Paulo resmunga, mas aceita: \"30 dias. Nem um a mais.\" A Marina é a última a marcar a 1:1."
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-c",
+          "text": "Conversar só com a Marina, já que ela é a referência do time, e seguir o que ela recomendar.",
+          "effects": {
+            "time": 0,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Atalho pela referência",
+            "body": "A Marina tem ótimas ideias. Mas o Diego percebe que, mais uma vez, só a Marina foi ouvida."
+          },
+          "next": "n2",
+          "tags": [
+            "atalho"
+          ]
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "Dia 25",
+      "narrative": [
+        "Nas conversas, todos citam o mesmo problema: os testes de integração quebram por motivos aleatórios, e cada deploy leva 3 horas. O Diego, em particular, diz que é o que mais o frustra.",
+        "A Marina, na 1:1, diz que os testes \"são assim mesmo\" e que mexer neles é arriscado. Ela os escreveu, três anos atrás."
+      ],
+      "prompt": "O que você faz com isso?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "Decidir trocar o framework de testes. Está claro que é o maior problema.",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Decisão certa, do jeito errado",
+            "body": "O problema é real, mas a Marina vive a troca como um julgamento do trabalho dela. Ela passa a resistir a tudo."
+          },
+          "next": "n3",
+          "tags": [
+            "pressa"
+          ]
+        },
+        {
+          "id": "n2-b",
+          "text": "Publicar o diagnóstico com o problema dos testes como prioridade, e pedir à Marina que lidere a melhoria, com o Diego em par: \"Ninguém conhece esses testes melhor que você.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 2,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "O problema vira projeto da referência",
+            "body": "A Marina hesita, depois aceita. Na primeira semana, ela encontra três testes que dependiam de horário. O Diego aprende como o sistema funciona por dentro."
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2-c",
+          "text": "Deixar os testes para depois, para não criar atrito com a Marina logo no começo.",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Paz que custa caro",
+            "body": "A Marina fica tranquila. O Diego, nem tanto: o problema que todos citaram ficou intocado. \"Para que serviram as conversas?\""
+          },
+          "next": "n3",
+          "tags": [
+            "evitar"
+          ]
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Dia 60",
+      "narrative": [
+        "O tempo de deploy caiu de 3 horas para 1 hora. O Paulo está satisfeito, e pede que você apresente o plano para os próximos 30 dias na reunião de líderes.",
+        "Você percebe que o Diego e a Marina fizeram a maior parte do trabalho."
+      ],
+      "prompt": "Como você apresenta?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "Apresentar sozinho, falando do \"plano de melhoria que implementei\".",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Crédito no lugar errado",
+            "body": "A apresentação vai bem. A Marina vê o slide depois, no drive compartilhado. No dia seguinte, ela está mais fria."
+          },
+          "next": null,
+          "tags": [
+            "credito"
+          ]
+        },
+        {
+          "id": "n3-b",
+          "text": "Convidar a Marina e o Diego a apresentar a melhoria dos testes, e você apresentar o plano para os próximos 30 dias, construído com o time.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "O time no palco",
+            "body": "A Marina apresenta com uma segurança que o Paulo não conhecia. Depois, o Paulo te diz: \"Eu achava que o problema era o time.\""
+          },
+          "next": null
+        },
+        {
+          "id": "n3-c",
+          "text": "Apresentar com os dados e um agradecimento genérico ao \"time de Antifraude\" no último slide.",
+          "effects": {
+            "time": 0,
+            "resultado": 1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Melhor que nada",
+            "body": "O agradecimento é visto, mas não significa muito. Ninguém sabe quem fez o quê."
+          },
+          "next": null
+        }
+      ]
+    },
+    "fim-dois-times": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: um time que confia",
+      "when": "Dia 90",
+      "narrative": [
+        "Antifraude faz deploy em 40 minutos. A Marina propôs, sozinha, o próximo projeto: observabilidade. O Diego abriu o primeiro RFC da vida dele.",
+        "No listening tour do dia 90, você pergunta de novo: \"Se você fosse eu, no que focaria?\". As respostas agora falam do futuro, e não dos problemas."
+      ],
+      "lesson": "Você ouviu antes de mudar, transformou a referência informal em aliada, deu ao problema certo um dono e colocou o time no palco. É isso que os 12 módulos ensinaram, de uma vez só.",
+      "takeaways": [
+        "Ouvir primeiro não é ser lento. É ser certeiro.",
+        "A referência informal do time é a sua maior aliada, ou a sua maior resistência.",
+        "Crédito para o time é investimento, e não gentileza."
+      ],
+      "relatedLessons": [
+        "m12-l1",
+        "m12-l2"
+      ]
+    },
+    "fim-reforma": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a reforma",
+      "when": "Dia 90",
+      "narrative": [
+        "Os números melhoraram um pouco. Mas a Marina pediu transferência para outro time, e levou com ela três anos de conhecimento do sistema.",
+        "O Diego te conta, na 1:1: \"Ela se sentiu passada para trás desde a primeira semana.\""
+      ],
+      "lesson": "Você chegou com as respostas antes de fazer as perguntas, e mudou o que achava errado sem entender por que estava daquele jeito. O resultado veio, e o time pagou.",
+      "takeaways": [
+        "Num time novo, o primeiro mês é para aprender.",
+        "Toda coisa \"errada\" tem uma história. Descubra antes de mudar.",
+        "O crédito que você não dá, o time percebe."
+      ],
+      "relatedLessons": [
+        "m12-l1",
+        "m5-l5"
+      ]
+    },
+    "fim-morno": {
+      "type": "ending",
+      "tone": "misto",
+      "title": "Final: tudo como antes",
+      "when": "Dia 90",
+      "narrative": [
+        "Nada deu muito errado, mas pouca coisa mudou. O deploy ainda leva mais de uma hora. A Marina ainda decide quase tudo. O Diego está menos animado que no começo.",
+        "O Paulo te pergunta: \"O que mudou em Antifraude desde que você chegou?\" Você não tem uma resposta clara."
+      ],
+      "lesson": "Você evitou os conflitos, mas também evitou a mudança. Ouvir sem agir sobre o que ouviu ensina ao time que falar não adianta.",
+      "takeaways": [
+        "Ouvir só vale se levar a ação.",
+        "Evitar o atrito com a referência pode deixar todos os outros sem voz.",
+        "Um plano sem sinal de sucesso termina sem resposta."
+      ],
+      "relatedLessons": [
+        "m12-l2",
+        "m8-l1"
+      ]
+    }
+  }
+}
