@@ -19,17 +19,27 @@ export const nomeCompetencia = Object.fromEntries(competencias.map((c) => [c.id,
 
 /* ---------- Conteúdo dos módulos (Fase 2 em diante) ---------- */
 import m1Json from "@content/modulos/m1.json";
-import cenarioM1Json from "@content/cenarios/m1-cenario-pr-travado.json";
+import m2Json from "@content/modulos/m2.json";
+import m3Json from "@content/modulos/m3.json";
 import m5Json from "@content/modulos/m5.json";
+import cenarioM1Json from "@content/cenarios/m1-cenario-pr-travado.json";
+import cenarioM2Json from "@content/cenarios/m2-cenario-reorganizacao.json";
+import cenarioM3Json from "@content/cenarios/m3-cenario-retro-renata.json";
 import cenarioM5Json from "@content/cenarios/m5-cenario-review-bruno.json";
+import m4Json from "@content/modulos/m4.json";
+import cenarioM4Json from "@content/cenarios/m4-cenario-1-1-caio.json";
 import { ConteudoModulo } from "./schema";
 
+// Para incluir um módulo novo: importe os dois JSON acima e acrescente nas listas abaixo.
+const cenariosJson = [cenarioM1Json, cenarioM2Json, cenarioM3Json, cenarioM5Json, cenarioM4Json];
+const conteudosJson = [m1Json, m2Json, m3Json, m5Json, m4Json];
+
 export const cenarios: Record<string, Cenario> = Object.fromEntries(
-  [cenarioOnboarding, Cenario.parse(cenarioM1Json), Cenario.parse(cenarioM5Json)].map((c) => [c.id, c]),
+  [cenarioOnboarding, ...cenariosJson.map((c) => Cenario.parse(c))].map((c) => [c.id, c]),
 );
 
 export const conteudos: Record<string, ConteudoModulo> = Object.fromEntries(
-  [ConteudoModulo.parse(m1Json), ConteudoModulo.parse(m5Json)].map((c) => [c.moduloId, c]),
+  conteudosJson.map((m) => ConteudoModulo.parse(m)).map((c) => [c.moduloId, c]),
 );
 
 // Toda tela de cenário precisa apontar para um cenário que existe.

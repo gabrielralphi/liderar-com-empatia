@@ -1,0 +1,613 @@
+{
+  "moduloId": "m2",
+  "licoes": [
+    {
+      "id": "m2-l1",
+      "numero": "2.1",
+      "titulo": "O seu humor entra antes de você",
+      "ideia": "O time lê o seu estado emocional antes de ouvir o que você diz.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "Segunda-feira, 9h55. O fim de semana teve um incidente: o Pix caiu por 40 minutos no sábado, e você passou a tarde no celular com o Thiago.\n\nHoje cedo, o Paulo mandou: \"precisamos conversar sobre sábado\". Sem mais nada.\n\nVocê entra na daily com a câmera ligada, a mandíbula travada e responde \"ok\" para tudo. Ninguém comenta.",
+          "pergunta": "O que o time provavelmente percebeu?",
+          "opcoes": [
+            "Nada. Eu não disse nada de diferente.",
+            "Que tem alguma coisa errada, mas não sabem o quê.",
+            "Que alguém fez besteira no sábado e vai sobrar."
+          ],
+          "devolutiva": "As pessoas percebem o seu humor antes das suas palavras, e preenchem o vazio com a pior hipótese. Sem saber o que está acontecendo, o Caio pode passar o dia achando que o problema é com ele.\n\nVocê não precisa esconder o que sente. Precisa dar nome a isso, para que o time não tenha que adivinhar."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Contágio emocional",
+          "corpo": "Sigal Barsade, professora em Wharton, estudou como emoções se espalham em grupos. Num experimento, um ator treinado entrava em reuniões de equipe com um humor combinado: animado, calmo, irritado ou desanimado. O humor dele passava para o grupo e mudava até as decisões tomadas.\n\nNa liderança, esse efeito é maior. Você tem mais poder sobre o dia das pessoas, então elas prestam mais atenção em você.\n\nIsso não quer dizer que líder não pode ter dia ruim. Quer dizer que o seu dia ruim tem mais alcance do que o dos outros."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Inteligência emocional, sem autoajuda",
+          "corpo": "Daniel Goleman popularizou cinco componentes da inteligência emocional:\n\n1. **Autoconsciência:** perceber o que você sente enquanto sente.\n2. **Autorregulação:** escolher o que fazer com isso.\n3. **Motivação:** manter a direção quando o reconhecimento demora.\n4. **Empatia:** perceber o que os outros sentem.\n5. **Habilidade social:** usar tudo isso para construir relações.\n\nA ordem importa. Sem a primeira, as outras não funcionam. Você não regula uma irritação que nem percebeu que tem."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A daily depois do incidente",
+          "versoes": [
+            {
+              "rotulo": "Versão A: o humor sem nome",
+              "tom": "ruim",
+              "texto": "Líder: \"Ok. Próximo. Ok. Alguém mais? Ok.\" A daily acaba em 6 minutos.",
+              "consequencia": "O Caio não fala do bloqueio dele. A Letícia manda DM para a Renata: \"o que rolou?\". Às 14h, metade do time já ouviu uma versão diferente do incidente."
+            },
+            {
+              "rotulo": "Versão B: o humor com nome",
+              "tom": "bom",
+              "texto": "Líder: \"Antes de começar: tô meio tenso hoje. O incidente de sábado ainda está na minha cabeça e vou conversar com o Paulo à tarde. Não é com ninguém aqui. Depois conto o que for decidido. Bora?\"",
+              "consequencia": "Levou 20 segundos. O time sabe o que está acontecendo, e o que não tem a ver com eles. O Caio fala do bloqueio dele."
+            }
+          ],
+          "nota": "A versão B não é desabafo. Ela nomeia o estado, diz a causa em uma linha e tira do time a responsabilidade por ela."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "O seu termômetro",
+          "instrucao": "Pense na última semana de trabalho. Fica no seu diário.",
+          "campos": [
+            {
+              "id": "momento",
+              "rotulo": "Um momento em que o seu humor mudou o clima de uma reunião",
+              "exemplo": "Na planning de quinta, eu estava irritado com um prazo do Paulo e cortei a Letícia duas vezes."
+            },
+            {
+              "id": "sinal",
+              "rotulo": "Qual o primeiro sinal no seu corpo de que você está entrando nesse estado?",
+              "exemplo": "Mandíbula travada e eu começo a responder com uma palavra só."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Nesta semana, em pelo menos um dia difícil, nomeie o seu estado em uma frase antes de uma reunião com o time. Repare na reação."
+        }
+      ]
+    },
+    {
+      "id": "m2-l2",
+      "numero": "2.2",
+      "titulo": "Seus gatilhos têm nome",
+      "ideia": "Reações fortes quase sempre vêm de uma ameaça que dá para nomear.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O cérebro trata ameaça social como ameaça física",
+          "corpo": "David Rock, a partir de pesquisas de neurociência social, propôs o modelo **SCARF**. São cinco coisas que o cérebro protege em situações sociais, com a mesma urgência com que protege o corpo:\n\n- **Status:** a minha importância em relação aos outros.\n- **Certeza:** conseguir prever o que vem.\n- **Autonomia:** ter controle sobre o que acontece comigo.\n- **Relacionamento** (pertencimento): estar entre aliados.\n- **Justiça:** trocas que parecem justas.\n\nQuando uma delas é ameaçada, a reação vem antes do raciocínio. Isso vale para você e para o time."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Por que isso importa para um líder",
+          "corpo": "Duas utilidades práticas:\n\n**1. Entender as suas reações.** Se você ficou irritado quando o Paulo decidiu algo sem consultar você, provavelmente foi Autonomia ou Status. Dar nome diminui o tamanho da reação.\n\n**2. Prever as reações do time.** Mudanças mexem em vários domínios ao mesmo tempo. Uma reorganização ameaça Certeza (o que vai mudar?), Relacionamento (vou perder meu time?) e Status (meu papel diminuiu?).\n\nVocê não elimina a ameaça, mas pode reduzir. Mais informação reduz incerteza. Opções reduzem a perda de autonomia."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Que domínio foi ameaçado?",
+          "instrucao": "Seis reações reais. Qual domínio do SCARF está por trás de cada uma?",
+          "categorias": [
+            "Status",
+            "Certeza",
+            "Autonomia",
+            "Relacionamento",
+            "Justiça"
+          ],
+          "itens": [
+            {
+              "id": "reorg",
+              "texto": "\"Ninguém sabe o que vai acontecer com a gente depois da reorganização.\"",
+              "correta": 1,
+              "porque": "Falta de previsibilidade. Mesmo uma notícia ruim, mas clara, costuma ser menos ameaçadora do que não saber."
+            },
+            {
+              "id": "padrao-codigo",
+              "texto": "O Bruno fica irritado quando o Paulo impõe uma lib sem perguntar ao time.",
+              "correta": 2,
+              "porque": "Perdeu o controle sobre uma decisão que considera dele. Perguntar antes, mesmo sem mudar a decisão, reduz a ameaça."
+            },
+            {
+              "id": "promocao",
+              "texto": "A Letícia vê alguém com menos tempo de casa ser promovido e fica abalada.",
+              "correta": 4,
+              "porque": "A troca parece injusta. Explicar os critérios importa tanto quanto a decisão."
+            },
+            {
+              "id": "corrigido",
+              "texto": "Um sênior corrigido na frente de um estagiário reage com sarcasmo.",
+              "correta": 0,
+              "porque": "A correção pública diminuiu a posição dele no grupo. A mesma correção em particular provavelmente seria bem recebida."
+            },
+            {
+              "id": "almoco",
+              "texto": "O Caio fica quieto depois de ver o time combinar um happy hour no canal sem marcar ele.",
+              "correta": 3,
+              "porque": "Sentir-se fora do grupo. Para quem é novo, pequenos sinais de exclusão pesam muito."
+            },
+            {
+              "id": "voce",
+              "texto": "Você fica remoendo quando o Paulo apresenta à diretoria a ideia que você deu, sem citar você.",
+              "correta": 0,
+              "porque": "Status, com um pouco de Justiça. Reconhecer em você mesmo ajuda a não descontar no time."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Mapa dos seus gatilhos",
+          "instrucao": "Pense nas três últimas vezes em que você reagiu mais forte do que gostaria no trabalho. Para cada uma: o que aconteceu e qual domínio do SCARF foi ameaçado?",
+          "campos": [
+            {
+              "id": "g1",
+              "rotulo": "Primeira situação",
+              "exemplo": "O Paulo mudou a prioridade da sprint direto com a Fernanda, sem me avisar. Autonomia e Status."
+            },
+            {
+              "id": "g2",
+              "rotulo": "Segunda situação (opcional)"
+            },
+            {
+              "id": "g3",
+              "rotulo": "Terceira situação (opcional)"
+            },
+            {
+              "id": "padrao",
+              "rotulo": "Algum domínio se repete?",
+              "exemplo": "Autonomia. Eu reajo mal sempre que decidem por mim."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Na próxima vez que sentir uma reação forte, pergunte a você mesmo: \"qual dos cinco foi ameaçado?\". Só nomear. Não precisa resolver."
+        }
+      ]
+    },
+    {
+      "id": "m2-l3",
+      "numero": "2.3",
+      "titulo": "A pausa entre o estímulo e a resposta",
+      "ideia": "Você não controla o que sente, mas controla o que faz nos próximos dez segundos.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Nomear para acalmar",
+          "corpo": "Um estudo de Matthew Lieberman, na UCLA, mostrou algo simples: quando as pessoas **nomeiam** a emoção que estão sentindo (\"isso é raiva\"), a atividade da amígdala, a região ligada à reação de ameaça, diminui.\n\nNão é mágica, e não apaga a emoção. Mas cria um pequeno espaço entre sentir e agir.\n\nNa prática: em vez de \"o Paulo é um absurdo\", pense \"estou com raiva porque fui deixado de fora\". A segunda frase deixa você escolher o próximo passo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Três técnicas para os dez segundos",
+          "corpo": "1. **STOP.** Pare. Respire uma vez, devagar. Observe o que você sente e o que quer fazer. Prossiga, escolhendo.\n2. **A regra da mensagem na gaveta.** Escreveu algo com raiva? Salve como rascunho e releia depois de uma hora, ou depois de dormir. Quase sempre você vai apagar metade.\n3. **A pergunta antes da resposta.** Quando algo irrita numa reunião, faça uma pergunta antes de opinar: \"me ajuda a entender o que levou a isso?\". Ganha tempo e, muitas vezes, muda o que você ia dizer.\n\nNenhuma delas exige que você finja calma."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A mudança de prioridade",
+          "versoes": [
+            {
+              "rotulo": "Versão A: resposta na hora",
+              "tom": "ruim",
+              "texto": "Fernanda, às 18h, no canal: \"Paulo pediu para priorizar o relatório fiscal. Vai entrar na sprint.\"\n\nLíder, às 18h01: \"Sério que vamos mudar a sprint na quarta de novo? Assim fica impossível planejar qualquer coisa.\"",
+              "consequencia": "O time vê o líder irritado com a PM em público. A Fernanda se sente atacada e passa a conversar só com o Paulo. A discussão de verdade, sobre o custo da troca, nunca acontece."
+            },
+            {
+              "rotulo": "Versão B: pausa, depois resposta",
+              "tom": "bom",
+              "texto": "Líder, às 18h01, só na DM com a Fernanda: \"Vi. Amanhã às 9h, a gente olha junto o que sai da sprint para caber o fiscal? Quero levar para o Paulo o custo da troca.\"",
+              "consequencia": "A irritação continua, e tudo bem. Mas ela vira uma conversa com dados no dia seguinte, e não um atrito em público."
+            }
+          ]
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva a mensagem",
+          "contexto": "São 23h. Você acabou de ver que o deploy de hoje foi feito sem passar pelo review que vocês combinaram. Foi o Bruno. Você abre o Slack.",
+          "original": "\"Bruno, que palhaçada foi essa de deploy sem review? A gente combinou. Amanhã a gente conversa.\"",
+          "instrucao": "Escreva a mensagem que você mandaria depois de uma pausa, ou decida o que fazer no lugar de mandar uma mensagem.",
+          "referencia": "Nenhuma mensagem às 23h. Na manhã seguinte, em particular: \"Bruno, vi que o deploy de ontem foi sem o review que a gente combinou. Fiquei preocupado, porque esse é o módulo que mais dá incidente. Teve alguma coisa que te fez pular?\"",
+          "checklist": [
+            "Esperou passar o calor do momento?",
+            "Descreve o fato, sem rótulo (\"palhaçada\")?",
+            "Diz o que você sentiu, em vez de mostrar?",
+            "Abre espaço para a explicação dele?"
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escolha **uma** das três técnicas e use nesta semana. Anote no diário o que aconteceu nos dez segundos."
+        }
+      ]
+    },
+    {
+      "id": "m2-l4",
+      "numero": "2.4",
+      "titulo": "Pontos cegos",
+      "ideia": "Há coisas sobre você que o time inteiro vê e você não.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "A Janela de Johari",
+          "corpo": "Joseph Luft e Harrington Ingham propuseram, em 1955, um jeito simples de pensar no que se sabe sobre alguém. Dois eixos: o que **você** sabe sobre si e o que **os outros** sabem.\n\n- **Aberto:** você e os outros sabem. \"Sou direto nas reviews.\"\n- **Cego:** os outros sabem, você não. \"Você interrompe quem fala devagar.\"\n- **Oculto:** você sabe, os outros não. \"Tenho medo de não ser técnico o bastante.\"\n- **Desconhecido:** ninguém sabe ainda.\n\nCrescer como líder é, em boa parte, diminuir o quadrante cego. E isso só acontece de um jeito: perguntando."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Por que o ponto cego cresce quando você vira líder",
+          "corpo": "Quando você era colega, as pessoas falavam o que pensavam de você no café.\n\nAgora você influencia a avaliação delas, a carreira, as tarefas. Ninguém vai dizer de graça que você interrompe as pessoas, que suas mensagens às 22h estressam o time ou que você sempre escolhe o Bruno para os projetos legais.\n\nO silêncio não é sinal de que está tudo bem. É o efeito natural do poder. Por isso o pedido precisa vir de você, e ser específico."
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "Como pedir",
+          "questoes": [
+            {
+              "id": "m2-l4-q1",
+              "enunciado": "Qual pergunta tem mais chance de revelar um ponto cego?",
+              "alternativas": [
+                {
+                  "texto": "\"Você tem algum feedback para mim?\"",
+                  "correta": false,
+                  "explicacao": "Genérica demais. A resposta mais fácil, e a mais comum, é \"não, tá tudo ótimo\"."
+                },
+                {
+                  "texto": "\"Tem alguma coisa que eu faço nas reuniões que atrapalha você a participar?\"",
+                  "correta": true,
+                  "explicacao": "Específica, pressupõe que existe algo e se refere a um contexto que a pessoa conhece. Fica mais fácil lembrar de um exemplo."
+                },
+                {
+                  "texto": "\"Você acha que eu sou um bom líder?\"",
+                  "correta": false,
+                  "explicacao": "Pede um veredito, não uma informação. E é quase impossível responder \"não\" para quem decide sua avaliação."
+                },
+                {
+                  "texto": "\"Me diz meus três maiores defeitos, sem filtro.\"",
+                  "correta": false,
+                  "explicacao": "Parece corajosa, mas pressiona a pessoa a criticar muito de uma vez. Quase ninguém se sente seguro para isso."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Seu quadrante cego (um palpite)",
+          "instrucao": "Você não sabe o que está no seu ponto cego, por definição. Mas pode desconfiar. Escreva um palpite e de quem você vai pedir confirmação.",
+          "campos": [
+            {
+              "id": "palpite",
+              "rotulo": "O que pode estar no seu ponto cego?",
+              "exemplo": "Acho que eu respondo rápido demais quando alguém traz um problema, antes de a pessoa terminar."
+            },
+            {
+              "id": "quem",
+              "rotulo": "Duas pessoas que veriam isso de perto (só iniciais)",
+              "exemplo": "L. e R."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Essas duas pessoas são a sua missão da semana. Por enquanto, só escolha o momento: um 1:1 que já existe é o melhor lugar."
+        }
+      ]
+    },
+    {
+      "id": "m2-l5",
+      "numero": "2.5",
+      "titulo": "Energia, não só tempo",
+      "ideia": "Um líder esgotado não regula nada.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Para você",
+          "narrativa": "Pense nas últimas duas semanas.",
+          "pergunta": "Qual frase descreve melhor o seu fim de dia?",
+          "opcoes": [
+            "Cansado, mas com a sensação de que valeu.",
+            "Cansado e com a cabeça ainda no trabalho às 23h.",
+            "Sem energia nem para o que eu gosto de fazer.",
+            "Bem. Ainda tenho energia de sobra."
+          ],
+          "devolutiva": "Se você marcou a segunda ou a terceira, preste atenção nesta lição. O time não precisa de um líder que aguenta tudo. Precisa de um líder que ainda consegue escutar na sexta à tarde."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Quatro fontes de energia",
+          "corpo": "Tony Schwartz e Catherine McCarthy, num artigo da *Harvard Business Review* de 2007, propuseram gerenciar a energia, e não só o tempo. Eles falam em quatro dimensões:\n\n- **Física:** sono, comida, movimento, pausas.\n- **Emocional:** quanto do seu dia é passado em ameaça (irritado, ansioso) ou em recuperação.\n- **Mental:** blocos de foco em vez de troca constante de contexto.\n- **Propósito:** fazer coisas que importam para você.\n\nUm líder novo costuma cortar primeiro a física (sono, almoço na mesa) e a mental (agenda picada). As outras duas desabam logo depois."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Sinais de que você está no vermelho",
+          "corpo": "Repare se aparecem com frequência:\n\n- Você fica irritado com perguntas simples do time.\n- Você adia conversas que sabe que precisa ter.\n- Você volta a \"pegar o teclado\" para sentir que fez alguma coisa.\n- Você checa o Slack antes de levantar da cama.\n- Você não lembra da última vez em que almoçou sem tela.\n\nUm ou dois desses numa semana pesada é normal. Todos, por semanas seguidas, é um padrão. E se vier junto de insônia, desânimo constante ou sensação de não dar conta, vale procurar apoio profissional. Isso também é cuidar do time."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Seus rituais de recarga",
+          "instrucao": "Escolha um ritual pequeno, possível nesta semana, para cada uma das três dimensões. Pequeno mesmo.",
+          "campos": [
+            {
+              "id": "fisica",
+              "rotulo": "Física",
+              "exemplo": "Almoçar longe da mesa três vezes na semana."
+            },
+            {
+              "id": "mental",
+              "rotulo": "Mental",
+              "exemplo": "Um bloco de 90 minutos sem Slack na terça e na quinta de manhã."
+            },
+            {
+              "id": "emocional",
+              "rotulo": "Emocional",
+              "exemplo": "Cinco minutos de caminhada depois de reuniões difíceis, antes da próxima."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Coloque os três rituais na agenda **agora**, como compromissos. O que não está na agenda de um líder não acontece."
+        }
+      ]
+    },
+    {
+      "id": "m2-simulado",
+      "numero": "Simulado",
+      "titulo": "A reorganização de sexta",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m2-cenario-reorganizacao"
+        }
+      ]
+    },
+    {
+      "id": "m2-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m2-q1",
+              "enunciado": "Segundo o estudo de Barsade sobre contágio emocional, o que acontece quando o líder chega irritado a uma reunião?",
+              "alternativas": [
+                {
+                  "texto": "Nada, se ele não disser nada de agressivo.",
+                  "correta": false,
+                  "explicacao": "O humor passa mesmo sem palavras: tom de voz, postura, respostas curtas."
+                },
+                {
+                  "texto": "O humor tende a se espalhar pelo grupo e pode afetar as decisões tomadas.",
+                  "correta": true,
+                  "explicacao": "É o achado central. E como o líder tem mais poder, o efeito costuma ser maior."
+                },
+                {
+                  "texto": "O time fica mais produtivo, por causa da pressão.",
+                  "correta": false,
+                  "explicacao": "Pressão pode acelerar no curtíssimo prazo, mas um grupo sob ameaça fala menos e esconde problemas."
+                },
+                {
+                  "texto": "Só os mais juniores são afetados.",
+                  "correta": false,
+                  "explicacao": "Todos são afetados. Os mais juniores costumam ter menos espaço para perguntar o que está acontecendo."
+                }
+              ]
+            },
+            {
+              "id": "m2-q2",
+              "enunciado": "Qual é o primeiro componente da inteligência emocional, sem o qual os outros não funcionam?",
+              "alternativas": [
+                {
+                  "texto": "Empatia.",
+                  "correta": false,
+                  "explicacao": "Importante, mas você não regula nem percebe os outros com clareza se não percebe a si mesmo."
+                },
+                {
+                  "texto": "Autoconsciência.",
+                  "correta": true,
+                  "explicacao": "Perceber o que você sente enquanto sente é a base. Você não regula uma irritação que nem notou."
+                },
+                {
+                  "texto": "Habilidade social.",
+                  "correta": false,
+                  "explicacao": "É a mais visível, mas depende das anteriores."
+                },
+                {
+                  "texto": "Motivação.",
+                  "correta": false,
+                  "explicacao": "É um dos componentes, mas não a base dos outros."
+                }
+              ]
+            },
+            {
+              "id": "m2-q3",
+              "enunciado": "A empresa anuncia que dois times vão ser unidos sem dizer quem vai liderar. Quais domínios do SCARF são mais ameaçados?",
+              "alternativas": [
+                {
+                  "texto": "Certeza e Status.",
+                  "correta": true,
+                  "explicacao": "Não saber o que vem (Certeza) e não saber qual vai ser o seu papel (Status). Por isso a reação costuma ser forte mesmo antes de qualquer mudança real."
+                },
+                {
+                  "texto": "Só Justiça.",
+                  "correta": false,
+                  "explicacao": "Pode aparecer depois, se a decisão parecer injusta. Mas a ameaça imediata é outra."
+                },
+                {
+                  "texto": "Relacionamento, apenas.",
+                  "correta": false,
+                  "explicacao": "Aparece também, mas a falta de informação sobre papéis pesa mais."
+                },
+                {
+                  "texto": "Nenhum. É uma decisão de negócio.",
+                  "correta": false,
+                  "explicacao": "Decisões de negócio são exatamente as que mais disparam o SCARF."
+                }
+              ]
+            },
+            {
+              "id": "m2-q4",
+              "enunciado": "Você recebe, às 22h, uma mensagem que te irrita muito. O que a lição recomenda?",
+              "alternativas": [
+                {
+                  "texto": "Responder logo, para não acumular.",
+                  "correta": false,
+                  "explicacao": "Responder no pico da emoção é como a maior parte dos atritos escritos começa."
+                },
+                {
+                  "texto": "Escrever a resposta, guardar como rascunho e reler depois de dormir.",
+                  "correta": true,
+                  "explicacao": "Você pode até escrever o que sente. Só não envie. Na releitura, quase sempre você corta metade."
+                },
+                {
+                  "texto": "Ignorar a mensagem para sempre.",
+                  "correta": false,
+                  "explicacao": "Fugir do assunto não é regular. A conversa precisa acontecer, só que em outro momento."
+                },
+                {
+                  "texto": "Encaminhar para o seu gestor resolver.",
+                  "correta": false,
+                  "explicacao": "Transfere o problema e, muitas vezes, aumenta o conflito."
+                }
+              ]
+            },
+            {
+              "id": "m2-q5",
+              "enunciado": "Por que o ponto cego de um líder tende a crescer depois da promoção?",
+              "alternativas": [
+                {
+                  "texto": "Porque líderes têm menos autoconsciência.",
+                  "correta": false,
+                  "explicacao": "Não é uma questão de capacidade. É de contexto."
+                },
+                {
+                  "texto": "Porque as pessoas passam a ter mais a perder ao criticar quem influencia a carreira delas.",
+                  "correta": true,
+                  "explicacao": "O poder diminui o feedback espontâneo. Por isso o líder precisa pedir, e pedir de um jeito específico."
+                },
+                {
+                  "texto": "Porque o líder passa menos tempo com o time.",
+                  "correta": false,
+                  "explicacao": "Pode contribuir, mas o principal é o efeito do poder."
+                },
+                {
+                  "texto": "Porque o time fica com inveja.",
+                  "correta": false,
+                  "explicacao": "Não é o mecanismo principal, e supor isso fecha você para o feedback."
+                }
+              ]
+            },
+            {
+              "id": "m2-q6",
+              "enunciado": "Há três semanas você dorme mal, adia conversas e voltou a codar à noite. O que faz mais sentido?",
+              "alternativas": [
+                {
+                  "texto": "Aguentar até o fim do trimestre, quando a pressão diminui.",
+                  "correta": false,
+                  "explicacao": "Padrões de semanas raramente se resolvem sozinhos, e o time sente antes de você."
+                },
+                {
+                  "texto": "Tratar como um sinal de alerta: rever a agenda com o seu gestor, criar rituais de recarga e, se persistir, procurar apoio profissional.",
+                  "correta": true,
+                  "explicacao": "São sinais de esgotamento. Agir cedo protege você e o time. Pedir ajuda não é fraqueza: é responsabilidade."
+                },
+                {
+                  "texto": "Tirar um fim de semana de folga e voltar com tudo.",
+                  "correta": false,
+                  "explicacao": "Ajuda, mas não muda o padrão que causou o cansaço."
+                },
+                {
+                  "texto": "Não contar para ninguém, para não passar insegurança.",
+                  "correta": false,
+                  "explicacao": "Esconder costuma aumentar o problema. E o time, de todo jeito, percebe."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 2",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Em que tipo de situação você costuma perder a calma no trabalho? O que essas situações têm em comum?",
+            "Quando você está num dia ruim, o que o time vê de fora?",
+            "Qual domínio do SCARF mais mexe com você? De onde você acha que isso vem?",
+            "O que você tem cortado da sua rotina para dar conta do trabalho? Quanto tempo mais isso se sustenta?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2-missao",
+      "numero": "Missão",
+      "titulo": "Ilumine um ponto cego",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "Ilumine um ponto cego",
+          "contexto": "Peça a **duas pessoas** um feedback sobre um possível ponto cego seu (o palpite da Lição 2.4, ou outro).",
+          "passos": [
+            "Escolha duas pessoas que trabalham perto de você e o momento: o 1:1 é o melhor lugar.",
+            "Faça uma pergunta específica. Ex.: \"Tem alguma coisa que eu faço nas reuniões que atrapalha você a participar?\"",
+            "Aguente o silêncio. Se a resposta for \"nada\", pergunte de outro jeito ou peça para pensarem até a semana seguinte.",
+            "Agradeça e não se defenda, mesmo que discorde.",
+            "Escolha uma coisa que você ouviu e conte para a pessoa o que vai tentar mudar."
+          ],
+          "pergunta": "Em até 3 linhas: o que você ouviu, o que mais te surpreendeu e o que você vai tentar mudar.",
+          "conquista": {
+            "titulo": "Ponto cego iluminado",
+            "mensagem": "Pedir para ouvir o que ninguém conta é um dos atos mais raros de um líder. Você fez duas vezes."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Sigal Barsade, \"The Ripple Effect: Emotional Contagion and Its Influence on Group Behavior\", *Administrative Science Quarterly* (2002).",
+    "Daniel Goleman, *Inteligência emocional* (1995) e \"What Makes a Leader?\", *Harvard Business Review* (1998).",
+    "David Rock, \"SCARF: a brain-based model for collaborating with and influencing others\", *NeuroLeadership Journal* (2008).",
+    "Matthew Lieberman et al., \"Putting Feelings Into Words: Affect Labeling Disrupts Amygdala Activity\", *Psychological Science* (2007).",
+    "Joseph Luft e Harrington Ingham, \"The Johari Window\" (1955).",
+    "Tony Schwartz e Catherine McCarthy, \"Manage Your Energy, Not Your Time\", *Harvard Business Review* (2007).",
+    "Tasha Eurich, *Insight* (2017). Autoconhecimento interno e externo, e por que perguntar \"o quê\" em vez de \"por quê\"."
+  ]
+}

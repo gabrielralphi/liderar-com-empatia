@@ -170,7 +170,7 @@ export const TelaClassificacao = z
     tipo: z.literal("classificacao"),
     titulo: z.string(),
     instrucao: Md,
-    categorias: z.array(z.string()).min(2).max(4),
+    categorias: z.array(z.string()).min(2).max(5),
     itens: z.array(z.object({ id: z.string(), texto: z.string(), correta: z.number().int(), porque: Md })).min(2),
   })
   .refine((t) => t.itens.every((i) => i.correta >= 0 && i.correta < t.categorias.length), "item com categoria correta fora da lista");

@@ -1,0 +1,380 @@
+{
+  "id": "m3-cenario-retro-renata",
+  "moduleId": "m3",
+  "kind": "branching-scenario",
+  "title": "A Renata na retro",
+  "subtitle": "Uma explosão no meio da retro, e tudo o que veio antes dela",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "escuta",
+    "seguranca",
+    "conflito"
+  ],
+  "techniques": [
+    "escuta-em-3-niveis",
+    "perguntas-abertas",
+    "parafrase",
+    "empatia-cognitiva"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "renata",
+      "name": "Renata",
+      "role": "QA sênior do time."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-solucao",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "consertou",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "consertou"
+          }
+        ]
+      },
+      "why": "Você trouxe soluções antes de entender o problema, mais de uma vez ou na decisão final."
+    },
+    {
+      "ending": "fim-ouvida",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 4
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 5
+            }
+          }
+        ]
+      },
+      "why": "Você reconheceu, escutou com atenção e transformou o que ouviu em ação com o time."
+    },
+    {
+      "ending": "fim-silencio",
+      "when": "default",
+      "why": "Em algum momento a conversa se perdeu: foi interrompida, virou sobre você ou não voltou ao time."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Quinta-feira, 16h, na retro",
+      "narrative": [
+        "A retro está no item \"o que não foi bem\". Alguém cola um post-it: \"bug de arredondamento chegou em produção\".",
+        "A Renata, que estava quieta, fala de repente, com a voz tremendo: \"Eu cansei de ser a única que se importa com qualidade aqui. Eu aviso, ninguém escuta, e depois o bug é culpa do QA.\"",
+        "Ela respira fundo e olha para a tela. Silêncio. O Bruno começa a responder: \"Pera, isso não é justo...\""
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Interromper o Bruno e dizer: \"Gente, vamos manter a retro construtiva, por favor.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Você cuidou da reunião, não da pessoa",
+            "body": "O pedido de \"construtivo\" soa como uma bronca na Renata. Ela pede desculpas e não fala mais nada. O assunto, que era sério, vira constrangimento."
+          },
+          "next": "n2",
+          "tags": [
+            "calou"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Deixar o Bruno responder. É bom que eles resolvam entre eles.",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Sem mediação, a conversa vira defesa",
+            "body": "O Bruno explica, ponto a ponto, por que a crítica é injusta. A Renata escuta, sem responder. Ele pode até ter razão em alguns pontos, mas ela sai da retro com a certeza de que ninguém escuta."
+          },
+          "next": "n2",
+          "tags": [
+            "calou"
+          ]
+        },
+        {
+          "id": "n1-c",
+          "text": "\"Bruno, só um segundo. Renata, dá para ver que isso vem acumulando, e é importante. Quero entender direito. Topa conversar comigo logo depois da retro? E a gente traz o assunto de volta para o time.\"",
+          "effects": {
+            "time": 1,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Reconhecer agora, entender depois",
+            "body": "Você não ignorou o que ela disse, nem transformou a retro num julgamento ao vivo. Ela acena com a cabeça. O Bruno também: ele vai ter espaço depois."
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-d",
+          "text": "\"Renata, você tem razão. Pessoal, a partir de agora nenhum PR sobe sem aprovação do QA.\"",
+          "effects": {
+            "time": 0,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Uma regra antes de entender o problema",
+            "body": "A Renata se sente defendida por um momento. Mas a regra caiu do céu, o time se sente acusado, e você ainda não sabe o que exatamente ela tentou avisar e não foi ouvido."
+          },
+          "next": "n2",
+          "tags": [
+            "consertou"
+          ]
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "Depois da retro",
+      "narrative": [
+        "Você e a Renata numa sala. Ela já está mais calma, mas os olhos ainda estão vermelhos.",
+        "\"Desculpa pelo que aconteceu. Não era para ter sido daquele jeito. É que eu avisei desse arredondamento duas semanas atrás, no canal, e ninguém respondeu. E não é a primeira vez.\""
+      ],
+      "prompt": "Como você conduz a conversa?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "\"Entendi. Vou criar uma regra: todo alerta do QA vira um ticket com prioridade alta.\"",
+          "effects": {
+            "time": 0,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "A solução chegou antes da escuta",
+            "body": "A regra pode até ajudar. Mas você não perguntou o que \"não é a primeira vez\" quer dizer, nem como ela está. Ela sai com um processo novo e a sensação de que, de novo, ninguém ouviu."
+          },
+          "next": "n3",
+          "tags": [
+            "consertou"
+          ]
+        },
+        {
+          "id": "n2-b",
+          "text": "\"Não precisa pedir desculpa. Me conta mais: o que mais tem acontecido que faz você sentir que avisa e ninguém escuta?\" Depois, parafrasear: \"Então você avisa, o aviso se perde no canal, e quando o bug aparece, a cobrança cai em você. É isso?\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Pergunta aberta e paráfrase",
+            "body": "Ela fala por 15 minutos. Aparece um padrão: os alertas dela chegam no canal geral, que tem 200 mensagens por dia, e ninguém é dono de responder. E aparece algo que você não sabia: ela tem sido cobrada pelo Paulo pelos bugs em produção. \"É isso\", ela diz, aliviada."
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2-c",
+          "text": "\"Te entendo demais. No meu antigo time, eu era o único que escrevia testes, e era exaustivo...\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Conexão que vira monólogo",
+            "body": "Você queria mostrar que entende. Mas a conversa virou sobre a sua experiência, e o que ela ia contar ficou para outro dia."
+          },
+          "next": "n3",
+          "tags": [
+            "calou"
+          ]
+        },
+        {
+          "id": "n2-d",
+          "text": "\"Você tem toda razão. O Bruno e o pessoal são bem descuidados com qualidade mesmo.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Empatia emocional, sem critério",
+            "body": "Ela se sente validada por um momento. Mas você acabou de criticar o time pelas costas, para alguém do time. A próxima conversa entre ela e o Bruno vai ser ainda mais difícil, e ela sabe que você pode falar dela assim também."
+          },
+          "next": "n3",
+          "tags": [
+            "calou"
+          ]
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Na segunda-feira",
+      "narrative": [
+        "Na daily, a Renata parece bem. Ela até brincou com o Bruno sobre um teste quebrado.",
+        "O assunto da retro não voltou a aparecer. Você tem 15 minutos livres antes da planning."
+      ],
+      "prompt": "O que você faz com o que ouviu?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "Nada. Ela parece bem, e não quer expor ela de novo.",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Bem não é resolvido",
+            "body": "O clima melhorou, mas a causa continua lá. Daqui a um mês, outro alerta dela vai se perder no canal, e a próxima explosão vai ser maior, ou não vai haver explosão: ela simplesmente vai parar de avisar."
+          },
+          "next": null,
+          "tags": [
+            "calou"
+          ]
+        },
+        {
+          "id": "n3-b",
+          "text": "Combinar com a Renata o que levar ao time, e na planning dizer: \"Na retro, a Renata trouxe um ponto importante: os alertas de qualidade se perdem no canal. Quero que a gente decida junto como resolver.\" E, à parte, falar com o Paulo sobre a cobrança em cima dela.",
+          "effects": {
+            "time": 2,
+            "resultado": 2,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "A escuta virou ação, com o time e com permissão",
+            "body": "Você levou a necessidade dela, não a emoção, e com o consentimento dela. O time propõe um canal só para alertas de QA, com rodízio de quem responde. E o Paulo passa a olhar bugs em produção como problema do time, não do QA."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-c",
+          "text": "Anunciar na planning a regra: \"Todo alerta do QA vira ticket de prioridade alta. Sem exceção.\"",
+          "effects": {
+            "time": 0,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Resolve o sintoma por decreto",
+            "body": "A regra é razoável, mas veio pronta. O time cumpre de má vontade, e alguém comenta que \"agora QA manda no backlog\". A Renata, que não foi consultada, fica no meio."
+          },
+          "next": null,
+          "tags": [
+            "consertou"
+          ]
+        }
+      ]
+    },
+    "fim-ouvida": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: a Renata foi ouvida",
+      "when": "Seis semanas depois",
+      "narrative": [
+        "O canal de alertas de qualidade tem rodízio semanal, e nenhum aviso ficou sem resposta. Dois bugs foram pegos antes de chegar a produção.",
+        "Numa retro, a Renata escreve no post-it: \"me sinto ouvida\". O Bruno pede a ela uma revisão do plano de testes da migração."
+      ],
+      "lesson": "Você reconheceu a emoção na hora, deixou para entender com calma e só depois levou ao time a necessidade que estava por trás dela, com a permissão dela.",
+      "takeaways": [
+        "Uma explosão é quase sempre o fim de uma história longa. Pergunte pela história.",
+        "Paráfrase confirma que você entendeu, e mostra à pessoa que ela foi ouvida.",
+        "Escuta de verdade termina em ação: com o time, e não por cima dele."
+      ],
+      "relatedLessons": [
+        "m3-l1",
+        "m3-l3",
+        "m3-l5"
+      ]
+    },
+    "fim-solucao": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o processo sem escuta",
+      "when": "Seis semanas depois",
+      "narrative": [
+        "Existe uma regra nova para alertas do QA. Ela é cumprida, mas ninguém gosta dela, e os tickets de \"prioridade alta\" viraram ruído.",
+        "A Renata voltou a avisar menos. Ela comentou com outra QA: \"pelo menos agora tem um processo\"."
+      ],
+      "lesson": "Você agiu rápido, e isso parecia cuidado. Mas resolveu o problema que imaginou, antes de ouvir o que ela tinha para contar.",
+      "takeaways": [
+        "Solução rápida para um problema mal entendido cria um problema novo.",
+        "Quem não participa da solução, não se compromete com ela.",
+        "Antes de consertar, pergunte o que mais está acontecendo."
+      ],
+      "relatedLessons": [
+        "m3-l1",
+        "m3-l2"
+      ]
+    },
+    "fim-silencio": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o silêncio",
+      "when": "Seis semanas depois",
+      "narrative": [
+        "As retros ficaram mais tranquilas. Até demais: ninguém cola post-it sobre qualidade.",
+        "A Renata pediu transferência para o time de Antifraude. Na conversa de saída, disse: \"Aqui eu cansei de falar sozinha\"."
+      ],
+      "lesson": "Você deixou a conversa se perder: na retro, no 1:1 ou na semana seguinte. A Renata aprendeu que falar não muda nada.",
+      "takeaways": [
+        "Quando alguém explode, o pior que pode acontecer é nada.",
+        "Ouvir sem agir também é uma resposta, e o time a entende.",
+        "Concordar com a crítica a outros, em particular, destrói a confiança dos dois lados."
+      ],
+      "relatedLessons": [
+        "m3-l2",
+        "m3-l4",
+        "m3-l5"
+      ]
+    }
+  }
+}
