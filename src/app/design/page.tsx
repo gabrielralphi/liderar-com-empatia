@@ -10,6 +10,32 @@ import { Progresso } from "@/components/ui/progress";
 import { RadarLideranca } from "@/components/ui/radar";
 import { Textarea } from "@/components/ui/textarea";
 import { aplicarTema } from "@/components/app/lider-provider";
+import * as T from "@/components/licao/telas";
+import { conteudos } from "@/lib/content";
+import type { Tela } from "@/lib/content/schema";
+
+const tiposDeTela = ["enquete", "bom-ruim", "classificacao", "quiz", "escrita", "reescrita", "acao", "reflexao"] as const;
+const exemplos = tiposDeTela
+  .map((tipo) => Object.values(conteudos).flatMap((c) => c.licoes.flatMap((l) => l.telas)).find((t) => t.tipo === tipo))
+  .filter((t): t is Tela => !!t);
+
+function ExemploTela({ tela }: { tela: Tela }) {
+  const [estado, setEstado] = useState<unknown>(undefined);
+  const p = { estado: estado as never, onEstado: setEstado as never };
+  return (
+    <Card>
+      <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-texto-suave">{tela.tipo}</p>
+      {tela.tipo === "enquete" && <T.TelaEnquete tela={tela} {...p} />}
+      {tela.tipo === "bom-ruim" && <T.TelaBomRuim tela={tela} {...p} />}
+      {tela.tipo === "classificacao" && <T.TelaClassificacao tela={tela} {...p} />}
+      {tela.tipo === "quiz" && <T.TelaQuiz tela={{ ...tela, questoes: tela.questoes.slice(0, 1) }} onResposta={() => {}} {...p} />}
+      {tela.tipo === "escrita" && <T.TelaEscrita tela={tela} {...p} />}
+      {tela.tipo === "reescrita" && <T.TelaReescrita tela={tela} {...p} />}
+      {tela.tipo === "acao" && <T.TelaAcao tela={tela} {...p} />}
+      {tela.tipo === "reflexao" && <T.TelaReflexao tela={tela} {...p} />}
+    </Card>
+  );
+}
 
 const cores = [
   ["fundo", "Fundo (areia)"],
@@ -149,6 +175,13 @@ export default function Design() {
           <label htmlFor="ex-texto" className="font-medium">Campo de texto</label>
           <Textarea id="ex-texto" className="mt-2 min-h-28" placeholder="Escreva aqui…" />
         </div>
+      </Secao>
+
+      <Secao titulo="Telas de lição">
+        <p className="text-texto-suave">Exemplos reais do conteúdo, interativos. Responda para ver a devolutiva.</p>
+        {exemplos.map((t) => (
+          <ExemploTela key={t.tipo} tela={t} />
+        ))}
       </Secao>
 
       <Secao titulo="Entrada do diário">
