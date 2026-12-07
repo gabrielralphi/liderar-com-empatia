@@ -1,0 +1,428 @@
+{
+  "id": "m4-cenario-1-1-caio",
+  "moduleId": "m4",
+  "kind": "branching-scenario",
+  "title": "O 1:1 do Caio",
+  "subtitle": "Pauta vazia, um assunto que ninguém quer puxar e o ciclo de avaliação chegando",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "escuta",
+    "feedback",
+    "energia"
+  ],
+  "techniques": [
+    "1-1",
+    "banco-de-perguntas",
+    "grow",
+    "stay-interview"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "role": "Dev júnior, 6 meses de casa. Fala pouco nas cerimônias."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena, 2 anos de casa."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-promessa",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "promessa",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "promessa"
+          }
+        ]
+      },
+      "why": "Você prometeu resultados sem um plano para alcançá-los."
+    },
+    {
+      "ending": "fim-espaco",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 4
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 4
+            }
+          }
+        ]
+      },
+      "why": "Você abriu espaço, escutou e transformou a conversa em combinados acompanhados."
+    },
+    {
+      "ending": "fim-status",
+      "when": "default",
+      "why": "Em algum momento o 1:1 voltou a ser sobre status, e o que importava ficou de fora."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Quarta-feira, 14h",
+      "narrative": [
+        "1:1 com o Caio. A pauta no documento está vazia, como nas últimas três semanas.",
+        "Ele abre a câmera e diz: \"Então... sem muita novidade. Terminei o ajuste do webhook, estou começando o relatório de conciliação. Acho que é isso.\"",
+        "Ele sorri e fica esperando."
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "\"Beleza! Então vamos liberar esse tempo. Qualquer coisa me chama.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Você confirmou que o 1:1 é opcional",
+            "body": "O Caio volta ao trabalho com 25 minutos a mais e a mesma coisa que vinha carregando. Para ele, a mensagem foi: o 1:1 é para quando tem problema, e eu não posso ser o problema."
+          },
+          "next": "n2-status",
+          "tags": [
+            "status"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "\"Caio, percebi que os nossos 1:1s têm sido só status. Isso é responsabilidade minha. Hoje quero tentar diferente: numa escala de 1 a 10, como está a sua energia nas últimas semanas?\"",
+          "effects": {
+            "time": 1,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Assumir o formato e abrir a porta",
+            "body": "Ele hesita. \"Uns... 5, acho.\" Você espera. Conta até sete. \"É que... posso falar uma coisa meio chata?\""
+          },
+          "next": "n2-aberto"
+        },
+        {
+          "id": "n1-c",
+          "text": "\"Caio, você precisa trazer pauta para o 1:1. É o seu espaço.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Certo no conteúdo, errado na forma",
+            "body": "É verdade que o espaço é dele. Mas virou cobrança. O Caio pede desculpas e, na semana seguinte, traz uma pauta com três itens de status."
+          },
+          "next": "n2-status",
+          "tags": [
+            "status"
+          ]
+        },
+        {
+          "id": "n1-d",
+          "text": "\"Que bom! Aproveitando, você viu o feedback da Renata sobre os testes do webhook?\"",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "A sua pauta ocupou o espaço",
+            "body": "O assunto é útil, e o Caio anota tudo. Mas o 1:1 inteiro foi sobre o que você precisava, e ele sai sem ter dito nada."
+          },
+          "next": "n2-status",
+          "tags": [
+            "status"
+          ]
+        }
+      ]
+    },
+    "n2-aberto": {
+      "type": "decision",
+      "step": 2,
+      "when": "No mesmo 1:1",
+      "narrative": [
+        "\"Eu vi sem querer, numa planilha compartilhada, quanto o Bruno ganha. E... eu sei que ele é sênior, mas eu sinto que estou parado. Já faz seis meses e eu nem sei o que precisa acontecer para eu crescer.\"",
+        "Ele olha para baixo. Parece arrependido de ter falado."
+      ],
+      "prompt": "Como você responde?",
+      "choices": [
+        {
+          "id": "n2a-a",
+          "text": "\"Entendo totalmente. Vou falar com o RH e ver se consigo um aumento para você.\"",
+          "effects": {
+            "time": 0,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Uma promessa que não é só sua",
+            "body": "O Caio fica aliviado, por agora. Mas você não sabe se consegue, e ele vai lembrar dessa frase em cada 1:1 até que algo aconteça."
+          },
+          "next": "n3",
+          "tags": [
+            "promessa"
+          ]
+        },
+        {
+          "id": "n2a-b",
+          "text": "\"Obrigado por me contar, sei que não foi fácil. Duas coisas: sobre a planilha, vou avisar quem cuida para restringir o acesso, sem citar você. E sobre crescer, quero entender melhor: daqui a um ano, o que você gostaria de estar fazendo que não faz hoje?\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Acolher, cuidar do que é sério e abrir o GROW",
+            "body": "Você não fingiu que a planilha não existe nem expôs ninguém, e trocou a conversa sobre salário do Bruno por uma conversa sobre o crescimento do Caio. Ele pensa e diz: \"Queria ser a pessoa que entende o fluxo de pagamentos de ponta a ponta.\""
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2a-c",
+          "text": "\"Salário não é uma coisa que eu decido, Caio. Isso é com o RH.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Tecnicamente correto, humanamente fechado",
+            "body": "Pode ser que você realmente não decida o salário. Mas o Caio falou de algo maior: sentir-se parado. A resposta fechou a porta para os dois assuntos."
+          },
+          "next": "n3",
+          "tags": [
+            "status"
+          ]
+        }
+      ]
+    },
+    "n2-status": {
+      "type": "decision",
+      "step": 2,
+      "when": "Três semanas depois",
+      "narrative": [
+        "Os 1:1s com o Caio continuam curtos. Hoje, ele cancelou o dele: \"Sem pauta essa semana, pode ser?\"",
+        "No mesmo dia, a Letícia comenta, de passagem: \"O Caio anda meio pra baixo, né? Ele falou algo sobre estar estagnado.\""
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n2s-a",
+          "text": "Aceitar o cancelamento. Se ele quisesse falar, teria falado.",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "O silêncio dele é uma resposta",
+            "body": "Ele falou, só que não com você. Agora o assunto circula no time, e você é o último a saber."
+          },
+          "next": "n3",
+          "tags": [
+            "status"
+          ]
+        },
+        {
+          "id": "n2s-b",
+          "text": "Responder: \"Pode ser, mas queria muito manter. Tenho uma pergunta para você, e a gente pode encerrar em 15 minutos se for o caso.\" No 1:1, perguntar: \"Daqui a um ano, o que você gostaria de estar fazendo que não faz hoje?\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Recuperar o espaço sem pressionar",
+            "body": "Você manteve o 1:1 sem transformá-lo em cobrança. Depois de um silêncio, o Caio conta que se sente parado, e que não sabe o que precisa acontecer para crescer."
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2s-c",
+          "text": "Chamar o Caio e dizer: \"A Letícia me contou que você se sente estagnado. Vamos falar sobre isso?\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Você expôs quem te contou",
+            "body": "O Caio fica constrangido e, provavelmente, vai parar de desabafar com a Letícia também. A informação que você recebeu em confiança virou um problema entre os dois."
+          },
+          "next": "n3",
+          "tags": [
+            "status"
+          ]
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Dois meses depois",
+      "narrative": [
+        "O ciclo de avaliação está chegando. O Caio vai perguntar, mais cedo ou mais tarde, o que mudou desde aquela conversa sobre crescer."
+      ],
+      "prompt": "O que aconteceu nesses dois meses?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "Vocês montaram juntos um plano: ele assumiu a conciliação de ponta a ponta, com o Bruno como par nas duas primeiras semanas. Cada 1:1 começa revisando o plano. Você também levou ao Paulo o caso dele para a próxima revisão salarial, deixando claro ao Caio que a decisão não é só sua.",
+          "effects": {
+            "time": 2,
+            "resultado": 2,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Combinados que viram rotina",
+            "body": "O Caio sabe o que está fazendo para crescer, e sabe o que você está fazendo. A conversa sobre salário acontece com expectativas claras."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-b",
+          "text": "Você disse a ele, várias vezes, que ele \"está no caminho\" e que \"a promoção é questão de tempo\".",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Encorajamento sem plano",
+            "body": "Ele acredita em você por um tempo. Mas \"questão de tempo\" sem critério não é uma promessa que ele consegue acompanhar, e você também não."
+          },
+          "next": null,
+          "tags": [
+            "promessa"
+          ]
+        },
+        {
+          "id": "n3-c",
+          "text": "Os 1:1s voltaram a ser de status. O assunto não voltou mais.",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "A porta fechou sozinha",
+            "body": "Ninguém fechou de propósito. Mas, sem combinados, a conversa importante se perdeu entre as urgências."
+          },
+          "next": null,
+          "tags": [
+            "status"
+          ]
+        }
+      ]
+    },
+    "fim-espaco": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: um espaço de verdade",
+      "when": "No ciclo de avaliação",
+      "narrative": [
+        "O Caio chega à avaliação com um documento: o que fez na conciliação, o que aprendeu e o que quer a seguir. Você assina embaixo quase tudo.",
+        "Ele ainda não foi promovido, mas sabe exatamente o que falta. E os 1:1s dele agora têm pauta: escrita por ele."
+      ],
+      "lesson": "Você devolveu o 1:1 ao Caio, aguentou o silêncio, cuidou do que era sério e transformou um desabafo num plano que vocês dois acompanham.",
+      "takeaways": [
+        "O 1:1 é o lugar onde o que importa aparece, se você der espaço.",
+        "Promessa honesta tem um próximo passo e um prazo, não um resultado garantido.",
+        "Combinados escritos e revisados viram confiança."
+      ],
+      "relatedLessons": [
+        "m4-l1",
+        "m4-l3",
+        "m4-l4",
+        "m4-l5"
+      ]
+    },
+    "fim-promessa": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a promessa que não veio",
+      "when": "No ciclo de avaliação",
+      "narrative": [
+        "O Caio chega à avaliação esperando o aumento, ou a promoção, de que vocês falaram. Nenhum dos dois acontece.",
+        "Ele não discute. Duas semanas depois, aceita uma proposta de outra empresa."
+      ],
+      "lesson": "Você quis acolher, e prometeu o que não era só seu. A confiança não caiu quando a promoção não veio: caiu quando ficou claro que a promessa nunca teve um plano.",
+      "takeaways": [
+        "\"Vou resolver\" sem plano é pior do que \"não sei, mas vou descobrir\".",
+        "Expectativa sem critério vira frustração com data marcada.",
+        "Na dúvida, prometa o próximo passo, não o resultado."
+      ],
+      "relatedLessons": [
+        "m4-l4",
+        "m4-l5"
+      ]
+    },
+    "fim-status": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o status report",
+      "when": "No ciclo de avaliação",
+      "narrative": [
+        "Na avaliação, o Caio está tenso e diz que se sente parado há meses. É a primeira vez que você ouve isso dele.",
+        "Você percebe que, em oito meses de 1:1s, nunca perguntou para onde ele queria ir."
+      ],
+      "lesson": "Os 1:1s existiram, mas não eram dele. O que importava aparecia em outros lugares, ou não aparecia.",
+      "takeaways": [
+        "Um 1:1 de status é uma daily com outro nome.",
+        "Pauta vazia é um convite para uma pergunta, não para encerrar.",
+        "Se você só descobre na avaliação, o 1:1 não estava funcionando."
+      ],
+      "relatedLessons": [
+        "m4-l1",
+        "m4-l2",
+        "m4-l3"
+      ]
+    }
+  }
+}

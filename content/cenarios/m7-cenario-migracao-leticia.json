@@ -1,0 +1,380 @@
+{
+  "id": "m7-cenario-migracao-leticia",
+  "moduleId": "m7",
+  "kind": "branching-scenario",
+  "title": "A migração da Letícia",
+  "subtitle": "Um projeto crítico, uma pessoa pronta para crescer e um jeito de fazer que não é o seu",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "delegacao",
+    "feedback",
+    "energia"
+  ],
+  "techniques": [
+    "intencao-do-lider",
+    "niveis-de-delegacao",
+    "extreme-ownership",
+    "disagree-and-commit"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena, 2 anos de casa."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-retomada",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "retomou",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "retomou"
+          }
+        ]
+      },
+      "why": "Você pegou a decisão de volta mais de uma vez, ou na reta final."
+    },
+    {
+      "ending": "fim-autonomia",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 5
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 5
+            }
+          }
+        ]
+      },
+      "why": "Você delegou com intenção, acompanhou o que era crítico e assumiu o resultado."
+    },
+    {
+      "ending": "fim-abandono",
+      "when": "default",
+      "why": "Em algum momento a Letícia ficou sem contexto ou sem apoio, e o que deu errado ficou com ela."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Segunda-feira, 10h",
+      "narrative": [
+        "A migração do Postgres 12 para o 16 precisa sair neste trimestre. É crítica: o banco de pagamentos não pode ficar mais que alguns minutos fora.",
+        "Você já fez duas migrações parecidas e sabe exatamente como faria. Mas quer que a Letícia lidere: ela pediu um desafio de arquitetura no último 1:1, e é a candidata natural à promoção.",
+        "Você a chama para conversar."
+      ],
+      "prompt": "Como você passa a migração?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "\"Letícia, a migração é sua. Confio em você. Qualquer coisa, me chama.\"",
+          "effects": {
+            "time": 0,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Autonomia sem contexto",
+            "body": "Ela fica animada e assustada na mesma medida. Você não falou do limite de downtime, nem do que já deu errado nas suas migrações anteriores. Ela vai descobrir sozinha."
+          },
+          "next": "n2",
+          "tags": [
+            "abdicou"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Explicar o propósito (o 12 sai de suporte), o resultado (no máximo 5 minutos fora), os limites (nada de janela em horário comercial) e o que deu errado nas suas migrações. Combinar o nível 5: ela decide, depois de te ouvir. Checkpoints: desenho na sexta e plano de rollback antes da janela.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Intenção completa e nível combinado",
+            "body": "Ela sai com uma pasta de anotações e uma pergunta boa: \"E se eu escolher um caminho diferente do que você fez?\" Você responde: \"Então você me conta por quê, na sexta.\""
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-c",
+          "text": "Escrever um documento com o passo a passo exato que você usou nas outras migrações e pedir que ela siga.",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Delegou a execução, não a decisão",
+            "body": "A migração provavelmente vai funcionar. Mas a Letícia, que pediu um desafio de arquitetura, recebeu um checklist. Ela executa sem pensar e não aprende o que você queria que ela aprendesse."
+          },
+          "next": "n2",
+          "tags": [
+            "retomou"
+          ]
+        },
+        {
+          "id": "n1-d",
+          "text": "Passar a migração para ela, mas pedir que toda decisão técnica passe pela sua aprovação antes.",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Nível 3 com nome de nível 7",
+            "body": "Na prática, você continua decidindo tudo, e ela vira intermediária entre você e o código. Em duas semanas, ela já espera a sua aprovação até para nomes de variáveis."
+          },
+          "next": "n2",
+          "tags": [
+            "retomou"
+          ]
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "Três semanas depois",
+      "narrative": [
+        "A Letícia escolheu uma estratégia de replicação lógica com escrita dupla por duas semanas. Você teria feito diferente: um dump com janela de manutenção curta, como fez das outras vezes.",
+        "A abordagem dela é mais complexa, mas tem uma vantagem real: quase nenhum downtime. E tem um risco: a escrita dupla pode gerar inconsistência se não for bem monitorada."
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "Pedir que ela troque para o dump com janela. Você sabe que funciona.",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Você retomou a decisão",
+            "body": "A migração vai ser mais simples. Mas a Letícia aprendeu que a decisão era sua o tempo todo. A próxima vez que você delegar, ela vai perguntar qual é a resposta certa antes de começar."
+          },
+          "next": "n3",
+          "tags": [
+            "retomou"
+          ]
+        },
+        {
+          "id": "n2-b",
+          "text": "No checkpoint, perguntar o raciocínio dela e como ela vai detectar inconsistências. Sugerir, como opção, uma verificação de contagem por tabela a cada hora. Deixar a decisão com ela.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Perguntar o que é crítico, deixar o resto",
+            "body": "Ela tinha pensado em quase tudo, menos no monitoramento contínuo. Ela adota a sua sugestão, com um ajuste dela. A decisão continua sendo dela, e agora mais segura."
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2-c",
+          "text": "Não dizer nada. Se você delegou, não deve interferir.",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Ausência não é confiança",
+            "body": "Era um checkpoint combinado, e a pergunta sobre inconsistência era crítica, não um detalhe de gosto. A Letícia segue sem o monitoramento que faltava."
+          },
+          "next": "n3",
+          "tags": [
+            "abdicou"
+          ]
+        },
+        {
+          "id": "n2-d",
+          "text": "Pedir para o Bruno revisar o desenho dela antes de seguir.",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Uma terceira pessoa na decisão",
+            "body": "O Bruno faz uma boa revisão, mas a Letícia entende que você não confia nela o suficiente para conversar diretamente."
+          },
+          "next": "n3",
+          "tags": [
+            "retomou"
+          ]
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Seis semanas depois",
+      "narrative": [
+        "A migração atrasou uma semana: a replicação demorou mais do que o previsto para sincronizar as tabelas grandes.",
+        "Na reunião mensal com a diretoria, o Paulo pergunta, na frente de todos: \"Por que a migração do Postgres atrasou?\" A Letícia está na reunião."
+      ],
+      "prompt": "O que você responde?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "\"A Letícia está liderando a migração. Letícia, pode explicar?\"",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Você passou a bomba",
+            "body": "A Letícia explica, mas com a voz tensa e na frente da diretoria. Pareceu que você estava se protegendo. Ela também percebe."
+          },
+          "next": null,
+          "tags": [
+            "abdicou"
+          ]
+        },
+        {
+          "id": "n3-b",
+          "text": "\"O atraso é meu: subestimamos o tempo de sincronização das tabelas grandes, e eu aprovei esse cronograma. A boa notícia é que a abordagem que a Letícia escolheu vai deixar o banco fora só 40 segundos, contra 30 minutos no método antigo. Nova data: dia 18, e a Letícia pode detalhar o plano.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Assumir o resultado e dar o crédito",
+            "body": "Você assumiu a parte ruim e deu à Letícia a parte boa, e o palco para o plano. O Paulo anota a data. Depois da reunião, a Letícia manda: \"obrigada por aquilo\"."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-c",
+          "text": "\"Vou assumir pessoalmente a reta final para garantir o dia 18.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Resolve o prazo, apaga a autonomia",
+            "body": "A migração sai no dia 18. Mas, na frente da diretoria, ficou claro que, quando apertou, a Letícia foi tirada do projeto."
+          },
+          "next": null,
+          "tags": [
+            "retomou"
+          ]
+        }
+      ]
+    },
+    "fim-autonomia": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: a migração da Letícia",
+      "when": "No fim do trimestre",
+      "narrative": [
+        "A migração sai no dia 18, com 40 segundos de indisponibilidade. A Letícia apresenta o caso na reunião de arquitetura da empresa.",
+        "No ciclo seguinte, ela é promovida a sênior. Na justificativa, você escreve sobre a migração, e sobre como ela lidou com o atraso."
+      ],
+      "lesson": "Você passou a decisão com contexto, interveio só no que era crítico, assumiu o atraso e deu o crédito a quem fez. É isso que Extreme Ownership quer dizer na prática.",
+      "takeaways": [
+        "Delegar bem é passar propósito, resultado, limites e acompanhamento.",
+        "Nos checkpoints, pergunte sobre o que é crítico e deixe o resto ser diferente do seu jeito.",
+        "Quando dá errado, o atraso é seu. Quando dá certo, o crédito é do time."
+      ],
+      "relatedLessons": [
+        "m7-l1",
+        "m7-l2",
+        "m7-l4",
+        "m7-l5"
+      ]
+    },
+    "fim-retomada": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a delegação de volta",
+      "when": "No fim do trimestre",
+      "narrative": [
+        "A migração saiu, do jeito que você faria. O Paulo ficou satisfeito.",
+        "A Letícia, menos. No 1:1, ela pergunta se pode ir para o time de Plataforma, \"onde tem mais espaço para decisões de arquitetura\"."
+      ],
+      "lesson": "Você passou a migração, mas foi pegando as decisões de volta ao longo do caminho. O resultado técnico veio. O desenvolvimento da Letícia, não.",
+      "takeaways": [
+        "Corrigir uma decisão que é só diferente da sua ensina a pessoa a perguntar antes de pensar.",
+        "Retomar na reta final é a mensagem mais clara de que a delegação era provisória.",
+        "O custo de deixar fazer diferente quase sempre é menor do que o custo de não desenvolver ninguém."
+      ],
+      "relatedLessons": [
+        "m7-l1",
+        "m7-l5"
+      ]
+    },
+    "fim-abandono": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: sozinha no projeto",
+      "when": "No fim do trimestre",
+      "narrative": [
+        "A migração saiu com duas semanas de atraso e um incidente de inconsistência de dados, que levou um dia para ser corrigido.",
+        "A Letícia diz no 1:1: \"Eu me senti sozinha nesse projeto. Sabia que você tinha feito antes, mas não queria parecer que não dava conta.\""
+      ],
+      "lesson": "Você confundiu autonomia com ausência. A Letícia tinha a decisão, mas não tinha o contexto nem o apoio, e o que deu errado ficou com ela.",
+      "takeaways": [
+        "Autonomia sem contexto é abandono.",
+        "Checkpoints combinados não são microgerenciamento.",
+        "O resultado continua sendo seu, mesmo quando a decisão não é."
+      ],
+      "relatedLessons": [
+        "m7-l1",
+        "m7-l4"
+      ]
+    }
+  }
+}

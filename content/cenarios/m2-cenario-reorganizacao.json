@@ -1,0 +1,374 @@
+{
+  "id": "m2-cenario-reorganizacao",
+  "moduleId": "m2",
+  "kind": "branching-scenario",
+  "title": "A reorganização de sexta",
+  "subtitle": "Uma decisão que você não tomou, um time que vai perguntar e a sua própria raiva",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "energia",
+    "escuta",
+    "seguranca"
+  ],
+  "techniques": [
+    "inteligencia-emocional",
+    "scarf",
+    "pausa",
+    "gestao-de-energia"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena, 2 anos de casa."
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "role": "Dev júnior, 6 meses de casa. Fala pouco nas cerimônias."
+    },
+    {
+      "id": "thiago",
+      "name": "Thiago",
+      "role": "SRE do time."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-contagio",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "contagio",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "contagio"
+          }
+        ]
+      },
+      "why": "Você passou a sua frustração para o time mais de uma vez, ou na decisão final."
+    },
+    {
+      "ending": "fim-ancora",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 4
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 4
+            }
+          }
+        ]
+      },
+      "why": "Você nomeou o que sentia, escolheu o que fazer e não transferiu o peso ao longo do caminho."
+    },
+    {
+      "ending": "fim-mascara",
+      "when": "default",
+      "why": "Em algum momento você segurou sozinho, adiou ou reagiu no impulso, e a energia acabou antes da transição."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Sexta-feira, 17h10",
+      "narrative": [
+        "O Paulo te chama para uma conversa rápida. A empresa decidiu unir Pagamentos e Antifraude num time só, sob a sua liderança. O Thiago vai para Plataforma.",
+        "A decisão já está tomada. Você não foi consultado. O anúncio para o time é na segunda.",
+        "Você sai da call com o coração acelerado. Perder o Thiago dói. E você está com raiva de ter sido o último a saber de algo que muda o seu time inteiro."
+      ],
+      "prompt": "O que você faz na sexta à noite?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Mandar uma mensagem ao Paulo agora: \"Sinceramente, achei uma decisão péssima e muito mal comunicada.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "A raiva é legítima. O horário e o tom, não.",
+            "body": "O Paulo lê às 18h de sexta e responde seco. Agora, além da reorganização, você tem um atrito com o seu gestor para administrar na segunda. E as perguntas que você realmente precisava fazer ficaram para depois."
+          },
+          "next": "n2",
+          "tags": [
+            "impulso"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Chamar o Bruno no privado e desabafar: \"Você não vai acreditar no que decidiram.\"",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Você passou a sua ameaça adiante",
+            "body": "O Bruno passa o fim de semana preocupado e, na segunda, metade do time já sabe uma versão distorcida da notícia. Você ganhou um aliado para reclamar e perdeu a chance de anunciar do seu jeito."
+          },
+          "next": "n2",
+          "tags": [
+            "contagio"
+          ]
+        },
+        {
+          "id": "n1-c",
+          "text": "Nomear o que você sente (raiva por não ter sido consultado, tristeza pelo Thiago), anotar as perguntas que precisa fazer e pedir ao Paulo 30 minutos na segunda cedo.",
+          "effects": {
+            "time": 1,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Pausa, nome e próximo passo",
+            "body": "A raiva não some, mas vira uma lista: quem decide o escopo do novo time, o que acontece com o on-call do Thiago, quanto tempo de transição. Na segunda, você chega à conversa com o Paulo com perguntas, e não com acusações."
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-d",
+          "text": "Não pensar nisso até segunda. Você vai ver como se sente depois do fim de semana.",
+          "effects": {
+            "time": 0,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Adiar não é o mesmo que regular",
+            "body": "Você passa o sábado com a cabeça no assunto, sem ter decidido nada. Na segunda, chega ao anúncio sem as respostas que o time vai pedir."
+          },
+          "next": "n2",
+          "tags": [
+            "mascara"
+          ]
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "Segunda-feira, 10h",
+      "narrative": [
+        "Você anuncia a reorganização na daily. Silêncio.",
+        "O Bruno é o primeiro a falar: \"Mais uma decisão de cima, sem perguntar para ninguém. E o on-call? O Thiago era o único que entendia a infra do Pix.\"",
+        "A Letícia olha para você. O Caio desliga a câmera."
+      ],
+      "prompt": "O que você diz?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "\"Pois é, Bruno. Eu também fiquei sabendo na sexta e também achei péssimo.\"",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Sincero, e contagioso",
+            "body": "Você validou a frustração do Bruno, mas também a ampliou: agora o time sabe que nem o líder confia na decisão. A daily vira uma sessão de reclamação, e ninguém pergunta o que vai acontecer com o trabalho."
+          },
+          "next": "n3",
+          "tags": [
+            "contagio"
+          ]
+        },
+        {
+          "id": "n2-b",
+          "text": "\"A decisão está tomada. Vamos focar no que dá para controlar.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Correto, e frio demais",
+            "body": "É verdade que a decisão está tomada. Mas você pulou a parte em que o time sente que foi ouvido. O Bruno se cala, e as dúvidas vão para as DMs."
+          },
+          "next": "n3",
+          "tags": [
+            "mascara"
+          ]
+        },
+        {
+          "id": "n2-c",
+          "text": "\"Faz sentido você estar incomodado. Eu também fiquei, e fiquei triste com a saída do Thiago. O que eu já sei: o on-call do Pix fica com o Thiago por 4 semanas de transição. O que eu ainda não sei: como vamos dividir o escopo de Antifraude. Quero desenhar isso com vocês na quarta.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Nomear, informar e devolver controle",
+            "body": "Você reconheceu o sentimento sem amplificar, reduziu a incerteza com o que já sabe e deu ao time autonomia sobre o que ainda está aberto. O Bruno responde: \"Tá. Quarta eu levo uma proposta de on-call.\""
+          },
+          "next": "n3"
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Três semanas depois",
+      "narrative": [
+        "A transição está andando, mas você está exausto. Dorme mal, almoça na frente do notebook e voltou a revisar PRs às 23h para \"ajudar\".",
+        "No 1:1, a Letícia pergunta, meio sem jeito: \"Posso falar uma coisa? Você parece bem cansado. Tá tudo bem?\""
+      ],
+      "prompt": "Como você responde?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "\"Tô ótimo! É só a transição. Vamos falar de você.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "A máscara",
+            "body": "A Letícia percebe que não está tudo bem e aprende que aqui não se fala disso. Você continua carregando sozinho, e o time continua vendo o cansaço sem poder ajudar."
+          },
+          "next": null,
+          "tags": [
+            "mascara"
+          ]
+        },
+        {
+          "id": "n3-b",
+          "text": "Desabafar tudo: o Paulo, a decisão, o Thiago, as noites mal dormidas.",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Ela não é a pessoa certa para isso",
+            "body": "A Letícia escuta com atenção, mas sai do 1:1 carregando um peso que não é dela, e um pouco preocupada com a estabilidade do time. O espaço que era dela virou seu."
+          },
+          "next": null,
+          "tags": [
+            "contagio"
+          ]
+        },
+        {
+          "id": "n3-c",
+          "text": "\"Obrigado por perguntar. Tá pesado, sim. Estou ajustando: vou parar de revisar PR à noite e pedi ao Paulo para dividir o onboarding do pessoal de Antifraude. Se você notar que eu estou atropelando alguém, me fala?\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Vulnerável, na medida certa",
+            "body": "Você admitiu o cansaço sem transferir o peso, mostrou o que está fazendo a respeito e ainda transformou a pergunta dela num pedido de feedback. A Letícia sai do 1:1 sabendo que pode falar com você sobre coisas difíceis."
+          },
+          "next": null
+        }
+      ]
+    },
+    "fim-ancora": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: o líder âncora",
+      "when": "Dois meses depois",
+      "narrative": [
+        "O novo time funciona. O Bruno assumiu o on-call do Pix com uma escala que ele mesmo desenhou. A Letícia virou ponte com o pessoal de Antifraude.",
+        "Você ainda tem dias ruins, mas o time sabe quando é um dia ruim e sabe que não é com eles."
+      ],
+      "lesson": "Você sentiu raiva, tristeza e cansaço, e não fingiu que não sentia. A diferença é que deu nome, escolheu o que fazer com isso e não passou o peso adiante.",
+      "takeaways": [
+        "Nomear a emoção cria espaço entre sentir e agir.",
+        "Numa mudança, reduzir a incerteza e devolver um pouco de autonomia acalma mais do que qualquer discurso.",
+        "Admitir cansaço com medida, e com um plano, gera confiança, e não insegurança."
+      ],
+      "relatedLessons": [
+        "m2-l1",
+        "m2-l2",
+        "m2-l3",
+        "m2-l5"
+      ]
+    },
+    "fim-contagio": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o contágio",
+      "when": "Dois meses depois",
+      "narrative": [
+        "O time novo tem dois grupos que mal se falam: \"os de Pagamentos\" e \"os de Antifraude\". O Bruno virou porta-voz da insatisfação.",
+        "Numa retro, alguém escreve: \"parece que ninguém aqui queria essa mudança, nem a liderança\"."
+      ],
+      "lesson": "A sua frustração era legítima, mas você a espalhou. O time absorveu a sua ameaça e somou à dele.",
+      "takeaways": [
+        "Quanto mais poder você tem, mais longe o seu humor chega.",
+        "Validar um sentimento não é o mesmo que amplificar.",
+        "Desabafo tem lugar: com seu gestor, com pares, com alguém de fora do time."
+      ],
+      "relatedLessons": [
+        "m2-l1",
+        "m2-l2"
+      ]
+    },
+    "fim-mascara": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a máscara",
+      "when": "Dois meses depois",
+      "narrative": [
+        "Por fora, a transição foi tranquila. Por dentro, você está no limite: tirou uma semana de licença médica, e o time ficou sem saber o que fazer.",
+        "O Bruno comentou com a Letícia: \"Nem dava para saber que ele estava mal\"."
+      ],
+      "lesson": "Você segurou tudo sozinho: a raiva, as dúvidas e o cansaço. O time não pôde ajudar porque não sabia, e você não pôde continuar porque a energia acabou.",
+      "takeaways": [
+        "Esconder o que sente não é o mesmo que regular.",
+        "Um líder esgotado deixa o time sem rumo de uma vez, em vez de aos poucos.",
+        "Pedir ajuda cedo é parte do trabalho."
+      ],
+      "relatedLessons": [
+        "m2-l3",
+        "m2-l5"
+      ]
+    }
+  }
+}

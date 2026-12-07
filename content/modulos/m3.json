@@ -1,0 +1,605 @@
+{
+  "moduloId": "m3",
+  "licoes": [
+    {
+      "id": "m3-l1",
+      "numero": "3.1",
+      "titulo": "Ouvindo ou esperando a sua vez?",
+      "ideia": "A maior parte do que chamamos de escuta é preparar a resposta.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "No 1:1, a Letícia começa: \"Então... eu ando meio frustrada com o projeto de conciliação. Sinto que eu faço, faço, e não anda. Ontem a Fernanda mudou o escopo de novo e...\"\n\nNa sua cabeça, a resposta já está pronta: quebrar o épico em entregas menores e combinar com a Fernanda um congelamento de escopo. Você conhece esse problema.\n\nEla ainda está falando.",
+          "pergunta": "O que você faz?",
+          "opcoes": [
+            "Espero ela terminar a frase e sugiro quebrar o épico.",
+            "Pergunto: \"Quebrar em entregas menores ajudaria?\"",
+            "Continuo ouvindo e pergunto o que mais tem pesado."
+          ],
+          "devolutiva": "A sua solução pode estar certa. Mas ela ainda não terminou de contar o problema, e talvez o problema nem seja o escopo. \"Sinto que eu faço e não anda\" pode ser sobre reconhecimento, sobre carreira, sobre cansaço.\n\nQuando você responde rápido demais, resolve o problema que imaginou, e não o que ela tem."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Três níveis de escuta",
+          "corpo": "O modelo de coaching coativo (Kimsey-House, Whitworth e outros) descreve três níveis:\n\n- **Nível 1, escuta interna:** você ouve as palavras e pensa em você. \"Isso aconteceu comigo também.\" \"Já sei o que ela devia fazer.\"\n- **Nível 2, escuta focada:** a atenção está toda na pessoa. Você ouve o que ela diz, como diz e o que repete.\n- **Nível 3, escuta global:** além das palavras, você percebe o tom, o que mudou no corpo, o que ficou de fora, o clima da conversa.\n\nO nível 1 não é errado. É onde ficamos por padrão. O problema é ficar só nele quando alguém precisa ser ouvido."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Em que nível está o líder?",
+          "instrucao": "Cinco respostas de um líder ao Caio, que acabou de dizer: \"Não sei se estou indo bem aqui.\"",
+          "categorias": [
+            "Nível 1: interna",
+            "Nível 2: focada",
+            "Nível 3: global"
+          ],
+          "itens": [
+            {
+              "id": "eu-tambem",
+              "texto": "\"Normal! Eu também me sentia assim no meu primeiro ano.\"",
+              "correta": 0,
+              "porque": "A intenção é acolher, mas a conversa virou sobre você. O Caio ainda não disse por que se sente assim."
+            },
+            {
+              "id": "o-que-faz",
+              "texto": "\"O que faz você pensar isso?\"",
+              "correta": 1,
+              "porque": "A atenção está nele e no que ele disse. Pede mais, sem supor."
+            },
+            {
+              "id": "voz",
+              "texto": "\"Você falou isso baixinho e olhando para baixo. Parece que pesa. Aconteceu alguma coisa recente?\"",
+              "correta": 2,
+              "porque": "Percebe o como, além do quê, e oferece o que viu, sem concluir."
+            },
+            {
+              "id": "metricas",
+              "texto": "\"Suas entregas estão dentro do esperado, pode ficar tranquilo.\"",
+              "correta": 0,
+              "porque": "Responde com a sua avaliação, rápido. Pode até ser verdade, mas fecha a conversa antes de ela começar."
+            },
+            {
+              "id": "repete",
+              "texto": "\"Você disse 'indo bem'. Bem em quê, para você?\"",
+              "correta": 1,
+              "porque": "Usa as palavras dele para entender o que ele quer dizer. Escuta focada."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Em uma conversa desta semana, perceba o momento em que você cai no nível 1 (\"já sei a resposta\", \"isso aconteceu comigo\"). Só perceba e volte para a pessoa."
+        }
+      ]
+    },
+    {
+      "id": "m3-l2",
+      "numero": "3.2",
+      "titulo": "Empatia não é concordar",
+      "ideia": "Entender o que o outro sente não obriga você a sentir junto, nem a dar razão.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Três tipos de empatia",
+          "corpo": "Paul Ekman e Daniel Goleman costumam separar a empatia em três:\n\n- **Cognitiva:** entender o que a pessoa pensa e sente. \"Faz sentido ela estar com medo dessa migração.\"\n- **Emocional:** sentir junto. Você fica ansioso porque ela está ansiosa.\n- **Compassiva:** entender, se importar e agir para ajudar.\n\nPara um líder, a cognitiva e a compassiva são as ferramentas do dia a dia. A emocional, em excesso, cansa e atrapalha: se você absorve a ansiedade de oito pessoas, chega na sexta sem nada para oferecer."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Entender não é dar razão",
+          "corpo": "Uma confusão comum: achar que demonstrar empatia significa concordar.\n\n\"Entendo que você esteja frustrado por não ter sido escolhido para o projeto\" não quer dizer \"você deveria ter sido escolhido\".\n\nNa verdade, a ordem costuma ser:\n\n1. Mostre que entendeu (e confira se entendeu mesmo).\n2. Só então diga o que você pensa, inclusive se discorda.\n\nAs pessoas aceitam um \"não\" muito melhor quando sentem que foram ouvidas antes. Pular o passo 1 transforma qualquer discordância em disputa."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A Renata conta que o pai está internado",
+          "versoes": [
+            {
+              "rotulo": "Versão A: sequestro da conversa",
+              "tom": "ruim",
+              "texto": "Renata: \"Meu pai foi internado ontem. Vou precisar sair mais cedo alguns dias.\"\n\nLíder: \"Nossa, sei bem como é. Quando meu pai ficou doente, foi um ano terrível. Eu quase pedi demissão, porque...\"",
+              "consequencia": "A intenção era criar conexão. Mas por cinco minutos, a Renata escutou a história do líder. Ela sai sem saber se pode mesmo sair mais cedo, e sem ter falado do que sente."
+            },
+            {
+              "rotulo": "Versão B: empatia compassiva",
+              "tom": "bom",
+              "texto": "Líder: \"Sinto muito, Renata. Pode sair quando precisar, a gente se organiza aqui. Como você está?\" (Ela fala. Ele escuta.) \"Quer que eu avise o time ou prefere que fique entre a gente?\"",
+              "consequencia": "Resolve a questão prática primeiro, abre espaço e devolve a ela o controle sobre o que o time sabe. Nenhuma história do líder foi necessária."
+            }
+          ]
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "Na prática",
+          "questoes": [
+            {
+              "id": "m3-l2-q1",
+              "enunciado": "Qual resposta mostra empatia cognitiva sem concordar com o pedido?",
+              "alternativas": [
+                {
+                  "texto": "\"Você tem toda razão, vou falar com o Paulo para colocar você no projeto.\"",
+                  "correta": false,
+                  "explicacao": "É concordar, não entender. E talvez seja uma promessa que você não pode cumprir."
+                },
+                {
+                  "texto": "\"Entendo que doa não ter sido escolhido, ainda mais depois do esforço que você fez no último trimestre. Quero te explicar como a decisão foi tomada, e ouvir o que você acha.\"",
+                  "correta": true,
+                  "explicacao": "Mostra que entendeu o sentimento e a razão dele, e só depois fala da decisão. Abre espaço para discordar."
+                },
+                {
+                  "texto": "\"Não leva para o lado pessoal. Foi uma decisão técnica.\"",
+                  "correta": false,
+                  "explicacao": "Invalida o sentimento. A pessoa vai levar para o lado pessoal de qualquer jeito, só que agora sem falar com você."
+                },
+                {
+                  "texto": "\"Eu também já fiquei de fora de projetos. Faz parte.\"",
+                  "correta": false,
+                  "explicacao": "Volta a conversa para você e minimiza o que ele sente."
+                }
+              ],
+              "contexto": "O Bruno queria liderar a migração do Postgres, mas a escolha foi a Letícia. Ele chega irritado ao 1:1."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Na próxima conversa difícil, antes de dar a sua opinião, diga em voz alta o que você entendeu que a pessoa sente e por quê. Pergunte: \"entendi direito?\"."
+        }
+      ]
+    },
+    {
+      "id": "m3-l3",
+      "numero": "3.3",
+      "titulo": "Perguntas abertas, paráfrase e silêncio",
+      "ideia": "Três ferramentas simples que fazem a pessoa falar mais e você supor menos.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Perguntas que abrem",
+          "corpo": "- **Fechada:** responde com sim ou não. \"Você está sobrecarregado?\"\n- **Aberta:** pede uma descrição. \"Como está a sua semana?\"\n- **Indutora:** já traz a resposta. \"Você não acha que devia ter avisado antes?\"\n\nPerguntas fechadas servem para confirmar. Para entender, use abertas, começando com **o que** e **como**.\n\nCuidado com o **por quê**: \"Por que você fez isso?\" costuma soar como acusação. \"O que te levou a isso?\" pergunta a mesma coisa sem colocar a pessoa na defensiva."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Paráfrase e silêncio",
+          "corpo": "**Paráfrase** é devolver, com as suas palavras, o que você entendeu. De conteúdo e de emoção:\n\n> \"Então, se eu entendi, o escopo mudou três vezes e você sente que o seu trabalho some a cada mudança. É isso?\"\n\nEla confirma que você ouviu, corrige mal-entendidos cedo e, muitas vezes, faz a pessoa ouvir a si mesma.\n\n**Silêncio:** depois de uma pergunta, espere. Conte até sete, mentalmente. A primeira resposta costuma ser a socialmente aceitável. A segunda, depois de uma pausa, costuma ser a verdadeira."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Que tipo de pergunta?",
+          "instrucao": "Classifique cada pergunta de um líder.",
+          "categorias": [
+            "Aberta",
+            "Fechada",
+            "Indutora"
+          ],
+          "itens": [
+            {
+              "id": "deploy",
+              "texto": "\"Você testou antes de subir?\"",
+              "correta": 1,
+              "porque": "Sim ou não. Útil para confirmar um fato, mas não traz contexto."
+            },
+            {
+              "id": "travou",
+              "texto": "\"O que estava acontecendo quando você travou?\"",
+              "correta": 0,
+              "porque": "Pede uma descrição. A pessoa conta o que viveu."
+            },
+            {
+              "id": "obvio",
+              "texto": "\"Não era óbvio que ia quebrar?\"",
+              "correta": 2,
+              "porque": "Já traz um julgamento. A única resposta confortável é \"era\"."
+            },
+            {
+              "id": "ajuda",
+              "texto": "\"Como eu posso ajudar nessa entrega?\"",
+              "correta": 0,
+              "porque": "Aberta, e coloca você a serviço."
+            },
+            {
+              "id": "concorda",
+              "texto": "\"Você concorda que a gente precisa de mais testes, né?\"",
+              "correta": 2,
+              "porque": "O \"né\" no fim diz qual é a resposta certa. Quase ninguém discorda do chefe numa pergunta assim."
+            },
+            {
+              "id": "prazo",
+              "texto": "\"Dá para entregar na sexta?\"",
+              "correta": 1,
+              "porque": "Fechada. Melhor: \"o que precisa acontecer para sair na sexta?\""
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Abra as suas perguntas",
+          "instrucao": "Reescreva as três perguntas fechadas ou indutoras abaixo como perguntas abertas.",
+          "campos": [
+            {
+              "id": "p1",
+              "rotulo": "\"Tá tudo bem com você?\"",
+              "exemplo": "\"Como você está, de verdade, nessas últimas semanas?\""
+            },
+            {
+              "id": "p2",
+              "rotulo": "\"Você não acha que o PR ficou grande demais?\"",
+              "exemplo": "\"O que você acha do tamanho desse PR para quem vai revisar?\""
+            },
+            {
+              "id": "p3",
+              "rotulo": "\"Gostou do novo processo de deploy?\"",
+              "exemplo": "\"O que está funcionando e o que está atrapalhando no novo processo de deploy?\""
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Em um 1:1 desta semana, use pelo menos uma paráfrase (\"então, se eu entendi...\") e conte até sete depois de uma pergunta."
+        }
+      ]
+    },
+    {
+      "id": "m3-l4",
+      "numero": "3.4",
+      "titulo": "Comunicação Não Violenta",
+      "ideia": "Observação, sentimento, necessidade, pedido.",
+      "etapa": "licao",
+      "duracaoMin": 10,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Os quatro passos",
+          "corpo": "Marshall Rosenberg criou a **Comunicação Não Violenta (CNV)** como um jeito de dizer coisas difíceis sem atacar:\n\n1. **Observação:** o que aconteceu, sem avaliação. \"O deploy de ontem foi sem review.\"\n2. **Sentimento:** o que você sente. \"Fiquei preocupado.\"\n3. **Necessidade:** o que está por trás do sentimento. \"Preciso confiar que o módulo de cobrança não vai quebrar.\"\n4. **Pedido:** uma ação concreta, que a pessoa pode aceitar ou recusar. \"Você toparia combinar que deploy nesse módulo sempre tem review, mesmo urgente?\"\n\nParece com o SBI do Módulo 5, e combina com ele. A diferença é que a CNV coloca o seu sentimento e a sua necessidade na conversa."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Sentimento ou acusação disfarçada?",
+          "corpo": "A parte mais difícil da CNV é o sentimento. Muita coisa que dizemos como sentimento é, na verdade, uma interpretação sobre o outro:\n\n- \"Me sinto **ignorado**\" (você está dizendo que alguém te ignorou).\n- \"Me sinto **desrespeitado**.\"\n- \"Me sinto **manipulado**.\"\n\nSentimentos de verdade falam só de você: preocupado, frustrado, ansioso, triste, aliviado, inseguro.\n\n\"Me sinto ignorado quando você não responde\" vira \"fico ansioso quando mando uma pergunta e não tenho resposta até o fim do dia, porque preciso destravar o time\"."
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva a mensagem do Slack",
+          "contexto": "Fim de sprint. O ambiente de homologação ficou fora do ar a tarde toda, e o time de Plataforma não respondeu no canal. Um líder escreveu, no canal público deles:",
+          "original": "\"Pessoal, de novo homologação fora o dia inteiro e ninguém responde. Assim fica difícil. Vocês sabem que a gente tem release amanhã, né?\"",
+          "instrucao": "Reescreva usando os quatro passos da CNV.",
+          "referencia": "\"Oi, pessoal. A homologação está fora desde as 13h, e as duas perguntas no canal estão sem resposta (observação). Estou preocupado (sentimento), porque temos release do fiscal amanhã e preciso validar com o QA hoje (necessidade). Alguém consegue me dizer até as 17h se há previsão de volta, ou um ambiente alternativo que a gente possa usar? (pedido)\"",
+          "checklist": [
+            "A observação é um fato verificável, sem \"de novo\" ou \"ninguém\"?",
+            "O sentimento fala de você, e não do outro?",
+            "A necessidade explica por que isso importa?",
+            "O pedido é concreto e dá para responder sim ou não?"
+          ]
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva a DM",
+          "contexto": "O Bruno marcou você como revisor de um PR de 2.000 linhas, às 18h de sexta, com a mensagem \"preciso para segunda cedo\". Você digita:",
+          "original": "\"Sério, Bruno? 2 mil linhas às 18h de sexta? Você sabe que isso não é revisável.\"",
+          "instrucao": "Reescreva usando a CNV.",
+          "referencia": "\"Bruno, vi o PR de 2 mil linhas para segunda cedo (observação). Fico apreensivo (sentimento): nesse tamanho eu não consigo revisar com o cuidado que o módulo de cobrança precisa (necessidade). Topa quebrar em 3 PRs na segunda de manhã, e a gente revisa juntos às 11h? (pedido)\"",
+          "checklist": [
+            "Tirou a ironia (\"Sério?\")?",
+            "Diz o que você sente, e não o que ele deveria saber?",
+            "Explica a necessidade por trás do incômodo?",
+            "Termina com um pedido concreto, com hora?"
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Antes de mandar uma mensagem difícil nesta semana, confira os quatro passos. Se faltar o pedido, a mensagem é só um desabafo."
+        }
+      ]
+    },
+    {
+      "id": "m3-l5",
+      "numero": "3.5",
+      "titulo": "Escutar o que não é dito",
+      "ideia": "Mudanças de padrão falam mais alto do que palavras.",
+      "etapa": "licao",
+      "duracaoMin": 6,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Sinais, não diagnósticos",
+          "corpo": "Quem conhece o time percebe quando algo muda:\n\n- Quem falava muito na daily passa a responder \"sem bloqueios\".\n- A câmera, que ficava ligada, fica desligada.\n- Os commits começam a aparecer às 2h da manhã.\n- Alguém para de reagir no canal, ou para de fazer piada.\n\nNenhum desses sinais diz **o que** está acontecendo. Só diz que **algo** mudou. O erro comum é diagnosticar (\"ele está desmotivado\") em vez de perguntar."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "O Caio sumiu da daily",
+          "versoes": [
+            {
+              "rotulo": "Versão A: o diagnóstico",
+              "tom": "ruim",
+              "texto": "Líder, na DM: \"Caio, percebi que você anda meio desmotivado. Tá tudo bem com o trabalho?\"",
+              "consequencia": "\"Desmotivado\" soa como uma avaliação de desempenho. O Caio responde \"tá sim, só cansado\" e passa a ligar a câmera, mesmo sem vontade. O que estava acontecendo continua sem nome."
+            },
+            {
+              "rotulo": "Versão B: o sinal e a pergunta",
+              "tom": "bom",
+              "texto": "Líder, no 1:1: \"Reparei que nas últimas duas semanas você tem falado menos na daily, e que tem commit seu depois da meia-noite. Pode não ser nada, mas quis perguntar: como você está?\"",
+              "consequencia": "Descreve o que viu, sem concluir, e deixa a porta aberta. O Caio conta que está se mudando e que a internet nova ainda não foi instalada."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "O seu radar de sinais",
+          "instrucao": "Pense no seu time agora.",
+          "campos": [
+            {
+              "id": "quem",
+              "rotulo": "Alguém em quem você percebeu uma mudança de padrão recente (só a inicial)",
+              "exemplo": "C."
+            },
+            {
+              "id": "sinal",
+              "rotulo": "O que exatamente mudou? (só o que uma câmera veria)",
+              "exemplo": "Parou de comentar nos PRs dos outros, e as respostas na daily viraram uma frase."
+            },
+            {
+              "id": "pergunta",
+              "rotulo": "Como você vai perguntar, sem diagnosticar?",
+              "exemplo": "\"Reparei que você tem comentado menos nos PRs. Como estão as coisas para você?\""
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Faça a pergunta que você escreveu, em particular, nesta semana. Se a pessoa disser que está tudo bem, aceite, e diga que a porta continua aberta."
+        }
+      ]
+    },
+    {
+      "id": "m3-simulado",
+      "numero": "Simulado",
+      "titulo": "A Renata na retro",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m3-cenario-retro-renata"
+        }
+      ]
+    },
+    {
+      "id": "m3-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m3-q1",
+              "enunciado": "O Caio diz: \"Não sei se estou indo bem.\" Qual resposta está no nível 1 de escuta?",
+              "alternativas": [
+                {
+                  "texto": "\"O que te faz pensar isso?\"",
+                  "correta": false,
+                  "explicacao": "Escuta focada: a atenção está nele."
+                },
+                {
+                  "texto": "\"Relaxa, eu também passei por isso.\"",
+                  "correta": true,
+                  "explicacao": "A conversa virou sobre você. Bem-intencionada, mas é escuta interna."
+                },
+                {
+                  "texto": "\"Você parece preocupado. Aconteceu alguma coisa?\"",
+                  "correta": false,
+                  "explicacao": "Escuta global: percebe o tom, além das palavras."
+                },
+                {
+                  "texto": "\"Bem em quê, para você?\"",
+                  "correta": false,
+                  "explicacao": "Escuta focada, usando as palavras dele."
+                }
+              ]
+            },
+            {
+              "id": "m3-q2",
+              "enunciado": "Qual a diferença entre empatia cognitiva e emocional?",
+              "alternativas": [
+                {
+                  "texto": "A cognitiva é fria; a emocional é a verdadeira empatia.",
+                  "correta": false,
+                  "explicacao": "Entender o outro não é frieza. E sentir junto, em excesso, esgota o líder."
+                },
+                {
+                  "texto": "A cognitiva é entender o que o outro pensa e sente; a emocional é sentir junto.",
+                  "correta": true,
+                  "explicacao": "As duas existem. No dia a dia de um líder, entender (cognitiva) e agir para ajudar (compassiva) costumam ser mais úteis do que absorver a emoção."
+                },
+                {
+                  "texto": "São a mesma coisa com nomes diferentes.",
+                  "correta": false,
+                  "explicacao": "São processos diferentes, e confundi-los é um caminho para o esgotamento."
+                },
+                {
+                  "texto": "A emocional serve para conversas de trabalho; a cognitiva, para conversas pessoais.",
+                  "correta": false,
+                  "explicacao": "Não há essa divisão."
+                }
+              ]
+            },
+            {
+              "id": "m3-q3",
+              "enunciado": "Qual destas é a melhor forma de perguntar sobre um deploy que quebrou?",
+              "alternativas": [
+                {
+                  "texto": "\"Por que você subiu sem testar?\"",
+                  "correta": false,
+                  "explicacao": "O \"por quê\" com um julgamento embutido coloca a pessoa na defensiva."
+                },
+                {
+                  "texto": "\"Você testou?\"",
+                  "correta": false,
+                  "explicacao": "Fechada. Responde um fato, mas não traz o contexto."
+                },
+                {
+                  "texto": "\"O que estava acontecendo quando você decidiu subir?\"",
+                  "correta": true,
+                  "explicacao": "Aberta e sem julgamento. Traz o contexto, que é o que você precisa para evitar a próxima."
+                },
+                {
+                  "texto": "\"Não era óbvio que ia quebrar?\"",
+                  "correta": false,
+                  "explicacao": "Indutora. A única resposta confortável é concordar."
+                }
+              ]
+            },
+            {
+              "id": "m3-q4",
+              "enunciado": "Na CNV, qual destas frases expressa um sentimento, e não uma interpretação sobre o outro?",
+              "alternativas": [
+                {
+                  "texto": "\"Me sinto ignorado.\"",
+                  "correta": false,
+                  "explicacao": "\"Ignorado\" afirma que alguém te ignorou. É uma acusação disfarçada de sentimento."
+                },
+                {
+                  "texto": "\"Me sinto desrespeitado.\"",
+                  "correta": false,
+                  "explicacao": "Mesma coisa: fala do que o outro fez com você."
+                },
+                {
+                  "texto": "\"Fico ansioso.\"",
+                  "correta": true,
+                  "explicacao": "Fala só de você. É mais difícil de contestar e abre espaço para a necessidade."
+                },
+                {
+                  "texto": "\"Me sinto passado para trás.\"",
+                  "correta": false,
+                  "explicacao": "Interpretação sobre a intenção do outro."
+                }
+              ]
+            },
+            {
+              "id": "m3-q5",
+              "enunciado": "Para que serve a paráfrase?",
+              "alternativas": [
+                {
+                  "texto": "Mostrar que você sabe resumir bem.",
+                  "correta": false,
+                  "explicacao": "Não é sobre você. É sobre conferir o entendimento."
+                },
+                {
+                  "texto": "Confirmar que entendeu, corrigir mal-entendidos cedo e ajudar a pessoa a ouvir o que disse.",
+                  "correta": true,
+                  "explicacao": "Três ganhos de uma vez, com uma frase curta: \"então, se eu entendi...\"."
+                },
+                {
+                  "texto": "Ganhar tempo para pensar na resposta.",
+                  "correta": false,
+                  "explicacao": "Se for só isso, você está no nível 1, preparando a resposta."
+                },
+                {
+                  "texto": "Concordar com a pessoa.",
+                  "correta": false,
+                  "explicacao": "Parafrasear não é concordar. Você pode parafrasear algo de que discorda."
+                }
+              ]
+            },
+            {
+              "id": "m3-q6",
+              "enunciado": "Um dev que falava muito passou a responder só \"sem bloqueios\" na daily. O que fazer?",
+              "alternativas": [
+                {
+                  "texto": "Esperar. Se for algo sério, ele vai falar.",
+                  "correta": false,
+                  "explicacao": "Às vezes vai. Muitas vezes, não, principalmente se acha que vai ser julgado."
+                },
+                {
+                  "texto": "Perguntar na daily, na frente de todos, se está tudo bem.",
+                  "correta": false,
+                  "explicacao": "A exposição faz a pessoa dizer que está tudo bem, mesmo que não esteja."
+                },
+                {
+                  "texto": "Em particular, descrever o que mudou e perguntar como ele está, sem concluir nada.",
+                  "correta": true,
+                  "explicacao": "Sinal, não diagnóstico. A pessoa decide o que contar, e sabe que você reparou."
+                },
+                {
+                  "texto": "Dizer que ele parece desmotivado e perguntar o motivo.",
+                  "correta": false,
+                  "explicacao": "\"Desmotivado\" é um diagnóstico que pode soar como avaliação de desempenho."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 3",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Com quem do time você mais cai no nível 1 de escuta? O que tem nessa pessoa, ou nesse assunto, que puxa você para lá?",
+            "Lembre de uma vez em que você se sentiu realmente ouvido por alguém no trabalho. O que essa pessoa fez?",
+            "Que tipo de conversa te deixa com vontade de dar logo a solução? O que você teme que aconteça se não der?",
+            "Qual mensagem recente sua teria sido diferente com os quatro passos da CNV?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3-missao",
+      "numero": "Missão",
+      "titulo": "Uma conversa só de escuta",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "Uma conversa só de escuta",
+          "contexto": "Em um 1:1 desta semana, faça uma conversa em que o seu único objetivo é entender.",
+          "passos": [
+            "Faça pelo menos 3 perguntas abertas (\"o que\", \"como\").",
+            "Parafraseie pelo menos 2 vezes (\"então, se eu entendi...\").",
+            "Depois de uma pergunta importante, conte até sete antes de falar.",
+            "Não dê nenhuma solução, a menos que a pessoa peça.",
+            "No fim, pergunte: \"tem mais alguma coisa que eu deveria saber?\""
+          ],
+          "pergunta": "Em até 3 linhas: o que você descobriu que não teria descoberto se tivesse respondido logo, e qual foi o momento mais difícil de ficar calado.",
+          "conquista": {
+            "titulo": "Escuta de verdade",
+            "mensagem": "Você trocou a resposta pronta pela pergunta. Para quem estava do outro lado, isso faz diferença."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Henry Kimsey-House, Karen Kimsey-House, Phillip Sandahl e Laura Whitworth, *Co-Active Coaching* (1998). Os três níveis de escuta.",
+    "Marshall Rosenberg, *Comunicação Não Violenta* (1999).",
+    "Daniel Goleman e Paul Ekman, sobre empatia cognitiva, emocional e compassiva; ver Goleman, \"The Focused Leader\", *Harvard Business Review* (2013).",
+    "Tania Singer e Olga Klimecki, \"Empathy and compassion\", *Current Biology* (2014). Diferença entre sofrer junto e compaixão.",
+    "Kim Scott, *Radical Candor* (2017). Escutar antes de desafiar.",
+    "Julie Zhuo, *The Making of a Manager* (2019). Conversas de um a um e perguntas que abrem.",
+    "Edgar Schein, *Humble Inquiry* (2013); no Brasil, *Liderança humilde*. A arte de perguntar em vez de dizer."
+  ]
+}

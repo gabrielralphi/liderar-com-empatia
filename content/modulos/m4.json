@@ -1,0 +1,651 @@
+{
+  "moduloId": "m4",
+  "licoes": [
+    {
+      "id": "m4-l1",
+      "numero": "4.1",
+      "titulo": "O 1:1 é da pessoa",
+      "ideia": "Se o 1:1 serve só para você saber o status, ele não é um 1:1.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "Terça, 15h. 1:1 com o Bruno.\n\nVocê abre o board e pergunta como está a migração do Postgres. Ele atualiza: 70% feito, um problema com índices, previsão para a outra semana. Você pergunta do on-call. Ele responde.\n\nDepois de 20 minutos, você pergunta: \"Mais alguma coisa?\" Ele diz: \"Não, tranquilo.\" Vocês encerram mais cedo.",
+          "pergunta": "Como foi esse 1:1?",
+          "opcoes": [
+            "Eficiente. Resolvemos tudo em 20 minutos.",
+            "Útil para mim, mas não sei se foi para ele.",
+            "Foi uma daily estendida."
+          ],
+          "devolutiva": "Tudo o que vocês falaram estava no board ou poderia estar numa mensagem. O Bruno saiu do 1:1 sem ter falado de nada que fosse dele: carreira, cansaço, uma ideia, uma frustração.\n\nO 1:1 é o único espaço da semana em que a pauta pode ser da pessoa. Se ele vira status, esse espaço deixa de existir, e as coisas importantes passam a aparecer só quando já é tarde."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Para que serve um 1:1",
+          "corpo": "Andy Grove, em *High Output Management*, já dizia que o 1:1 deve ser conduzido pela pessoa liderada, e não pelo líder. É a reunião **dela**.\n\nServe para:\n\n- Falar do que não cabe na daily: dúvidas, frustrações, ideias, carreira.\n- Construir confiança, aos poucos e com regularidade.\n- Dar e receber feedback, nos dois sentidos.\n- Perceber cedo o que está mudando com a pessoa.\n\nNão serve para: atualizar status (use o board ou uma mensagem), dar recados que poderiam ser para o time todo, ou surpreender com uma avaliação negativa que nunca foi mencionada."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O que nunca fazer",
+          "corpo": "1. **Remarcar com frequência.** Cada remarcação diz \"tem coisa mais importante do que você\". Se precisar mudar, mude o horário, não cancele.\n2. **Olhar o celular ou o Slack.** A pessoa percebe, mesmo por vídeo.\n3. **Falar mais do que ouve.** Uma boa regra: a pessoa fala pelo menos 70% do tempo.\n4. **Guardar feedback para a avaliação.** Se você pensa algo sobre o trabalho dela, o 1:1 é o lugar, agora.\n5. **Esquecer o que foi combinado.** Anote. Comece o próximo 1:1 pelo que ficou pendente da sua parte."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Isso é para o 1:1?",
+          "instrucao": "Para cada assunto, decida se é bom para o 1:1 ou se ficaria melhor em outro lugar.",
+          "categorias": [
+            "Bom para o 1:1",
+            "Melhor em outro lugar"
+          ],
+          "itens": [
+            {
+              "id": "status",
+              "texto": "Percentual de conclusão da migração.",
+              "correta": 1,
+              "porque": "O board ou uma mensagem resolvem. Se você precisa perguntar o status no 1:1, o problema é a visibilidade do trabalho."
+            },
+            {
+              "id": "carreira",
+              "texto": "Se ela quer seguir para staff ou para gestão.",
+              "correta": 0,
+              "porque": "Exatamente o tipo de conversa que só acontece num espaço regular e reservado."
+            },
+            {
+              "id": "recado",
+              "texto": "Avisar que a planning mudou de horário.",
+              "correta": 1,
+              "porque": "Recado para o time todo vai no canal do time."
+            },
+            {
+              "id": "feedback",
+              "texto": "Um comentário sobre como ela conduziu a call com o cliente ontem.",
+              "correta": 0,
+              "porque": "Feedback perto do fato, em particular. O 1:1 é um ótimo lugar."
+            },
+            {
+              "id": "lider",
+              "texto": "Perguntar o que você poderia fazer diferente como líder.",
+              "correta": 0,
+              "porque": "O feedback para o líder precisa de um espaço seguro e regular. O 1:1 é esse espaço."
+            },
+            {
+              "id": "incidente",
+              "texto": "Decidir a correção de um incidente que está acontecendo agora.",
+              "correta": 1,
+              "porque": "Incidente não espera o 1:1. Resolva no canal de incidente, com quem precisa estar."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Olhe os seus últimos três 1:1s. Quanto do tempo foi status? Se foi mais da metade, avise a pessoa que você quer mudar o formato."
+        }
+      ]
+    },
+    {
+      "id": "m4-l2",
+      "numero": "4.2",
+      "titulo": "Estrutura e cadência",
+      "ideia": "Uma estrutura leve evita que o 1:1 vire conversa de corredor ou status.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Com que frequência?",
+          "corpo": "Não há regra única, mas há um bom ponto de partida:\n\n- **Semanal, 30 minutos:** para quem é novo no time, júnior ou está passando por uma fase difícil.\n- **Quinzenal, 45 minutos:** para pessoas mais experientes e estáveis.\n- **Nunca menos que uma vez por mês.** Abaixo disso, vira uma reunião formal, e a confiança não se constrói.\n\nO mais importante é a **regularidade**. Um 1:1 de 25 minutos que nunca falha vale mais do que um de uma hora que é remarcado a cada duas semanas.\n\nPergunte à pessoa qual cadência funciona para ela, e reveja a cada trimestre."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Uma estrutura que funciona",
+          "corpo": "Um documento compartilhado, um por pessoa, que os dois editam:\n\n1. **Pauta da pessoa (primeiro).** Ela escreve antes do 1:1 o que quer falar.\n2. **Pauta do líder (depois).** Feedback, contexto da empresa, perguntas.\n3. **Uma pergunta aberta** do banco de perguntas (próxima lição), quando a pauta estiver vazia.\n4. **Combinados.** Quem faz o quê, até quando. Inclusive você.\n\nNo começo de cada 1:1, revisem os combinados do anterior. Começar pelo que **você** prometeu e fez é um dos jeitos mais rápidos de criar confiança."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A pauta vazia",
+          "versoes": [
+            {
+              "rotulo": "Versão A: sem estrutura",
+              "tom": "ruim",
+              "texto": "Líder: \"E aí, alguma coisa para hoje?\"\nLetícia: \"Acho que não...\"\nLíder: \"Beleza, então a gente libera esse tempo.\"",
+              "consequencia": "O 1:1 acaba em 2 minutos. A Letícia tinha uma dúvida sobre a promoção, mas não estava pronta para puxar o assunto do nada."
+            },
+            {
+              "rotulo": "Versão B: com estrutura",
+              "tom": "bom",
+              "texto": "Líder: \"Vi que a pauta está vazia. Primeiro, da minha parte: fiz o que tinha combinado, falei com a Fernanda sobre o congelamento de escopo. Ela topou. E queria te perguntar uma coisa: se você pudesse mudar uma coisa no seu trabalho nos próximos três meses, o que seria?\"",
+              "consequencia": "A Letícia pensa um pouco e diz: \"Queria entender o que falta para eu ser promovida.\" Uma conversa que ela estava ensaiando há semanas."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Monte o seu documento de 1:1",
+          "instrucao": "Escolha uma pessoa do time e rascunhe o documento do próximo 1:1 com ela. Fica no seu diário.",
+          "campos": [
+            {
+              "id": "cadencia",
+              "rotulo": "Cadência que faz sentido para ela, e por quê",
+              "exemplo": "Semanal, 30 min. Ela entrou há 4 meses e está assumindo um módulo novo."
+            },
+            {
+              "id": "pauta",
+              "rotulo": "Dois itens da sua pauta",
+              "exemplo": "1. Feedback sobre a demo de quinta. 2. Contar da reorganização de Antifraude antes do anúncio."
+            },
+            {
+              "id": "pergunta",
+              "rotulo": "Uma pergunta aberta para o caso de a pauta dela estar vazia",
+              "exemplo": "\"O que está te dando mais energia, e o que está te tirando, nas últimas semanas?\""
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Crie um documento compartilhado para cada pessoa do time e peça que elas escrevam a pauta antes do próximo 1:1. O template completo vai estar no Kit do líder."
+        }
+      ]
+    },
+    {
+      "id": "m4-l3",
+      "numero": "4.3",
+      "titulo": "Perguntas que abrem conversas",
+      "ideia": "Uma boa pergunta faz a pessoa pensar em algo que ela ainda não tinha dito em voz alta.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Um banco de perguntas",
+          "corpo": "**Bem-estar**\n- \"Numa escala de 1 a 10, como está a sua energia? O que faria subir um ponto?\"\n- \"O que está tomando mais espaço na sua cabeça ultimamente?\"\n\n**Bloqueios**\n- \"O que está mais lento do que deveria?\"\n- \"Tem alguma decisão que você está esperando de alguém?\"\n\n**Carreira**\n- \"Daqui a um ano, o que você gostaria de estar fazendo que não faz hoje?\"\n- \"Que tipo de trabalho te faz perder a noção do tempo?\"\n\n**Para o líder**\n- \"O que eu faço que atrapalha o seu trabalho?\"\n- \"**O que eu deveria saber e ninguém me conta?**\""
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Como usar o banco",
+          "corpo": "- **Uma ou duas por 1:1.** Não é um questionário.\n- **Escolha pelo momento.** Depois de uma sprint pesada, bem-estar. Antes do ciclo de avaliação, carreira.\n- **Repita as boas.** \"O que eu deveria saber e ninguém me conta?\" funciona melhor na terceira vez do que na primeira, porque a pessoa aprende que a pergunta é para valer.\n- **Depois da pergunta, silêncio.** Lembre da Lição 3.3: conte até sete.\n\nE se a resposta for \"nada\"? Tudo bem. Agradeça e diga: \"Se lembrar de algo, a pergunta continua valendo\"."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Que pergunta para cada momento?",
+          "instrucao": "Para cada situação, que tipo de pergunta você escolheria primeiro?",
+          "categorias": [
+            "Bem-estar",
+            "Bloqueios",
+            "Carreira",
+            "Para o líder"
+          ],
+          "itens": [
+            {
+              "id": "pos-incidente",
+              "texto": "Na semana seguinte a um incidente de fim de semana em que a pessoa trabalhou até tarde.",
+              "correta": 0,
+              "porque": "Antes de qualquer outra coisa, saber como ela está."
+            },
+            {
+              "id": "ciclo",
+              "texto": "Duas semanas antes do ciclo de avaliação.",
+              "correta": 2,
+              "porque": "É o momento de alinhar expectativas e falar do que a pessoa quer, antes de qualquer surpresa."
+            },
+            {
+              "id": "pr-parado",
+              "texto": "O PR dela está parado há quatro dias.",
+              "correta": 1,
+              "porque": "Primeiro, entender o que está travando. Pode ser algo que só você consegue destravar."
+            },
+            {
+              "id": "mudanca",
+              "texto": "Você mudou o processo de deploy há três semanas e ninguém comentou nada.",
+              "correta": 3,
+              "porque": "Silêncio sobre uma mudança sua quase nunca quer dizer que está tudo bem. Pergunte diretamente."
+            },
+            {
+              "id": "tedio",
+              "texto": "Ela entregou o mesmo tipo de tarefa nos últimos quatro meses.",
+              "correta": 2,
+              "porque": "Pode estar tudo bem, ou pode estar ficando entediada. Pergunte para onde ela quer ir."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Suas três perguntas",
+          "instrucao": "Escolha três perguntas do banco (ou crie as suas) para os próximos 1:1s.",
+          "campos": [
+            {
+              "id": "q1",
+              "rotulo": "Primeira pergunta",
+              "exemplo": "\"O que eu deveria saber e ninguém me conta?\""
+            },
+            {
+              "id": "q2",
+              "rotulo": "Segunda pergunta"
+            },
+            {
+              "id": "q3",
+              "rotulo": "Terceira pergunta"
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Use pelo menos uma dessas perguntas em cada 1:1 desta semana. Anote as respostas que surpreenderam você."
+        }
+      ]
+    },
+    {
+      "id": "m4-l4",
+      "numero": "4.4",
+      "titulo": "GROW: não dê a resposta",
+      "ideia": "Quando a pessoa encontra a solução, ela se compromete com ela.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O modelo GROW",
+          "corpo": "John Whitmore popularizou o **GROW**, uma estrutura de coaching em quatro passos:\n\n- **G, Goal (objetivo):** \"O que você quer alcançar?\"\n- **R, Reality (realidade):** \"Onde você está hoje? O que já tentou?\"\n- **O, Options (opções):** \"Que caminhos você vê? O que mais?\"\n- **W, Will (vontade, ou próximo passo):** \"O que você vai fazer? Quando? Como eu posso ajudar?\"\n\nA ideia não é nunca dar a sua opinião. É dar depois que a pessoa já pensou, e como mais uma opção, não como a resposta."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Quando usar, e quando não",
+          "corpo": "**Use** em conversas de desenvolvimento: carreira, uma habilidade nova, um problema que a pessoa tem condição de resolver.\n\n**Não use** quando:\n\n- É um incidente e a pessoa precisa de uma resposta agora.\n- A pessoa é nova na tarefa e não tem repertório para gerar opções. Aqui, ensinar é mais respeitoso do que perguntar. (Lembra da Liderança Situacional, Módulo 1?)\n- A pessoa pediu explicitamente a sua opinião. Dê, e depois pergunte o que ela acha.\n\nFazer coaching com quem precisa de uma resposta é irritante, e pode parecer que você está escondendo o jogo."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A Letícia quer apresentar melhor",
+          "versoes": [
+            {
+              "rotulo": "Versão A: a resposta pronta",
+              "tom": "ruim",
+              "texto": "Letícia: \"Quero melhorar nas apresentações para a diretoria.\"\nLíder: \"Fácil: comece pela conclusão, corte os slides técnicos e ensaie comigo antes.\"",
+              "consequencia": "Bons conselhos. Mas a Letícia sai com uma lista de outra pessoa. Na próxima apresentação, ela segue as dicas sem convicção, e o problema real, que era o nervosismo com perguntas, nem apareceu."
+            },
+            {
+              "rotulo": "Versão B: GROW",
+              "tom": "bom",
+              "texto": "Líder: \"O que seria uma boa apresentação, para você?\" (G) ... \"E o que acontece hoje?\" (R) Letícia: \"Eu travo quando o Paulo faz perguntas no meio.\" ... \"O que você poderia tentar?\" (O) ... \"Qual delas você quer testar na próxima?\" (W)",
+              "consequencia": "O problema real era as perguntas, não os slides. Ela decide levar um slide extra com as três perguntas mais prováveis, e pede para você fazer o papel do Paulo num ensaio."
+            }
+          ]
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Em que etapa do GROW?",
+          "instrucao": "Classifique cada pergunta do líder.",
+          "categorias": [
+            "Goal",
+            "Reality",
+            "Options",
+            "Will"
+          ],
+          "itens": [
+            {
+              "id": "tentou",
+              "texto": "\"O que você já tentou até agora?\"",
+              "correta": 1,
+              "porque": "Entender o ponto de partida antes de pensar em opções."
+            },
+            {
+              "id": "quando",
+              "texto": "\"Quando você vai fazer o primeiro teste?\"",
+              "correta": 3,
+              "porque": "Transformar a opção escolhida em compromisso, com data."
+            },
+            {
+              "id": "sucesso",
+              "texto": "\"Como você vai saber que deu certo?\"",
+              "correta": 0,
+              "porque": "Ajuda a deixar o objetivo concreto."
+            },
+            {
+              "id": "mais",
+              "texto": "\"E o que mais você poderia fazer?\"",
+              "correta": 2,
+              "porque": "A pergunta mais poderosa das opções. A terceira ideia costuma ser melhor que a primeira."
+            },
+            {
+              "id": "impede",
+              "texto": "\"O que está impedindo você hoje?\"",
+              "correta": 1,
+              "porque": "Realidade: os obstáculos atuais."
+            },
+            {
+              "id": "ajuda",
+              "texto": "\"Como eu posso te ajudar nisso?\"",
+              "correta": 3,
+              "porque": "Fecha o compromisso, incluindo o seu papel."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Na próxima vez que alguém trouxer um problema que tem condição de resolver, segure a sua resposta e faça as quatro perguntas do GROW."
+        }
+      ]
+    },
+    {
+      "id": "m4-l5",
+      "numero": "4.5",
+      "titulo": "Por que você fica?",
+      "ideia": "Entender por que alguém fica é mais útil do que descobrir, na saída, por que foi embora.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Stay interviews",
+          "corpo": "Muitas empresas fazem entrevista de desligamento: perguntam por que a pessoa está saindo. É tarde demais.\n\nBeverly Kaye e Sharon Jordan-Evans propuseram o contrário: a **stay interview**, uma conversa para entender por que a pessoa fica, enquanto ela ainda está.\n\nPerguntas típicas:\n\n- \"O que faz você continuar aqui?\"\n- \"O que te faria pensar em sair?\"\n- \"Se você pudesse mudar uma coisa no seu trabalho, o que seria?\"\n- \"Quando foi a última vez que você pensou em sair? O que aconteceu?\""
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Como conduzir sem assustar",
+          "corpo": "- **Avise antes.** \"No próximo 1:1, quero fazer umas perguntas diferentes, sobre o que faz você gostar de trabalhar aqui.\" Sem aviso, a pergunta \"o que te faria sair?\" pode soar como desconfiança.\n- **Faça com todos**, não só com quem parece insatisfeito. Fazer só com uma pessoa é um sinal.\n- **Não prometa o que não pode cumprir.** \"Vou ver o que consigo\" e voltar com uma resposta honesta vale mais do que um \"vou resolver\" que não acontece.\n- **Repita uma ou duas vezes por ano.** As respostas mudam."
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "Na prática",
+          "questoes": [
+            {
+              "id": "m4-l5-q1",
+              "enunciado": "Na stay interview, o Thiago diz que o que o faria sair é \"o on-call de fim de semana, que está pesado demais\". Qual a melhor resposta?",
+              "alternativas": [
+                {
+                  "texto": "\"Vou acabar com o on-call de fim de semana.\"",
+                  "correta": false,
+                  "explicacao": "Se você não tem certeza de que pode, é uma promessa perigosa. Quando não acontecer, a confiança cai mais do que se você não tivesse prometido."
+                },
+                {
+                  "texto": "\"Obrigado por me dizer. O que mais pesa: a frequência, os horários ou o volume de chamados? Quero levar isso ao Paulo com dados, e volto com uma resposta até o fim do mês.\"",
+                  "correta": true,
+                  "explicacao": "Entende melhor o problema, assume um próximo passo concreto e um prazo, sem prometer o resultado."
+                },
+                {
+                  "texto": "\"On-call faz parte do trabalho de SRE.\"",
+                  "correta": false,
+                  "explicacao": "Verdade, e irrelevante. Você acabou de ouvir o que faria o Thiago sair e respondeu com uma justificativa."
+                },
+                {
+                  "texto": "\"Todo mundo reclama do on-call.\"",
+                  "correta": false,
+                  "explicacao": "Normaliza a queixa e diz, sem dizer, que nada vai mudar."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Quem você entrevistaria primeiro?",
+          "instrucao": "Pense no seu time.",
+          "campos": [
+            {
+              "id": "quem",
+              "rotulo": "Quem seria uma perda difícil se saísse nos próximos 6 meses? (só iniciais)",
+              "exemplo": "T. e L."
+            },
+            {
+              "id": "palpite",
+              "rotulo": "O que você acha que as faz ficar? (palpite, para comparar depois)",
+              "exemplo": "T.: o desafio técnico da infra. L.: a chance de promoção."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Agende, para o próximo mês, uma stay interview com cada pessoa do time, começando por quem você listou. Avise antes do que se trata."
+        }
+      ]
+    },
+    {
+      "id": "m4-simulado",
+      "numero": "Simulado",
+      "titulo": "O 1:1 do Caio",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m4-cenario-1-1-caio"
+        }
+      ]
+    },
+    {
+      "id": "m4-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m4-q1",
+              "enunciado": "Segundo Andy Grove, de quem é o 1:1?",
+              "alternativas": [
+                {
+                  "texto": "Do líder, que precisa de informações para decidir.",
+                  "correta": false,
+                  "explicacao": "O líder se beneficia, mas a reunião existe para a pessoa liderada."
+                },
+                {
+                  "texto": "Da pessoa liderada, que deve trazer a pauta.",
+                  "correta": true,
+                  "explicacao": "É a reunião dela. O líder traz a sua pauta depois."
+                },
+                {
+                  "texto": "Da empresa, para acompanhar metas.",
+                  "correta": false,
+                  "explicacao": "Metas têm outros fóruns. O 1:1 é sobre a pessoa."
+                },
+                {
+                  "texto": "De ninguém. É uma conversa informal.",
+                  "correta": false,
+                  "explicacao": "Pode ser leve, mas não é informal: tem regularidade e combinados."
+                }
+              ]
+            },
+            {
+              "id": "m4-q2",
+              "enunciado": "Você tem um 1:1 marcado, mas surgiu uma reunião com a diretoria no mesmo horário. O que fazer?",
+              "alternativas": [
+                {
+                  "texto": "Cancelar o 1:1. Na semana que vem tem outro.",
+                  "correta": false,
+                  "explicacao": "Cada cancelamento diz à pessoa que ela é a primeira coisa a sair da agenda."
+                },
+                {
+                  "texto": "Mover o 1:1 para outro horário na mesma semana, e avisar com antecedência.",
+                  "correta": true,
+                  "explicacao": "Remarcar no mesmo ciclo mostra que o 1:1 importa. Cancelar, não."
+                },
+                {
+                  "texto": "Fazer os dois ao mesmo tempo, com o 1:1 por chat.",
+                  "correta": false,
+                  "explicacao": "Atenção dividida é pior do que remarcar."
+                },
+                {
+                  "texto": "Pedir que a pessoa mande tudo por escrito.",
+                  "correta": false,
+                  "explicacao": "Transforma o 1:1 em relatório, que é o que ele não deve ser."
+                }
+              ]
+            },
+            {
+              "id": "m4-q3",
+              "enunciado": "Qual a melhor forma de lidar com uma pauta vazia?",
+              "alternativas": [
+                {
+                  "texto": "Encerrar mais cedo e devolver o tempo.",
+                  "correta": false,
+                  "explicacao": "Às vezes é ok. Mas quase sempre há algo que a pessoa não estava pronta para puxar sozinha."
+                },
+                {
+                  "texto": "Começar pelos seus combinados e fazer uma pergunta aberta do banco.",
+                  "correta": true,
+                  "explicacao": "Mostra que você cumpre o que promete e abre espaço para um assunto que a pessoa talvez estivesse ensaiando."
+                },
+                {
+                  "texto": "Pedir o status das tarefas.",
+                  "correta": false,
+                  "explicacao": "É o caminho mais curto para transformar o 1:1 numa daily estendida."
+                },
+                {
+                  "texto": "Dizer que ela precisa se preparar melhor.",
+                  "correta": false,
+                  "explicacao": "Coloca a culpa na pessoa. A estrutura é responsabilidade dos dois, e começa por você."
+                }
+              ]
+            },
+            {
+              "id": "m4-q4",
+              "enunciado": "No GROW, em que etapa está a pergunta \"E o que mais você poderia fazer?\"",
+              "alternativas": [
+                {
+                  "texto": "Goal.",
+                  "correta": false,
+                  "explicacao": "Objetivo é sobre onde a pessoa quer chegar."
+                },
+                {
+                  "texto": "Reality.",
+                  "correta": false,
+                  "explicacao": "Realidade é sobre a situação atual."
+                },
+                {
+                  "texto": "Options.",
+                  "correta": true,
+                  "explicacao": "É a pergunta que mais amplia as opções. A terceira ideia costuma ser melhor que a primeira."
+                },
+                {
+                  "texto": "Will.",
+                  "correta": false,
+                  "explicacao": "Will é sobre o compromisso com uma das opções."
+                }
+              ]
+            },
+            {
+              "id": "m4-q5",
+              "enunciado": "Quando o GROW não é a melhor escolha?",
+              "alternativas": [
+                {
+                  "texto": "Numa conversa de carreira.",
+                  "correta": false,
+                  "explicacao": "É um dos melhores usos do GROW."
+                },
+                {
+                  "texto": "Quando a pessoa é nova na tarefa e não tem repertório para gerar opções.",
+                  "correta": true,
+                  "explicacao": "Aqui, ensinar é mais respeitoso. Coaching com quem não tem repertório vira um jogo de adivinhação."
+                },
+                {
+                  "texto": "Quando a pessoa é sênior.",
+                  "correta": false,
+                  "explicacao": "Senioridade não impede. Depende da tarefa."
+                },
+                {
+                  "texto": "Quando a conversa tem mais de 15 minutos.",
+                  "correta": false,
+                  "explicacao": "Duração não é o critério."
+                }
+              ]
+            },
+            {
+              "id": "m4-q6",
+              "enunciado": "Por que fazer stay interviews com todo o time, e não só com quem parece insatisfeito?",
+              "alternativas": [
+                {
+                  "texto": "Porque é mais justo com o RH.",
+                  "correta": false,
+                  "explicacao": "Não é sobre o RH."
+                },
+                {
+                  "texto": "Porque fazer só com uma pessoa é um sinal de desconfiança, e porque quem parece satisfeito também pode estar pensando em sair.",
+                  "correta": true,
+                  "explicacao": "As saídas que mais surpreendem são de quem \"parecia bem\". E a conversa só é segura se for normal."
+                },
+                {
+                  "texto": "Para ter dados estatísticos.",
+                  "correta": false,
+                  "explicacao": "Não é uma pesquisa. É uma conversa."
+                },
+                {
+                  "texto": "Porque é obrigatório por lei.",
+                  "correta": false,
+                  "explicacao": "Não é."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 4",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Quanto dos seus 1:1s recentes foi sobre a pessoa, e quanto foi sobre o trabalho dela? O que você acha disso?",
+            "Qual foi o melhor 1:1 que você já teve com um gestor seu? O que fez dele tão bom?",
+            "Que pergunta você tem medo de fazer num 1:1? O que você teme ouvir?",
+            "Se alguém do seu time pedisse demissão amanhã, quem seria a maior surpresa? Por que você não sabe?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4-missao",
+      "numero": "Missão",
+      "titulo": "Um 1:1 que é da pessoa",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "Um 1:1 que é da pessoa",
+          "contexto": "Escolha uma pessoa do time e faça o próximo 1:1 com ela usando tudo o que este módulo trouxe.",
+          "passos": [
+            "Crie o documento compartilhado e peça que ela escreva a pauta antes.",
+            "Comece revisando o que **você** combinou no último 1:1.",
+            "Use 3 perguntas do banco, incluindo \"o que eu deveria saber e ninguém me conta?\".",
+            "Se aparecer um problema que ela pode resolver, use o GROW em vez de dar a resposta.",
+            "Termine registrando os combinados no documento, com datas."
+          ],
+          "pergunta": "Em até 3 linhas: o que apareceu nesse 1:1 que não costumava aparecer, e o que você vai manter nos próximos.",
+          "conquista": {
+            "titulo": "1:1 que importa",
+            "mensagem": "Você devolveu o 1:1 a quem ele pertence. É um hábito pequeno que muda a relação inteira."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Andy Grove, *High Output Management* (1983). O 1:1 é da pessoa liderada.",
+    "John Whitmore, *Coaching for Performance* (1992). O modelo GROW.",
+    "Beverly Kaye e Sharon Jordan-Evans, *Love 'Em or Lose 'Em* (1999). Stay interviews.",
+    "Lara Hogan, *Resilient Management* (2019). Perguntas para 1:1 e o que cada pessoa precisa do líder.",
+    "Michael Lopp, *Managing Humans* (2007). O 1:1 como lugar de escuta, e não de status.",
+    "Camille Fournier, *The Manager's Path* (2017). Cadência e estrutura de 1:1s em times de engenharia."
+  ]
+}
