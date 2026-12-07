@@ -37,7 +37,7 @@ export function RadarLideranca({ series, altura = 290 }: { series: SerieRadar[];
     <figure>
       <div aria-hidden style={{ height: altura }} className="text-texto-suave">
         <ResponsiveContainer width="100%" height="100%">
-          <RadarChart data={dados} outerRadius="72%" margin={{ top: 8, right: 40, bottom: 8, left: 40 }}>
+          <RadarChart accessibilityLayer={false} data={dados} outerRadius="72%" margin={{ top: 8, right: 40, bottom: 8, left: 40 }}>
             <PolarGrid stroke="var(--borda)" />
             <PolarAngleAxis dataKey="competencia" tick={<RotuloEixo />} />
             <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
