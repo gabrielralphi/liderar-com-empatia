@@ -16,3 +16,31 @@ export const nomeCompetencia = Object.fromEntries(competencias.map((c) => [c.id,
   Competencia["id"],
   string
 >;
+
+/* ---------- Conteúdo dos módulos (Fase 2 em diante) ---------- */
+import m1Json from "@content/modulos/m1.json";
+import cenarioM1Json from "@content/cenarios/m1-cenario-pr-travado.json";
+import { ConteudoModulo } from "./schema";
+
+export const cenarios: Record<string, Cenario> = Object.fromEntries(
+  [cenarioOnboarding, Cenario.parse(cenarioM1Json)].map((c) => [c.id, c]),
+);
+
+export const conteudos: Record<string, ConteudoModulo> = Object.fromEntries(
+  [ConteudoModulo.parse(m1Json)].map((c) => [c.moduloId, c]),
+);
+
+// Toda tela de cenário precisa apontar para um cenário que existe.
+for (const c of Object.values(conteudos))
+  for (const l of c.licoes)
+    for (const t of l.telas)
+      if (t.tipo === "cenario" && !cenarios[t.cenarioId])
+        throw new Error(`Lição ${l.id} aponta para o cenário inexistente "${t.cenarioId}"`);
+
+export function licaoPorId(id: string) {
+  for (const c of Object.values(conteudos)) {
+    const i = c.licoes.findIndex((l) => l.id === id);
+    if (i >= 0) return { conteudo: c, licao: c.licoes[i], indice: i };
+  }
+  return null;
+}

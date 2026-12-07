@@ -71,3 +71,38 @@ describe("persistência em IndexedDB", () => {
     expect(await repo.listarDiario()).toEqual([]);
   });
 });
+
+describe("migração do esquema", () => {
+  it("abre um banco da versão 1 e cria as lojas novas sem perder dados", async () => {
+    const { openDB } = await import("idb");
+    const nome = `teste-migracao-${n++}`;
+    const v1 = await openDB(nome, 1, {
+      upgrade(db) {
+        db.createObjectStore("meta");
+        db.createObjectStore("diagnosticos", { keyPath: "momento" });
+        const t = db.createObjectStore("tentativas", { keyPath: "id" });
+        t.createIndex("porCenario", "cenarioId");
+        db.createObjectStore("diario", { keyPath: "id" });
+        db.createObjectStore("dias");
+      },
+    });
+    await v1.put("meta", { iniciadoEm: "x" }, "perfil");
+    v1.close();
+
+    const repo2 = new RepositorioIndexedDB(nome);
+    expect(await repo2.obterPerfil()).toEqual({ iniciadoEm: "x" });
+    await repo2.salvarProgresso({ licaoId: "m1-l1", moduloId: "m1", telaAtual: 2, estado: { 0: { escolha: 1 } }, iniciadaEm: "a" });
+    expect((await repo2.listarProgresso())[0].estado).toEqual({ 0: { escolha: 1 } });
+  });
+
+  it("o backup inclui progresso, respostas e missões", async () => {
+    await repo.salvarProgresso({ licaoId: "m1-l1", moduloId: "m1", telaAtual: 1, estado: {}, iniciadaEm: "a" });
+    await repo.salvarResposta({ id: "m1-quiz:q1", questaoId: "q1", contexto: "m1-quiz", alternativa: 1, correta: true, respondidaEm: "a" });
+    await repo.salvarMissao({ missaoId: "m1-missao", moduloId: "m1", passos: [true, false], status: "aberta" });
+    const outro = new RepositorioIndexedDB(`teste-${n++}`);
+    await outro.importar(JSON.parse(JSON.stringify(await repo.exportar())));
+    expect(await outro.listarProgresso()).toHaveLength(1);
+    expect(await outro.listarRespostas()).toHaveLength(1);
+    expect((await outro.listarMissoes())[0].passos).toEqual([true, false]);
+  });
+});

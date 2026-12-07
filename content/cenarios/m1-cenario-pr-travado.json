@@ -1,0 +1,657 @@
+{
+  "id": "m1-cenario-pr-travado",
+  "moduleId": "m1",
+  "kind": "branching-scenario",
+  "title": "O PR travado da quinta-feira",
+  "subtitle": "Prazo do cliente, um dev júnior em silêncio e a tentação de pegar o teclado",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "delegacao",
+    "energia",
+    "escuta"
+  ],
+  "techniques": [
+    "lideranca-situacional",
+    "lideranca-servidora",
+    "maker-vs-manager",
+    "commanders-intent"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há 3 semanas. Até o mês passado, era o dev mais experiente do time e escreveu boa parte do módulo de idempotência."
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "role": "Dev júnior, 5 meses de casa. Dedicado, fala pouco nas cerimônias."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência. Tocando a migração do Postgres."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena, 2 anos de casa. No último 1:1 disse que queria conversar sobre promoção."
+    },
+    {
+      "id": "renata",
+      "name": "Renata",
+      "role": "QA sênior do time."
+    },
+    {
+      "id": "fernanda",
+      "name": "Fernanda",
+      "role": "Product manager do time."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-heroi",
+      "when": {
+        "any": [
+          {
+            "lastChoiceTag": "assumiu-o-trabalho"
+          },
+          {
+            "tagCountAtLeast": {
+              "tag": "assumiu-o-trabalho",
+              "count": 2
+            }
+          },
+          {
+            "totalAtMost": {
+              "time": -2
+            }
+          }
+        ]
+      },
+      "why": "Você assumiu o trabalho na decisão final ou mais de uma vez, ou o time perdeu autonomia ao longo do caminho."
+    },
+    {
+      "ending": "fim-virada",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 3
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 2
+            }
+          },
+          {
+            "totalAtLeast": {
+              "resultado": 2
+            }
+          }
+        ]
+      },
+      "why": "O time ganhou autonomia, a confiança cresceu e a entrega ficou de pé, ao longo do caminho e não só na última escolha."
+    },
+    {
+      "ending": "fim-em-construcao",
+      "when": "default",
+      "why": "Houve boas decisões, mas não de forma consistente nas três etapas."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Quinta-feira, 16h",
+      "narrative": [
+        "A release de cobrança recorrente precisa ir para produção na segunda. Foi prometida a um cliente grande e a Fernanda já confirmou a data com o comercial.",
+        "O PR do Caio, que trata o reenvio de webhooks sem cobrar o cliente duas vezes, está parado há dois dias. No board ele continua em \"Em andamento\". Ele não pediu ajuda.",
+        "Você abre o diff e em dois minutos enxerga o problema: a chave de idempotência está sendo gerada depois da chamada ao gateway. Você conserta isso em 20 minutos. Foi você que escreveu esse módulo.",
+        "Às 16h30 você tem 1:1 com a Letícia, que você já remarcou uma vez. A Fernanda manda no Slack: \"vai sair segunda, né? 🙏\""
+      ],
+      "prompt": "O que você faz agora?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Fazer o 1:1 com a Letícia e, à noite, corrigir o PR você mesmo. É o jeito mais seguro de cumprir o prazo do cliente.",
+          "effects": {
+            "time": -2,
+            "resultado": 2,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "O prazo fica protegido. O padrão também.",
+            "body": "A correção sai em 20 minutos e a release fica garantida. Só que o Caio não descobre o que o travou, e todo mundo aprende uma regra que ninguém disse em voz alta: quando aperta, quem resolve é o líder. Na próxima vez que algo travar, vão esperar por você."
+          },
+          "next": "n2-noite",
+          "tags": [
+            "assumiu-o-trabalho"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Chamar o Caio para parear por 40 minutos agora. Para isso, remarcar mais uma vez o 1:1 com a Letícia.",
+          "effects": {
+            "time": 1,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Boa intenção com o Caio, com um custo que não aparece no board",
+            "body": "Parear ensina muito mais do que reescrever. Mas você remarcou pela segunda vez a única conversa da semana que era da Letícia. Ela entende o recado: o 1:1 dela é o primeiro item a sair da agenda quando surge alguma urgência."
+          },
+          "next": "n2-pareio"
+        },
+        {
+          "id": "n1-c",
+          "text": "Mandar uma mensagem ao Caio perguntando o que está travando, ver se o Bruno pode parear com ele e manter o 1:1 com a Letícia.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Você investigou antes de agir",
+            "body": "Antes de resolver, você foi entender o que travou o Caio. E colocou o Bruno, que conhece o código, para ajudar. Assim o aprendizado fica no time e não só com você. O 1:1 da Letícia foi mantido. Ainda falta ver se o plano cabe no prazo."
+          },
+          "next": "n2-bruno"
+        },
+        {
+          "id": "n1-d",
+          "text": "Responder à Fernanda que sai na segunda e esperar o Caio pedir ajuda. Ele precisa ganhar autonomia, e ficar em cima seria microgerenciar.",
+          "effects": {
+            "time": 0,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Isso não é autonomia. É ausência.",
+            "body": "Autonomia sem contexto e sem suporte vira abandono, principalmente para quem tem 5 meses de casa e trabalha em um módulo crítico. Além disso, você confirmou um prazo sem saber em que pé o trabalho estava. A Fernanda vai repassar essa confiança ao cliente."
+          },
+          "next": "n2-silencio"
+        }
+      ]
+    },
+    "n2-noite": {
+      "type": "decision",
+      "step": 2,
+      "when": "Sexta-feira, 9h30",
+      "narrative": [
+        "Você fez o merge às 23h40. Os testes passaram.",
+        "Na daily, o Caio fica em silêncio e com a câmera desligada. O Bruno comenta no canal: \"boa, chefe 🚀\". A Fernanda escreve: \"salvou!!\"",
+        "Logo depois, chega uma DM do Caio: \"foi mal ter travado a entrega. vi que você refez quase tudo. não vai se repetir.\""
+      ],
+      "prompt": "Como você responde?",
+      "choices": [
+        {
+          "id": "n2-noite-a",
+          "text": "\"Relaxa, era urgente! Da próxima vez, me chama antes de travar.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Gentil, mas devolve o problema a ele",
+            "body": "O tom é acolhedor, mas a mensagem diz que o erro foi dele, por não ter chamado. Você não sabe por que ele não chamou. Se ele tinha receio de mexer no módulo que você escreveu, \"me chama\" não muda nada."
+          },
+          "next": "n3-gargalo"
+        },
+        {
+          "id": "n2-noite-b",
+          "text": "Chamar o Caio para 20 minutos ainda hoje. Dizer que errou ao reescrever sem ele, perguntar o que o travou e combinar que ele faz o follow-up do PR com seu apoio.",
+          "effects": {
+            "time": 2,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Reparar é mais forte do que acertar de primeira",
+            "body": "Quando o líder diz \"eu errei\", fica mais fácil o time admitir os próprios erros também. E você descobre o que travou o Caio: ele entendeu o problema, mas tinha receio de mexer em um código \"que é seu\". Esse é o tipo de coisa que só aparece quando você pergunta."
+          },
+          "next": "n3-multiplicador"
+        },
+        {
+          "id": "n2-noite-c",
+          "text": "Responder ao Caio com um 👍, agradecer à Fernanda e ao Bruno e seguir em frente. A sexta está cheia e a release está garantida.",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "O reconhecimento público ficou com a pessoa errada",
+            "body": "O canal comemorou você por ter salvado a entrega, e o Caio, que passou dois dias no problema, ficou sozinho com a vergonha. O emoji encerra o assunto sem resolver nada."
+          },
+          "next": "n3-gargalo"
+        }
+      ]
+    },
+    "n2-pareio": {
+      "type": "decision",
+      "step": 2,
+      "when": "Sexta-feira, 9h",
+      "narrative": [
+        "O pareamento rendeu. O Caio tinha entendido o problema, mas não queria mexer no módulo de idempotência \"porque foi você que escreveu\". O PR foi mergeado hoje cedo.",
+        "A Letícia respondeu à remarcação: \"de boa, sei que você tá corrido 🙂\". No último 1:1 ela disse que queria conversar sobre promoção."
+      ],
+      "prompt": "Qual é o seu próximo passo?",
+      "choices": [
+        {
+          "id": "n2-pareio-a",
+          "text": "Remarcar o 1:1 da Letícia para hoje e começar a conversa reconhecendo que desmarcar duas vezes passou a mensagem errada.",
+          "effects": {
+            "time": 1,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Você levou a sério o \"de boa\"",
+            "body": "Um \"de boa 🙂\" de alguém que queria falar de promoção raramente quer dizer que está tudo bem. Reconhecer o deslize sem fazer drama mostra que o 1:1 é um compromisso seu, não um favor que você faz a ela."
+          },
+          "next": "n3-multiplicador"
+        },
+        {
+          "id": "n2-pareio-b",
+          "text": "Deixar para o 1:1 da próxima semana, como de costume. Ela disse que estava de boa, e a sexta está apertada.",
+          "effects": {
+            "time": 0,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Você aceitou a resposta educada como se fosse a verdadeira",
+            "body": "Em duas semanas, a pessoa que queria falar de carreira com você não conseguiu. É assim que começa o \"ela pediu demissão do nada\". Esses pedidos de demissão quase sempre tiveram sinais antes."
+          },
+          "next": "n3-gargalo"
+        },
+        {
+          "id": "n2-pareio-c",
+          "text": "Postar no canal que o módulo de idempotência é do time, não seu, e pedir ao Caio um ADR curto explicando o que ele aprendeu.",
+          "effects": {
+            "time": 2,
+            "resultado": 0,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Atacou a causa do travamento",
+            "body": "Dizer em público que o código é do time e pedir que o conhecimento seja documentado diminui a dependência de você. É um ótimo movimento para o time. Mas a Letícia continua sem o 1:1 dela. Nenhuma ação boa compensa a outra que ficou para trás."
+          },
+          "next": "n3-multiplicador"
+        }
+      ]
+    },
+    "n2-bruno": {
+      "type": "decision",
+      "step": 2,
+      "when": "Quinta-feira, 16h20",
+      "narrative": [
+        "O Caio responde: \"acho que entendi o problema, mas não queria mexer no módulo de idempotência porque foi você que escreveu.\"",
+        "O Bruno topa ajudar, mas avisa: \"tô no meio da migração do Postgres, só consigo amanhã às 10h.\"",
+        "Se o pareamento for amanhã às 10h, a Renata recebe o PR para testar no começo da tarde de sexta. Ainda cabe, mas sem nenhuma folga."
+      ],
+      "prompt": "Como você segue?",
+      "choices": [
+        {
+          "id": "n2-bruno-a",
+          "text": "Fechar o pareamento para amanhã às 10h, dizer ao Caio que o módulo é do time e avisar a Fernanda que existe um risco pequeno, explicando qual é.",
+          "effects": {
+            "time": 2,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Você aceitou um risco calculado e avisou a Fernanda",
+            "body": "Você preservou o foco do Bruno, desfez o receio do Caio e deu à Fernanda a informação que ela precisa para negociar com o cliente, se for necessário. Avisar o risco antes faz o PM confiar mais em você do que prometer que vai dar tudo certo."
+          },
+          "next": "n3-multiplicador"
+        },
+        {
+          "id": "n2-bruno-b",
+          "text": "Pedir ao Bruno que pause a migração e pareie agora. O compromisso com o cliente vem primeiro.",
+          "effects": {
+            "time": 0,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Uma urgência atropelou a outra",
+            "body": "A migração do Postgres também tem prazo. Ela só não está na sua frente agora. O Bruno sai do fluxo de trabalho no meio de uma tarefa delicada, e você tomou essa decisão sem perguntar o custo. Ele aceita, mas lembra."
+          },
+          "next": "n3-prazo"
+        },
+        {
+          "id": "n2-bruno-c",
+          "text": "Dizer ao Caio: \"o módulo não é meu, é do time. Pode mexer à vontade.\" E deixar ele seguir sozinho até amanhã.",
+          "effects": {
+            "time": 1,
+            "resultado": -1,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Você tirou o receio, mas não deu o apoio",
+            "body": "A frase ajuda. Mas ele passou dois dias travado, e a permissão não resolve a falta de conhecimento do contrato do gateway. Para essa tarefa, ele precisa de mais direção, não só de liberdade."
+          },
+          "next": "n3-prazo"
+        }
+      ]
+    },
+    "n2-silencio": {
+      "type": "decision",
+      "step": 2,
+      "when": "Sexta-feira, 17h",
+      "narrative": [
+        "O Caio não pediu ajuda. No board, o card dele continua em \"Em andamento\".",
+        "A Fernanda: \"confirmado pra segunda, né? já avisei o cliente.\"",
+        "A Renata: \"ainda não tenho nada pra testar. vou ter que testar no sábado?\""
+      ],
+      "prompt": "E agora?",
+      "choices": [
+        {
+          "id": "n2-silencio-a",
+          "text": "Chamar o Caio agora. Dizer que você deveria ter perguntado antes e montar um plano com ele e com a Renata.",
+          "effects": {
+            "time": 1,
+            "resultado": 0,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Tarde, mas na direção certa",
+            "body": "Você assumiu a sua parte sem culpar o Caio e trouxe a Renata para a conversa. O plano ficou mais apertado do que precisava, mas agora as pessoas certas estão juntas no problema."
+          },
+          "next": "n3-prazo"
+        },
+        {
+          "id": "n2-silencio-b",
+          "text": "Resolver você mesmo no fim de semana, sem alarde, para não expor o Caio.",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Proteger alguém escondendo o problema não é cuidado",
+            "body": "Parece empatia, mas tira do Caio a chance de aprender e de entender o impacto do silêncio dele. E você troca o seu fim de semana por um problema que vai se repetir. É a Empatia Ruinosa de que vamos falar no Módulo 5."
+          },
+          "next": "n3-gargalo",
+          "tags": [
+            "assumiu-o-trabalho"
+          ]
+        },
+        {
+          "id": "n2-silencio-c",
+          "text": "Escrever no canal do time: \"pessoal, quem puder dar uma força pro Caio no PR do webhook?\"",
+          "effects": {
+            "time": 0,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Parece que você delegou, mas não delegou",
+            "body": "O pedido não tem dono nem prazo, e ainda expõe para o time todo que o Caio está travado, numa sexta às 17h. Normalmente ninguém responde, ou responde quem já está sobrecarregado."
+          },
+          "next": "n3-prazo"
+        }
+      ]
+    },
+    "n3-gargalo": {
+      "type": "decision",
+      "step": 3,
+      "when": "Segunda-feira, 10h",
+      "narrative": [
+        "A release foi para produção. O cliente não reclamou.",
+        "Às 10h você já tem três DMs. A Letícia pede \"uma olhada rápida\" num PR. O Caio pergunta se pode mexer na fila de retry \"ou se você prefere fazer\". O Paulo, seu gestor, quer uma estimativa da próxima feature (conciliação de Pix) até as 14h.",
+        "Sua agenda de hoje tem 5 reuniões e nenhum bloco livre para trabalho focado."
+      ],
+      "prompt": "Como você organiza a sua manhã?",
+      "choices": [
+        {
+          "id": "n3-gargalo-a",
+          "text": "Responder todo mundo rapidamente e fazer a estimativa você mesmo, porque ninguém conhece esse código como você.",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Funciona hoje e vai pesar daqui a seis meses",
+            "body": "A estimativa sai, mas sai da cabeça de uma só pessoa, que não vai implementar a feature. O time vai se comprometer com um número que não ajudou a calcular. E o Caio continua achando que o código é seu."
+          },
+          "next": null,
+          "tags": [
+            "assumiu-o-trabalho"
+          ]
+        },
+        {
+          "id": "n3-gargalo-b",
+          "text": "Pedir ao Bruno, ao Caio e à Letícia que façam a estimativa juntos até as 13h. Você explica o contexto e revisa as premissas antes de levar ao Paulo. Ao Caio, você responde: \"a fila é sua, me mostra o plano.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Você saiu do centro de tudo",
+            "body": "Você deu o contexto, as pessoas que vão fazer o trabalho estimaram, e você continua respondendo pelo número diante do Paulo. Isso é delegar sem abdicar. Com a resposta ao Caio, você devolve a ele a responsabilidade pela fila de retry."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-gargalo-c",
+          "text": "Bloquear a manhã para \"colocar a casa em ordem\" e responder todo mundo depois do almoço.",
+          "effects": {
+            "time": 0,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Proteger o tempo é certo, mas isso trata o sintoma",
+            "body": "Você deve proteger seu tempo de foco, e isso é tema da Lição 1.4. Mas as três DMs chegaram a você porque o time aprendeu que tudo passa por você. Bloquear a agenda adia as respostas sem mudar esse hábito."
+          },
+          "next": null
+        }
+      ]
+    },
+    "n3-multiplicador": {
+      "type": "decision",
+      "step": 3,
+      "when": "Segunda-feira, 10h",
+      "narrative": [
+        "A release foi para produção. O Caio abriu um PR pequeno de follow-up e pediu revisão ao Bruno, não a você.",
+        "O Paulo, seu gestor, pede uma estimativa da próxima feature (conciliação de Pix) até as 14h.",
+        "O Bruno se oferece: \"posso puxar a estimativa com o pessoal. Mas é pra cravar uma data ou dar uma faixa?\""
+      ],
+      "prompt": "O que você responde ao Bruno?",
+      "choices": [
+        {
+          "id": "n3-multiplicador-a",
+          "text": "\"Valeu, mas deixa comigo. Estimativa para a diretoria é responsabilidade do líder.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "A responsabilidade é sua, mas o trabalho não precisa ser",
+            "body": "Responder pelo número diante do Paulo é seu papel. Fazer a estimativa sozinho não é. Você recusou a iniciativa que o time acabou de mostrar, logo depois de tê-la estimulado."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-multiplicador-b",
+          "text": "Explicar ao Bruno por que o Paulo precisa do número e o que depende dele, pedir uma faixa com premissas e riscos e dizer que você leva ao Paulo e responde por ele.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Você explicou o objetivo e deixou o caminho com o time",
+            "body": "Você explicou o porquê e o resultado esperado, sem ditar o passo a passo. O time estima, você continua responsável pelo número, e o Paulo recebe uma faixa com premissas em vez de um chute otimista."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-multiplicador-c",
+          "text": "\"Você decide, confio em você.\" E encaminhar ao Paulo o que o Bruno mandar.",
+          "effects": {
+            "time": 1,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Você confiou, mas não deu o contexto",
+            "body": "O Bruno perguntou justamente o que ele precisava saber: data ou faixa. \"Você decide\" não responde, e encaminhar sem ler tira você da conversa com o Paulo. Se o número der errado, quem vai explicar?"
+          },
+          "next": null
+        }
+      ]
+    },
+    "n3-prazo": {
+      "type": "decision",
+      "step": 3,
+      "when": "Sexta-feira, 18h30",
+      "narrative": [
+        "O PR ainda não está pronto. O teste de integração com o sandbox do gateway falha de forma intermitente.",
+        "A Fernanda já prometeu a data ao cliente. A Renata consegue testar na segunda às 8h se o PR ficar pronto até domingo.",
+        "O Caio, visivelmente cansado: \"acho que consigo terminar até domingo à noite.\""
+      ],
+      "prompt": "Qual é a sua decisão?",
+      "choices": [
+        {
+          "id": "n3-prazo-a",
+          "text": "Assumir o PR no fim de semana. Você é o líder, e o prazo é seu.",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Você assumiu a responsabilidade e também o trabalho",
+            "body": "Responder pelo resultado não significa fazer o trabalho sozinho. Você chega à segunda cansado, o Caio volta para a estaca zero, e o time aprende que, quando aperta, o líder resolve."
+          },
+          "next": null,
+          "tags": [
+            "assumiu-o-trabalho"
+          ]
+        },
+        {
+          "id": "n3-prazo-b",
+          "text": "Ligar hoje para a Fernanda, explicar o risco com fatos e propor duas opções: segunda sem o reenvio automático ou terça com tudo testado. O Caio termina na segunda com o Bruno.",
+          "effects": {
+            "time": 1,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Você levou o problema à Fernanda já com opções",
+            "body": "Você não escondeu o problema nem levou só o problema: chegou com opções e com os riscos de cada uma. A Fernanda consegue negociar com o cliente, e ninguém do time precisa trabalhar no fim de semana."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-prazo-c",
+          "text": "Aceitar a oferta do Caio de terminar no domingo, agradecer pelo empenho e ficar disponível no Slack caso ele precise.",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "A oferta foi dele, mas a decisão foi sua",
+            "body": "Um júnior com 5 meses de casa que se oferece para trabalhar no domingo raramente está escolhendo com liberdade. Ele está tentando compensar. Ao aceitar, você mostra ao time que, aqui, se cobre prazo com o fim de semana."
+          },
+          "next": null
+        }
+      ]
+    },
+    "fim-heroi": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o herói cansado",
+      "when": "Seis semanas depois",
+      "narrative": [
+        "As entregas saíram no prazo, e o Paulo está satisfeito.",
+        "Mas você trabalha até as 23h três vezes por semana, os PRs esperam pela sua revisão e, quando você tirou dois dias de folga, o deploy parou. O Caio pediu para mudar de time."
+      ],
+      "lesson": "Você continuou sendo o melhor dev do time e, por isso, virou o gargalo dele. O resultado veio da sua energia, não da capacidade do time, e isso não se sustenta.",
+      "takeaways": [
+        "A pergunta \"é mais rápido eu fazer?\" quase sempre tem resposta sim. Por isso, ela não serve para decidir o que você faz.",
+        "Responder pelo resultado não é o mesmo que fazer o trabalho.",
+        "Antes de resolver, pergunte o que travou a pessoa."
+      ],
+      "relatedLessons": [
+        "m1-l1",
+        "m1-l3"
+      ]
+    },
+    "fim-em-construcao": {
+      "type": "ending",
+      "tone": "misto",
+      "title": "Final: a virada pela metade",
+      "when": "Seis semanas depois",
+      "narrative": [
+        "O time está mais solto do que quando você chegou. Algumas pessoas já resolvem coisas sem passar por você.",
+        "Mas em momentos de pressão você ainda oscila entre assumir tudo e soltar demais. O time nunca sabe direito qual das duas versões vai aparecer."
+      ],
+      "lesson": "Você já sabe que seu papel mudou. O próximo passo é ser previsível: dar contexto, ajustar o apoio a cada pessoa e tarefa e continuar responsável pelo resultado quando aperta.",
+      "takeaways": [
+        "Delegar sem contexto vira abdicação. Delegar com contexto e sem apoio vira abandono.",
+        "Proteger a agenda ajuda, mas não muda o hábito do time de trazer tudo para você.",
+        "O que você faz sob pressão ensina mais ao time do que o que você diz em dias tranquilos."
+      ],
+      "relatedLessons": [
+        "m1-l2",
+        "m1-l3",
+        "m1-l4"
+      ]
+    },
+    "fim-virada": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: o time resolveu",
+      "when": "Seis semanas depois",
+      "narrative": [
+        "O Caio é a referência do time em idempotência e acabou de conduzir o onboarding de uma pessoa nova nesse módulo.",
+        "O Paulo comentou que as estimativas do time ficaram mais confiáveis. Você ainda escreve algum código, mas em tarefas fora do caminho crítico, que não deixam ninguém esperando."
+      ],
+      "lesson": "Você trocou a satisfação de resolver por algo mais difícil e mais duradouro: um time que resolve sem precisar de você.",
+      "takeaways": [
+        "O que mede o seu trabalho agora é o que o time entrega quando você não está na sala.",
+        "Contexto, apoio ajustado a cada pessoa e responsabilidade pelo resultado andam juntos.",
+        "Avisar um risco cedo, já com opções, gera mais confiança do que prometer que vai dar certo."
+      ],
+      "relatedLessons": [
+        "m1-l1",
+        "m1-l2",
+        "m1-l3",
+        "m1-l5"
+      ]
+    }
+  }
+}

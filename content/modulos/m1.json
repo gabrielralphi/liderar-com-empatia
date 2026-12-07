@@ -1,0 +1,760 @@
+{
+  "moduloId": "m1",
+  "licoes": [
+    {
+      "id": "m1-l1",
+      "numero": "1.1",
+      "titulo": "O teclado ficou pesado",
+      "ideia": "Seu trabalho mudou de unidade de medida.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "Terça-feira, 15h. Faz três semanas que você lidera o time de Pagamentos.\n\nO deploy da tarde falhou: um teste de integração quebrou depois de uma mudança no contrato do gateway. Você olha o log e em 30 segundos já sabe o que é. Você conhece esse código melhor do que ninguém.\n\nNo Slack, quatro mensagens esperando você. Às 15h30, uma reunião com o Paulo sobre o planejamento do trimestre.\n\nE você percebe uma coisa curiosa: abrir a IDE agora traria um alívio enorme.",
+          "pergunta": "O que dá vontade de fazer?",
+          "opcoes": [
+            "Abrir a IDE e resolver. São 10 minutos.",
+            "Perguntar no canal quem está olhando o deploy.",
+            "Esperar alguém do time pedir ajuda."
+          ],
+          "devolutiva": "Se você marcou a primeira, você não está sozinho. Quase todo líder técnico sente esse alívio, porque resolver é a coisa em que você é comprovadamente bom. Liderar ainda é algo em que você não tem certeza se é bom. Neste módulo, vamos olhar para essa vontade com curiosidade, sem culpa."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "A nova unidade de medida",
+          "corpo": "Até ontem, seu trabalho era medido pelo que você entregava: PRs, features, incidentes resolvidos.\n\nAgora, ele é medido pelo que o time entrega e consegue sustentar. Inclusive nos dias em que você não está.\n\nAndy Grove resumiu isso assim: o resultado de um gestor é o resultado do time dele e dos times que ele influencia.\n\nIsso não quer dizer que o seu esforço importa menos. Quer dizer que ele passa a valer pelo que ele multiplica."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O luto é real",
+          "corpo": "Ninguém conta isso na promoção, mas você vai perder coisas:\n\n- **O feedback rápido.** Código compila ou não. Gente não te dá um \"build passou\".\n- **A sensação de competência.** Você vai se sentir iniciante de novo, e isso incomoda.\n- **O flow.** Seu dia vira uma sequência de conversas curtas.\n\nSentir falta disso não quer dizer que você escolheu errado. É o luto de uma identidade que funcionou muito bem até aqui. Ele passa mais rápido quando você dá nome a ele."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "\"Então eu nunca mais vou codar?\"",
+          "corpo": "Vai, mas em outro lugar. Três regras práticas:\n\n1. **Fique fora do caminho crítico.** Pegue tarefas que ninguém está esperando: uma ferramenta interna, um spike, um teste que falta.\n2. **Sua relevância técnica agora está nas perguntas.** \"O que acontece se o gateway responder duas vezes?\" vale mais do que você mesmo escrever o retry.\n3. **Revise o desenho, não a vírgula.** Revise design docs e decisões de arquitetura. Deixe o code review do dia a dia com o time."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "O mesmo deploy quebrado",
+          "versoes": [
+            {
+              "rotulo": "Versão A: o herói",
+              "tom": "ruim",
+              "texto": "Líder (no canal): \"Deixa comigo, já sei o que é.\" Em 10 minutos, o deploy está verde. O time agradece com 🙌.",
+              "consequencia": "O problema sumiu, e o conhecimento continuou só com você. Na próxima mudança de contrato, quem vai saber? Quem estava de on-call aprendeu que pode esperar você."
+            },
+            {
+              "rotulo": "Versão B: a pessoa que multiplica",
+              "tom": "bom",
+              "texto": "Líder (no canal): \"Quem está de on-call hoje? Letícia, você tem 15 min? Desconfio do contrato do gateway que mudou ontem. Me chama se quiser pensar junto.\" A Letícia resolve em 35 minutos e registra no runbook o que fez.",
+              "consequencia": "Demorou 25 minutos a mais. Em troca, agora mais uma pessoa sabe resolver isso, e existe um runbook."
+            }
+          ],
+          "nota": "**Atenção:** a versão B não é sempre a certa. Em um incidente que afeta clientes agora, você pode e deve agir primeiro e ensinar depois. A pergunta é se a urgência é real ou se é só a sua ansiedade."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Inventário do herói",
+          "instrucao": "Liste até 3 coisas que você ainda faz porque \"é mais rápido eu fazer\". Para cada uma, responda:\n\n- Quem do time poderia fazer?\n- O que essa pessoa precisaria (contexto, acesso, treino, permissão)?\n- Qual o custo de continuar sendo só você? (tempo seu, gargalo, risco se você sair, ninguém aprende)\n\nO que você escrever fica no seu diário.",
+          "campos": [
+            {
+              "id": "item-1",
+              "rotulo": "Primeira coisa",
+              "exemplo": "Revisar todo PR que mexe no módulo de cobrança. Quem: Bruno e Letícia. Precisam de: um checklist do que eu olho e 2 revisões em par. Custo: gargalo e risco se eu sair."
+            },
+            {
+              "id": "item-2",
+              "rotulo": "Segunda coisa (opcional)"
+            },
+            {
+              "id": "item-3",
+              "rotulo": "Terceira coisa (opcional)"
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escolha **um** item do seu inventário. Você vai usá-lo na missão da semana. Por enquanto, só escolha."
+        }
+      ]
+    },
+    {
+      "id": "m1-l2",
+      "numero": "1.2",
+      "titulo": "Servir sem virar escudo",
+      "ideia": "Remover impedimentos é parte do seu trabalho, e continuar responsável pelo resultado também.",
+      "etapa": "licao",
+      "duracaoMin": 6,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Cenário",
+          "titulo": "Três pedidos no mesmo dia",
+          "corpo": "O Bruno te chama: \"Dá pra você tirar a gente da reunião de alinhamento com Marketing? É uma hora toda quinta e ninguém do time fala nada lá.\"\n\nNo mesmo dia, a Letícia pede: \"Você consegue revisar meu PR hoje? Tá parado desde ontem.\"\n\nE o Caio: \"O acesso ao painel do gateway expirou, não consigo ver os logs.\""
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Liderança servidora",
+          "corpo": "A ideia vem de Robert Greenleaf: o líder existe para criar condições para o time fazer um bom trabalho. Na prática, isso quer dizer tirar pedras do caminho: acessos, reuniões inúteis, dependências de outros times, decisões que estão travadas.\n\n**Quando usar:** sempre que o obstáculo for algo que você resolve melhor ou mais rápido por causa do seu cargo.\n\n**Quando NÃO usar:** quando \"servir\" vira fazer pelo time o que ele precisa aprender a fazer, ou proteger o time de qualquer desconforto."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Os dois desvios",
+          "corpo": "- **Concierge:** você atende todos os pedidos e vira o assistente do time. Parece generosidade, mas cria dependência.\n- **Escudo:** você protege o time de toda pressão de fora. Parece cuidado, mas o time perde o contexto do negócio e você vira o único ponto de contato com o resto da empresa.\n\nO equilíbrio é servir e continuar cobrando. Você remove o impedimento e continua responsável pelo resultado, e o time também."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Triagem de pedidos",
+          "instrucao": "Para cada pedido, escolha o que fazer. A explicação aparece logo depois da sua escolha.",
+          "categorias": [
+            "Removo eu",
+            "Devolvo com uma pergunta",
+            "Negocio com contexto"
+          ],
+          "itens": [
+            {
+              "id": "acesso",
+              "texto": "Caio: \"O acesso ao painel do gateway expirou.\"",
+              "correta": 0,
+              "porque": "Acesso é um impedimento clássico. Você provavelmente tem o caminho mais curto e ele não aprende nada esperando. Aproveite para verificar se outras pessoas têm o mesmo problema."
+            },
+            {
+              "id": "pr",
+              "texto": "Letícia: \"Revisa meu PR hoje?\"",
+              "correta": 1,
+              "porque": "\"Quem mais do time poderia revisar? Se ninguém puder até amanhã, me avisa.\" Se só você revisa, você é o gargalo, e o problema é de processo. Se ela escolheu você por insegurança, vale entender isso no 1:1."
+            },
+            {
+              "id": "marketing",
+              "texto": "Bruno: \"Tira a gente da reunião com Marketing?\"",
+              "correta": 2,
+              "porque": "Tirar todo mundo deixa o time sem contexto do negócio. Uma proposta melhor: uma pessoa do time vai em rodízio, ou a reunião vira um update assíncrono. Combine com quem organiza a reunião antes de anunciar."
+            },
+            {
+              "id": "contrato",
+              "texto": "Renata: \"Pode falar com o outro time para pararem de quebrar o contrato da API?\"",
+              "correta": 2,
+              "porque": "É um impedimento real entre times, e é seu papel levar isso adiante. Mas leve com dados (quantas quebras, qual o impacto) e uma proposta (testes de contrato), e chame a Renata para a conversa: ela conhece o problema melhor do que você."
+            },
+            {
+              "id": "retro",
+              "texto": "Time: \"Dá pra adiar a retro? Tá todo mundo cheio.\"",
+              "correta": 1,
+              "porque": "\"O que está enchendo a semana?\" Adiar a retro na semana cheia costuma esconder justamente o que deveria ser discutido nela. Talvez a resposta seja uma retro mais curta, não nenhuma."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Pergunte na próxima daily: \"Tem alguma coisa travando vocês que eu consigo resolver mais rápido do que vocês?\" Resolva **uma** coisa até sexta e conte ao time o que fez."
+        }
+      ]
+    },
+    {
+      "id": "m1-l3",
+      "numero": "1.3",
+      "titulo": "Um estilo por pessoa e por tarefa",
+      "ideia": "O mesmo estilo de liderança para todo mundo é injusto com todo mundo.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Cenário",
+          "titulo": "Autonomia total para todo mundo",
+          "corpo": "Na sua primeira semana, você decidiu \"dar autonomia total\" ao time. Ninguém ia reclamar de microgerenciamento.\n\nTrês semanas depois: o Bruno está feliz. O Caio está travado há dois dias num PR e não pediu ajuda. E a Renata, que sempre foi proativa, só faz o que está no card.\n\nO que deu errado, se a regra foi a mesma para todo mundo?"
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Liderança Situacional (Hersey & Blanchard)",
+          "corpo": "O estilo certo depende de duas coisas, **naquela tarefa**: a pessoa sabe fazer isso (competência)? E está confiante e com vontade de fazer (engajamento)?\n\n- **Direcionar:** você diz o quê, como e quando, e acompanha de perto. Para quem está começando na tarefa, mesmo que esteja empolgado.\n- **Orientar:** você ainda direciona, mas explica o porquê e ouve. Para quem já sabe um pouco e perdeu o entusiasmo inicial.\n- **Apoiar:** a pessoa decide como fazer; você escuta, encoraja e remove obstáculos. Para quem sabe fazer mas está inseguro ou desmotivado.\n- **Delegar:** você combina o resultado esperado e sai da frente. Para quem sabe e quer fazer."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "A frase que mais importa",
+          "corpo": "**É por tarefa, não por pessoa.**\n\nO Bruno é sênior em Postgres. Na primeira call com um cliente, ele é iniciante. Delegar a call \"porque ele é sênior\" é deixá-lo sozinho numa tarefa nova.\n\n**Quando NÃO usar:** para pôr rótulos fixos (\"o Caio é D1\"). E nunca como desculpa para microgerenciar alguém que já domina a tarefa."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "Caio e o reenvio de webhooks",
+          "versoes": [
+            {
+              "rotulo": "Ruim",
+              "tom": "ruim",
+              "texto": "\"Confio em você, qualquer coisa me chama.\"",
+              "consequencia": "Estilo delegar para uma pessoa que nunca mexeu em idempotência."
+            },
+            {
+              "rotulo": "Bom",
+              "tom": "bom",
+              "texto": "\"Esse módulo tem duas armadilhas: a ordem da chave de idempotência e o timeout do gateway. Vamos olhar juntos a primeira hoje às 14h, e você me mostra o plano para a segunda amanhã.\"",
+              "consequencia": "Estilo direcionar, com data para afrouxar."
+            }
+          ],
+          "nota": "Repare que o \"bom\" já diz quando o apoio vai diminuir. Direcionar é uma fase, não uma condição permanente."
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "Classifique o seu time",
+          "instrucao": "Para cada pessoa, nesta tarefa, qual estilo funciona melhor?",
+          "questoes": [
+            {
+              "id": "m1-l3-caio",
+              "enunciado": "Caio, implementando o reenvio de webhooks",
+              "contexto": "5 meses de casa, nunca mexeu em idempotência, muito empolgado com a tarefa.",
+              "alternativas": [
+                {
+                  "texto": "Direcionar",
+                  "correta": true,
+                  "explicacao": "Ele quer fazer mas ainda não sabe como. Precisa de passos claros e acompanhamento próximo, por um período combinado."
+                },
+                {
+                  "texto": "Orientar",
+                  "correta": false,
+                  "explicacao": "Explicar o porquê é ótimo, mas o problema dele hoje é saber o \"como\". Ele ainda não perdeu o entusiasmo."
+                },
+                {
+                  "texto": "Apoiar",
+                  "correta": false,
+                  "explicacao": "Encorajar quem não sabe o caminho gera ansiedade, não confiança."
+                },
+                {
+                  "texto": "Delegar",
+                  "correta": false,
+                  "explicacao": "Foi exatamente isso que deixou o PR travado por dois dias."
+                }
+              ]
+            },
+            {
+              "id": "m1-l3-leticia",
+              "enunciado": "Letícia, fazendo seu primeiro code review de mobile",
+              "contexto": "Faz review de backend há 2 anos. Em mobile, já errou duas vezes e comentou \"acho que não levo jeito pra isso\".",
+              "alternativas": [
+                {
+                  "texto": "Direcionar",
+                  "correta": false,
+                  "explicacao": "Ela sabe fazer review. Tratá-la como iniciante soa como desconfiança e piora o desânimo."
+                },
+                {
+                  "texto": "Orientar",
+                  "correta": true,
+                  "explicacao": "Ela tem parte da competência, mas o engajamento caiu depois dos tropeços. Mostre o que procurar em mobile, explique por quê, ouça as dúvidas dela e faça junto as próximas duas revisões."
+                },
+                {
+                  "texto": "Apoiar",
+                  "correta": false,
+                  "explicacao": "Quase. Encorajar ajuda, mas sozinho não resolve a parte técnica que ela ainda não domina."
+                },
+                {
+                  "texto": "Delegar",
+                  "correta": false,
+                  "explicacao": "Deixa ela sozinha justamente quando a confiança está baixa."
+                }
+              ]
+            },
+            {
+              "id": "m1-l3-bruno",
+              "enunciado": "Bruno, conduzindo a migração do Postgres",
+              "contexto": "Já fez três migrações parecidas e foi ele que propôs essa.",
+              "alternativas": [
+                {
+                  "texto": "Direcionar",
+                  "correta": false,
+                  "explicacao": "Você vira um gargalo e passa a mensagem de que não confia nele. Pessoas seniores saem de times assim."
+                },
+                {
+                  "texto": "Orientar",
+                  "correta": false,
+                  "explicacao": "Explicar o porquê para quem propôs a migração não acrescenta nada."
+                },
+                {
+                  "texto": "Apoiar",
+                  "correta": false,
+                  "explicacao": "Não é ruim, mas ele não precisa de encorajamento. Precisa de espaço e de você removendo obstáculos quando ele pedir."
+                },
+                {
+                  "texto": "Delegar",
+                  "correta": true,
+                  "explicacao": "Combine o resultado esperado e os limites (janela de manutenção, plano de rollback, como ele te avisa se algo der errado) e saia da frente."
+                }
+              ]
+            },
+            {
+              "id": "m1-l3-renata",
+              "enunciado": "Renata, retomando a automação de testes",
+              "contexto": "É a pessoa que mais entende de automação na empresa. O projeto anterior dela foi cancelado sem explicação, e desde então ela \"faz o que está no card\".",
+              "alternativas": [
+                {
+                  "texto": "Direcionar",
+                  "correta": false,
+                  "explicacao": "Dizer como fazer a quem mais sabe é humilhante e confirma o que ela sente."
+                },
+                {
+                  "texto": "Orientar",
+                  "correta": false,
+                  "explicacao": "O problema não é ela entender o porquê da tarefa. É confiar que, desta vez, o trabalho vai ser levado a sério."
+                },
+                {
+                  "texto": "Apoiar",
+                  "correta": true,
+                  "explicacao": "Competência alta, engajamento baixo. Pergunte o que aconteceu da última vez, deixe ela decidir o desenho e mostre como você vai proteger o projeto. Isso também é liderança servidora."
+                },
+                {
+                  "texto": "Delegar",
+                  "correta": false,
+                  "explicacao": "Tentador, porque ela sabe muito. Mas delegar a quem está desengajado costuma resultar em entregar só o mínimo."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escolha **uma pessoa** do seu time real e **uma tarefa** que ela tem hoje. Que estilo você está usando? Que estilo ela precisa? Se forem diferentes, ajuste em uma conversa até sexta."
+        }
+      ]
+    },
+    {
+      "id": "m1-l4",
+      "numero": "1.4",
+      "titulo": "Para onde vai a sua semana",
+      "ideia": "Sua agenda mostra suas prioridades reais, e a do time também.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Cenário",
+          "titulo": "Sexta, 19h",
+          "corpo": "Sua agenda desta semana: 14 reuniões, das quais só 2 são 1:1s. Você ainda revisa uns 60% dos PRs do time.\n\nSexta, 19h, você abre a IDE para \"finalmente produzir alguma coisa\".\n\nNo mesmo dia, o Bruno reclama na retro: \"Eu não consigo emendar duas horas de foco nesta semana.\""
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Agenda de maker e agenda de manager (Paul Graham)",
+          "corpo": "- **Maker** (quem faz) pensa em blocos de meio dia. Uma reunião às 15h não custa uma hora. Custa a tarde inteira, porque ninguém começa algo difícil sabendo que vai ser interrompido.\n- **Manager** (quem gerencia) pensa em blocos de 30 minutos. Para essa agenda, uma reunião a mais é só mais um bloco.\n\nVocê acabou de mudar de uma agenda para a outra. O risco é que, sem perceber, você passe a tratar a agenda do time como se fosse a sua."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Proteger o foco do time",
+          "corpo": "- Junte as interrupções: concentre as reuniões perto da daily ou num período fixo do dia.\n- Combine com o time um ou dois blocos sem reunião por semana, e trate esses blocos como compromisso, não como sugestão.\n- Antes de marcar uma reunião, pergunte: isso pode ser uma mensagem assíncrona?\n\n**Quando NÃO usar como regra fixa:** em incidentes e em semanas de onboarding de alguém novo, o foco de quem faz cede lugar à colaboração."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Matriz de Eisenhower para a sua agenda",
+          "corpo": "Duas perguntas para cada item: é **urgente**? É **importante**?\n\n- Urgente e importante: **faça**.\n- Importante e não urgente: **agende e proteja**. É aqui que a liderança acontece: 1:1s, preparar feedback, pensar a estratégia.\n- Urgente e não importante: **delegue ou simplifique**.\n- Nem urgente nem importante: **pare de fazer**.\n\nA armadilha do novo líder é passar a semana inteira em \"urgente\" e nunca chegar a \"importante e não urgente\"."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Auditoria da semana",
+          "instrucao": "Em que quadrante fica cada item da sua semana?",
+          "categorias": [
+            "Faça",
+            "Agende e proteja",
+            "Delegue ou simplifique",
+            "Pare de fazer"
+          ],
+          "itens": [
+            {
+              "id": "incidente",
+              "texto": "Incidente em produção afetando o checkout",
+              "correta": 0,
+              "porque": "Óbvio, mas repare: você coordena a resposta, e não necessariamente escreve o fix."
+            },
+            {
+              "id": "prep-1-1",
+              "texto": "Preparar os 1:1s da semana",
+              "correta": 1,
+              "porque": "Ninguém vai cobrar se você não fizer, e é por isso que ele some primeiro."
+            },
+            {
+              "id": "revisar-prs",
+              "texto": "Revisar todos os PRs do módulo de cobrança",
+              "correta": 2,
+              "porque": "Parece importante, mas você só faz porque sempre fez. Monte um checklist e passe adiante."
+            },
+            {
+              "id": "status-dm",
+              "texto": "Responder \"qual o status?\" do comercial por DM",
+              "correta": 2,
+              "porque": "Crie um status assíncrono semanal e direcione as perguntas para lá."
+            },
+            {
+              "id": "onboarding",
+              "texto": "Escrever o plano de onboarding de quem entra em 3 semanas",
+              "correta": 1,
+              "porque": "Importante e invisível até a pessoa chegar sem nada pronto."
+            },
+            {
+              "id": "alinhamento",
+              "texto": "Reunião semanal de \"alinhamento geral\" de 1h sem pauta",
+              "correta": 3,
+              "porque": "Se ninguém sabe dizer para que serve, não serve. No mínimo, exija uma pauta."
+            },
+            {
+              "id": "postmortem",
+              "texto": "Ler o post-mortem do incidente da semana passada",
+              "correta": 1,
+              "porque": "Fazer com calma vale mais do que fazer agora."
+            },
+            {
+              "id": "script",
+              "texto": "Refatorar um script de deploy \"porque te incomoda\"",
+              "correta": 3,
+              "porque": "É prazeroso, mas é o seu velho trabalho disfarçado de produtividade. No máximo, deixe para uma sexta tranquila."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "A lista do que parar de fazer",
+          "instrucao": "Escreva 3 coisas que você vai **parar** de fazer nas próximas 4 semanas. Para cada uma, diga para onde ela vai: alguém do time, um processo novo ou lugar nenhum.\n\nDica: costuma ser mais fácil começar coisas novas do que parar as antigas. Se a sua lista tiver só itens fáceis, ela não está mirando no que importa.",
+          "campos": [
+            {
+              "id": "parar-1",
+              "rotulo": "Vou parar de…",
+              "placeholder": "…e isso vai para…"
+            },
+            {
+              "id": "parar-2",
+              "rotulo": "Vou parar de…",
+              "placeholder": "…e isso vai para…"
+            },
+            {
+              "id": "parar-3",
+              "rotulo": "Vou parar de…",
+              "placeholder": "…e isso vai para…"
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Bloqueie na agenda desta semana 90 minutos para \"importante e não urgente\". E proponha ao time um bloco de foco sem reunião. Na retro seguinte, pergunte se funcionou."
+        }
+      ]
+    },
+    {
+      "id": "m1-l5",
+      "numero": "1.5",
+      "titulo": "Ouvir antes de mudar",
+      "ideia": "Nos primeiros 30 dias, você ainda não sabe o suficiente para mudar as coisas.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Cenário",
+          "titulo": "O review que leva 3 dias",
+          "corpo": "Segunda semana. Você percebe que o code review do time leva em média 3 dias. Você já sabe a solução: SLA de 24h e no máximo dois revisores.\n\nVocê abre o Slack para anunciar. Antes de enviar, se pergunta: por que leva 3 dias?"
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O listening tour",
+          "corpo": "Nos primeiros 30 dias, seu trabalho principal é **entender** o time: as pessoas, o sistema, a história, quem são os stakeholders.\n\nMudar cedo demais tem dois custos:\n\n1. Você resolve o problema errado. O review demora 3 dias porque metade do time está em on-call? Porque os PRs são enormes? Porque ninguém se sente seguro para aprovar?\n2. Você passa a mensagem de que o que existia antes era ruim, e quem construiu isso está ouvindo.\n\nEste é o primeiro passo do seu plano 30-60-90, que você vai montar inteiro no Módulo 12."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Quando NÃO esperar 30 dias",
+          "corpo": "- Risco à segurança ou a dados de clientes.\n- Alguém do time está sendo desrespeitado.\n- Um incidente que vai se repetir na semana que vem.\n\nOuvir antes de mudar não quer dizer ficar parado. Se algo está causando dano, você age agora e ouve enquanto age."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "Anunciando o que você ouviu",
+          "versoes": [
+            {
+              "rotulo": "Ruim",
+              "tom": "ruim",
+              "texto": "\"Pessoal, a partir de segunda, todo PR deve ser revisado em até 24h.\""
+            },
+            {
+              "rotulo": "Bom",
+              "tom": "bom",
+              "texto": "\"Nas conversas com vocês, três pessoas falaram que o review está lento. O que ouvi de causa: PRs grandes e medo de aprovar código de cobrança. Proposta: testar por duas semanas PRs de até 400 linhas e uma dupla fixa por módulo. Na retro, a gente decide se continua.\""
+            }
+          ],
+          "nota": "A versão boa mostra o que você ouviu, testa uma mudança pequena e reversível e deixa a decisão final com o time."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Monte o seu roteiro de conversas",
+          "instrucao": "**Perguntas para as pessoas do time** (escolha de 4 a 6):\n\n- O que você mais gosta no seu trabalho aqui? O que te faz querer ficar?\n- O que te faz perder tempo toda semana?\n- Se você estivesse no meu lugar, qual a primeira coisa que mudaria? E o que não mexeria de jeito nenhum?\n- Como você prefere receber feedback?\n- O que eu deveria saber e ninguém me conta?\n- Como foi a liderança anterior? O que você quer que eu mantenha?\n\n**Perguntas para stakeholders:** o que este time entrega que é mais valioso para você? Onde a gente mais te decepciona ou te faz esperar? Como você prefere ser avisado quando algo vai atrasar? Qual decisão você espera que a gente tome nos próximos 3 meses?\n\n**Como registrar:** depois de cada conversa, 3 linhas: o que ouvi, o que me surpreendeu, o que repete o que outras pessoas disseram.",
+          "campos": [
+            {
+              "id": "pessoas",
+              "rotulo": "Com quem você vai conversar?",
+              "placeholder": "Cada pessoa do time e de 3 a 5 stakeholders (PM, seu gestor, times vizinhos, suporte)"
+            },
+            {
+              "id": "perguntas-time",
+              "rotulo": "As perguntas que você vai fazer ao time",
+              "placeholder": "Copie ou adapte de 4 a 6 perguntas da lista"
+            },
+            {
+              "id": "perguntas-stakeholders",
+              "rotulo": "As perguntas para stakeholders (opcional)"
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Agende as três primeiras conversas do seu listening tour para os próximos 10 dias. Comece pela pessoa com quem você tem **menos** contato."
+        }
+      ]
+    },
+    {
+      "id": "m1-simulado",
+      "numero": "Simulado",
+      "titulo": "O PR travado da quinta-feira",
+      "ideia": "Prazo de cliente, um dev júnior em silêncio e a tentação de pegar o teclado.",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m1-cenario-pr-travado"
+        }
+      ]
+    },
+    {
+      "id": "m1-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m1-q1",
+              "enunciado": "Qual é a melhor medida do seu trabalho no primeiro trimestre como líder?",
+              "alternativas": [
+                {
+                  "texto": "Quantos PRs você revisou e quantos impedimentos você resolveu pessoalmente.",
+                  "correta": false,
+                  "explicacao": "Mede atividade, não resultado. E premia exatamente o comportamento que te transforma em gargalo."
+                },
+                {
+                  "texto": "O que o time entrega e consegue sustentar, inclusive quando você não está.",
+                  "correta": true,
+                  "explicacao": "É a ideia de Grove: seu resultado é o resultado do time. \"Sustentar\" importa: entregar com o time esgotado não conta como sucesso."
+                },
+                {
+                  "texto": "Se a entrega do trimestre saiu no prazo.",
+                  "correta": false,
+                  "explicacao": "Tentadora, porque o prazo importa. Mas um prazo cumprido com você trabalhando à noite e o time dependente de você é um resultado que não se repete."
+                },
+                {
+                  "texto": "O quanto o time gosta de você.",
+                  "correta": false,
+                  "explicacao": "Confiança importa, mas ser querido não é o objetivo. Líderes que buscam isso evitam conversas difíceis (Empatia Ruinosa, Módulo 5)."
+                }
+              ]
+            },
+            {
+              "id": "m1-q2",
+              "enunciado": "O Bruno, dev sênior, vai conduzir pela primeira vez as calls técnicas com um cliente. Está animado. Qual estilo usar nessa tarefa?",
+              "alternativas": [
+                {
+                  "texto": "Delegar, porque ele é a pessoa mais sênior do time.",
+                  "correta": false,
+                  "explicacao": "A senioridade dele é técnica. Nessa tarefa ele é iniciante. Esse é o erro mais comum da Liderança Situacional: classificar a pessoa e não a tarefa."
+                },
+                {
+                  "texto": "Direcionar: combinar o roteiro da primeira call, participar junto e fazer uma conversa rápida depois.",
+                  "correta": true,
+                  "explicacao": "Competência baixa nessa tarefa e engajamento alto. Ele precisa de estrutura, não de ânimo. Combine quando você vai deixar de participar."
+                },
+                {
+                  "texto": "Apoiar: dizer que confia nele e ficar disponível.",
+                  "correta": false,
+                  "explicacao": "Encorajamento não resolve o que ele não sabe: o que prometer, o que nunca dizer, como lidar com uma pergunta sobre prazo."
+                },
+                {
+                  "texto": "Nenhum estilo. Pessoas sêniores se ofendem com acompanhamento.",
+                  "correta": false,
+                  "explicacao": "O que ofende é acompanhamento sem explicação. Diga por que vai junto (\"cliente novo, quero entender a dinâmica com você\") e quando vai parar de ir."
+                }
+              ]
+            },
+            {
+              "id": "m1-q3",
+              "enunciado": "Você quer criar uma reunião semanal de 30 minutos com o time para priorização. Qual o melhor horário?",
+              "alternativas": [
+                {
+                  "texto": "Quarta, 14h, no meio da semana, para pegar as mudanças de prioridade.",
+                  "correta": false,
+                  "explicacao": "Corta a tarde de quarta em dois pedaços pequenos demais para trabalho focado."
+                },
+                {
+                  "texto": "Segunda, logo depois da daily.",
+                  "correta": true,
+                  "explicacao": "Junta as interrupções num período em que o time já parou, e as prioridades já valem para a semana toda."
+                },
+                {
+                  "texto": "Sexta, 17h, quando ninguém está mais focado mesmo.",
+                  "correta": false,
+                  "explicacao": "Parece respeitar o foco, mas o horário passa a mensagem de que a reunião é pouco importante e invade o fim de semana mental das pessoas."
+                },
+                {
+                  "texto": "Deixar o time escolher por votação toda semana.",
+                  "correta": false,
+                  "explicacao": "Um horário que muda toda semana impede que as pessoas planejem blocos de foco. Escolha com o time uma vez e mantenha."
+                }
+              ]
+            },
+            {
+              "id": "m1-q4",
+              "enunciado": "Em que quadrante da Matriz de Eisenhower ficam os 1:1s com o time?",
+              "alternativas": [
+                {
+                  "texto": "Urgente e importante.",
+                  "correta": false,
+                  "explicacao": "Se estivessem aqui, ninguém os remarcaria. O fato de serem os primeiros a sair da agenda mostra que não são vistos como urgentes."
+                },
+                {
+                  "texto": "Importante e não urgente: agendar e proteger.",
+                  "correta": true,
+                  "explicacao": "Nada quebra no dia em que você pula um 1:1. Quebra seis meses depois, quando alguém pede demissão \"do nada\"."
+                },
+                {
+                  "texto": "Urgente e não importante: delegar.",
+                  "correta": false,
+                  "explicacao": "1:1 não se delega. Ele é o principal espaço de confiança entre você e cada pessoa."
+                },
+                {
+                  "texto": "Depende da pessoa: com sêniores é possível espaçar.",
+                  "correta": false,
+                  "explicacao": "A cadência pode variar, mas o quadrante não. Sêniores também têm dúvidas de carreira e cansaço, só que costumam falar disso menos espontaneamente."
+                }
+              ]
+            },
+            {
+              "id": "m1-q5",
+              "enunciado": "O time reclama que a PM manda demandas diretamente por DM para os devs. O que você faz?",
+              "alternativas": [
+                {
+                  "texto": "Diz ao time para ignorar DMs e direcionar tudo para você.",
+                  "correta": false,
+                  "explicacao": "Você vira escudo e funil ao mesmo tempo. Cria atrito com a PM sem conversar com ela e passa a ser o gargalo de toda demanda."
+                },
+                {
+                  "texto": "Conversa com a PM, entende o que ela precisa com as DMs, combinam juntos um canal único, e você apresenta o combinado ao time.",
+                  "correta": true,
+                  "explicacao": "Remove o impedimento tratando a causa. Na maioria das vezes, ela manda DM porque não tem outro jeito rápido de saber o status."
+                },
+                {
+                  "texto": "Fala com o gestor da PM.",
+                  "correta": false,
+                  "explicacao": "Escalar antes de conversar diretamente queima a relação e não resolve o hábito."
+                },
+                {
+                  "texto": "Deixa o time resolver sozinho com a PM, porque eles têm autonomia.",
+                  "correta": false,
+                  "explicacao": "A relação com a PM, nesse ponto, faz parte do seu papel. Deixar o time sozinho com um problema entre áreas não é dar autonomia."
+                }
+              ]
+            },
+            {
+              "id": "m1-q6",
+              "enunciado": "Segunda semana no cargo: o code review leva 3 dias. O que fazer?",
+              "alternativas": [
+                {
+                  "texto": "Instituir um SLA de 24h a partir de segunda. Você tem quase certeza de que é isso.",
+                  "correta": false,
+                  "explicacao": "Talvez você tenha razão sobre o sintoma. Mas você ainda não sabe a causa, e uma regra imposta na segunda semana diz ao time que você chegou para consertar o que eles fizeram."
+                },
+                {
+                  "texto": "Não mexer em nada por 30 dias. Primeiro ouvir.",
+                  "correta": false,
+                  "explicacao": "Tentadora, porque parece seguir a lição. Mas o listening tour não é uma regra de não agir. É coletar informação com um objetivo."
+                },
+                {
+                  "texto": "Levar a pergunta \"por que o review demora?\" às conversas do listening tour e, se as causas se repetirem, propor ao time um teste pequeno e reversível.",
+                  "correta": true,
+                  "explicacao": "Você usa o problema para guiar a escuta e transforma a mudança num experimento que o time ajudou a desenhar."
+                },
+                {
+                  "texto": "Fazer você mesmo os reviews atrasados para destravar o fluxo.",
+                  "correta": false,
+                  "explicacao": "Destrava hoje e confirma o pior padrão: o líder é o revisor de última hora."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 1",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Que parte da sua identidade técnica você sente mais medo de perder? O que mudaria se você não perdesse, só usasse de outro jeito?",
+            "Pense na última vez em que você \"pegou o teclado\" de alguém. O que você sentiu logo antes? Era urgência real ou ansiedade sua?",
+            "Se o seu time tivesse que funcionar duas semanas sem você, a partir de amanhã, o que quebraria primeiro? Por que isso depende de você?",
+            "Qual pessoa do seu time provavelmente precisa de um estilo de liderança diferente do que você está usando com ela?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m1-missao",
+      "numero": "Missão",
+      "titulo": "Passe uma coisa adiante",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "Passe uma coisa adiante",
+          "contexto": "Pegue o item que você escolheu no **Inventário do herói** (Lição 1.1) e passe adiante esta semana.",
+          "passos": [
+            "Escolha a pessoa e classifique a tarefa para ela: direcionar, orientar, apoiar ou delegar (Lição 1.3).",
+            "Explique o porquê e o resultado esperado, não só o passo a passo.",
+            "Combine como e quando vocês vão acompanhar, e quando você vai sair de vez.",
+            "Resista pelo menos uma vez à vontade de \"dar só uma olhadinha\" fora do combinado.",
+            "Na sexta, pergunte à pessoa: \"O que eu fiz que ajudou? O que atrapalhou?\""
+          ],
+          "pergunta": "Em até 3 linhas: o que você passou adiante, o que foi mais difícil para você (não para a pessoa) e o que você faria diferente.",
+          "conquista": {
+            "titulo": "Primeira tarefa passada adiante",
+            "mensagem": "A maioria dos líderes adia isso por meses. Você fez na primeira semana."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Andy Grove, *High Output Management* (1983). O resultado do gestor é o resultado do time.",
+    "Paul Hersey e Ken Blanchard, *Management of Organizational Behavior* (1969); Ken Blanchard, *Liderança de alto nível*. Liderança Situacional.",
+    "Robert K. Greenleaf, *The Servant as Leader* (1970). Liderança servidora.",
+    "Paul Graham, \"Maker's Schedule, Manager's Schedule\" (2009), paulgraham.com.",
+    "Stephen Covey, *Os 7 hábitos das pessoas altamente eficazes*. Popularizou a Matriz de Eisenhower (\"importante e não urgente\").",
+    "Michael Watkins, *Os primeiros 90 dias*. Plano 30-60-90 e aprender antes de agir.",
+    "Camille Fournier, *The Manager's Path* (2017). A transição de tech lead para gestão.",
+    "Will Larson, *An Elegant Puzzle* (2019). Sistemas de gestão de times de engenharia."
+  ]
+}
