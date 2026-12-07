@@ -1,0 +1,86 @@
+import type { CompetenciaId } from "../content/schema";
+import type { Caminho } from "../cenario";
+
+export const VERSAO_ESQUEMA = 1;
+
+export type Perfil = {
+  tamanhoTime?: string;
+  senioridade?: string;
+  modalidade?: string;
+  agentesIA?: string;
+  maiorMedo?: string;
+  maiorDesafio?: string;
+  nomeCertificado?: string;
+  iniciadoEm: string; // ISO
+  onboardingConcluidoEm?: string; // ISO
+  trilha?: { moduloId: string; motivo: string | null }[];
+};
+
+export type MomentoDiagnostico = "inicio" | "meio" | "fim";
+export type ResultadoDiagnostico = {
+  momento: MomentoDiagnostico;
+  respostas: Record<string, number>;
+  notas: Record<CompetenciaId, number>;
+  feitoEm: string;
+};
+
+export type TentativaCenario = {
+  id: string;
+  cenarioId: string;
+  caminho: Caminho;
+  finalId: string;
+  feitaEm: string;
+};
+
+export type TipoEntrada = "reflexao" | "missao" | "carta" | "plano-30-60-90" | "livre";
+export type EntradaDiario = {
+  id: string;
+  tipo: TipoEntrada;
+  moduloId?: string;
+  pergunta?: string;
+  texto: string;
+  criadaEm: string;
+  editadaEm: string;
+};
+
+export type Preferencias = { tema: "sistema" | "claro" | "escuro" };
+
+export type Backup = {
+  app: "liderar-com-empatia";
+  versao: number;
+  exportadoEm: string;
+  perfil: Perfil | null;
+  diagnosticos: ResultadoDiagnostico[];
+  tentativas: TentativaCenario[];
+  diario: EntradaDiario[];
+  diasAtivos: string[];
+  preferencias: Preferencias;
+};
+
+/**
+ * A única porta de entrada para os dados do líder. Na v1 a implementação usa IndexedDB;
+ * trocar por um backend é escrever outra implementação desta interface.
+ */
+export interface Repositorio {
+  obterPerfil(): Promise<Perfil | null>;
+  salvarPerfil(p: Perfil): Promise<void>;
+
+  listarDiagnosticos(): Promise<ResultadoDiagnostico[]>;
+  salvarDiagnostico(d: ResultadoDiagnostico): Promise<void>;
+
+  listarTentativas(cenarioId?: string): Promise<TentativaCenario[]>;
+  salvarTentativa(t: TentativaCenario): Promise<void>;
+
+  listarDiario(): Promise<EntradaDiario[]>;
+  salvarEntrada(e: EntradaDiario): Promise<void>;
+
+  registrarDiaAtivo(dia: string): Promise<void>;
+  listarDiasAtivos(): Promise<string[]>;
+
+  obterPreferencias(): Promise<Preferencias>;
+  salvarPreferencias(p: Preferencias): Promise<void>;
+
+  exportar(): Promise<Backup>;
+  importar(b: Backup): Promise<void>;
+  apagarTudo(): Promise<void>;
+}

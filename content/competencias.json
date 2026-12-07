@@ -1,0 +1,8 @@
+[
+  { "id": "escuta", "nome": "Escuta", "descricao": "Ouvir para entender antes de responder, em 1:1s, reuniões e conversas difíceis." },
+  { "id": "feedback", "nome": "Feedback", "descricao": "Dizer o que precisa ser dito, cedo, com cuidado e clareza, e pedir feedback sobre você." },
+  { "id": "delegacao", "nome": "Delegação", "descricao": "Fazer o time resolver: dar contexto, ajustar o apoio a cada pessoa e resistir a pegar o teclado." },
+  { "id": "conflito", "nome": "Conflito", "descricao": "Encarar a conversa que você está adiando e separar o desacordo de ideias do desgaste pessoal." },
+  { "id": "seguranca", "nome": "Segurança psicológica", "descricao": "Criar um time em que admitir erro, discordar e perguntar não custa caro." },
+  { "id": "energia", "nome": "Gestão de energia", "descricao": "Perceber o próprio estado, regular o humor e proteger tempo para o que é importante." }
+]

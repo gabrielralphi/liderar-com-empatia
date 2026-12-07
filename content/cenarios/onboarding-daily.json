@@ -1,0 +1,243 @@
+{
+  "id": "onboarding-daily",
+  "moduleId": null,
+  "kind": "branching-scenario",
+  "title": "A discordância na daily",
+  "subtitle": "Seu dev mais sênior questiona a sua decisão na frente de todo mundo",
+  "estimatedMinutes": 3,
+  "competencies": ["conflito", "seguranca", "escuta"],
+  "techniques": ["disagree-and-commit", "conversas-cruciais", "seguranca-psicologica"],
+  "dimensions": [
+    { "id": "time", "label": "Time", "description": "Autonomia e aprendizado das pessoas" },
+    { "id": "resultado", "label": "Resultado", "description": "Entrega, prazo e qualidade" },
+    { "id": "confianca", "label": "Confiança", "description": "Confiança do time e dos stakeholders em você" }
+  ],
+  "cast": [
+    { "id": "voce", "name": "Você", "role": "Tech lead do time de Pagamentos há 3 semanas" },
+    { "id": "bruno", "name": "Bruno", "role": "Dev sênior, 6 anos de casa, escreveu boa parte do serviço de cobrança" },
+    { "id": "leticia", "name": "Letícia", "role": "Dev plena, dona da migração da fila" },
+    { "id": "caio", "name": "Caio", "role": "Dev júnior, 5 meses de casa" },
+    { "id": "fernanda", "name": "Fernanda", "role": "Product manager do time" }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-racha",
+      "when": { "any": [{ "totalAtMost": { "confianca": -2 } }, { "totalAtMost": { "resultado": -2 } }] },
+      "why": "A discordância virou um racha: ou a confiança caiu, ou a entrega ficou sem direção."
+    },
+    {
+      "ending": "fim-discordancia-util",
+      "when": { "all": [{ "totalAtLeast": { "confianca": 2 } }, { "totalAtLeast": { "time": 2 } }] },
+      "why": "Você ouviu, decidiu com critério e o time viu que discordar de você é seguro e útil."
+    },
+    {
+      "ending": "fim-meio-caminho",
+      "when": "default",
+      "why": "Você corrigiu parte do rumo, mas a conversa ainda não virou um padrão do time."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Terça-feira, 9h40, daily",
+      "narrative": [
+        "Ontem você decidiu que a migração da fila de webhooks para o novo serviço entra nesta sprint. A Letícia é a dona da tarefa e a Fernanda já colocou a data no roadmap.",
+        "Na daily, quando a Letícia fala da migração, o Bruno interrompe: \"Sinceramente, acho essa decisão um erro. A gente vai quebrar o reenvio de cobrança de novo, igual em março.\"",
+        "O time fica em silêncio. O Caio olha para você. Faltam 5 minutos para acabar a daily."
+      ],
+      "prompt": "O que você responde?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "\"Bruno, a decisão já foi tomada. Vamos seguir com a daily, por favor.\"",
+          "effects": { "time": -1, "resultado": 0, "confianca": -2 },
+          "feedback": {
+            "title": "A daily andou. O recado também.",
+            "body": "Você protegeu o tempo da reunião, mas o time aprendeu que discordar de você em público tem custo. O Caio, que nunca discorda de ninguém, acabou de confirmar que é melhor ficar quieto. E o risco que o Bruno levantou continua sem resposta."
+          },
+          "next": "n2-corte",
+          "tags": ["calou-a-discordancia"]
+        },
+        {
+          "id": "n1-b",
+          "text": "\"É um ponto sério e merece mais que 5 minutos. Bruno e Letícia, ficam 15 minutos comigo depois da daily?\"",
+          "effects": { "time": 1, "resultado": 1, "confianca": 2 },
+          "feedback": {
+            "title": "Você levou a discordância a sério sem parar a reunião",
+            "body": "Você reconheceu o ponto na frente de todos e marcou hora e lugar para resolver. A Letícia, dona da tarefa, foi incluída. A decisão ainda não mudou, mas o time viu que discordar de você vale a pena."
+          },
+          "next": "n2-conversa"
+        },
+        {
+          "id": "n1-c",
+          "text": "\"Tá bom, se você acha que vai quebrar, a gente segura a migração por enquanto.\"",
+          "effects": { "time": 0, "resultado": -1, "confianca": -1 },
+          "feedback": {
+            "title": "Recuar parece humildade, mas soa como insegurança",
+            "body": "Você mudou a decisão sem ouvir o argumento nem a Letícia, que é a dona da tarefa. O time aprendeu que quem fala mais alto na daily decide. E a Fernanda ainda não sabe que a data do roadmap acabou de cair."
+          },
+          "next": "n2-recuo",
+          "tags": ["recuou-sem-ouvir"]
+        }
+      ]
+    },
+    "n2-conversa": {
+      "type": "decision",
+      "step": 2,
+      "when": "Terça-feira, 10h, depois da daily",
+      "narrative": [
+        "O Bruno explica: em março, o reenvio quebrou porque os eventos antigos não tinham chave de idempotência. Na nova fila vai acontecer o mesmo se ninguém testar o reenvio com eventos antigos.",
+        "A Letícia concorda que esse caso não está no plano de testes, mas acha que dá para cobrir nesta sprint. O Bruno continua preferindo adiar."
+      ],
+      "prompt": "Como você fecha a conversa?",
+      "choices": [
+        {
+          "id": "n2-conversa-a",
+          "text": "Resumir o argumento do Bruno para confirmar que entendeu, e decidir: a migração segue, com o teste de reenvio que ele descreveu como condição para ir para produção. O Bruno revisa esse teste.",
+          "effects": { "time": 2, "resultado": 1, "confianca": 1 },
+          "feedback": {
+            "title": "Discordar e se comprometer, com o risco tratado",
+            "body": "O Bruno não ganhou a discussão, mas foi ouvido e virou parte da solução. A Letícia continua dona da migração, agora com um critério claro de pronto. Isso é \"disagree and commit\": a decisão é sua, e quem discordou ajuda a torná-la mais segura."
+          },
+          "next": null
+        },
+        {
+          "id": "n2-conversa-b",
+          "text": "\"Entendi, Bruno, mas já está combinado com a Fernanda. Vamos seguir e ver no que dá.\"",
+          "effects": { "time": -1, "resultado": -1, "confianca": -1 },
+          "feedback": {
+            "title": "Você ouviu, mas não escutou",
+            "body": "A reunião aconteceu, mas o argumento não mudou nada: nem a decisão, nem o plano de testes. Da próxima vez, o Bruno vai pensar duas vezes antes de trazer um risco. E o risco de março continua lá."
+          },
+          "next": null
+        },
+        {
+          "id": "n2-conversa-c",
+          "text": "\"Você conhece esse código melhor do que eu. Decide você.\"",
+          "effects": { "time": 0, "resultado": -1, "confianca": 0 },
+          "feedback": {
+            "title": "Delegar não é abdicar",
+            "body": "Passar a decisão inteira para o Bruno tira a Letícia do papel de dona da tarefa e deixa a Fernanda sem resposta. Delegar com intenção seria dizer o resultado esperado e o limite, e não só entregar a decisão para quem reclamou."
+          },
+          "next": null
+        }
+      ]
+    },
+    "n2-corte": {
+      "type": "decision",
+      "step": 2,
+      "when": "Terça-feira, 15h",
+      "narrative": [
+        "O Bruno não falou mais nada desde a daily. Os comentários dele no PR da Letícia ficaram curtos: \"ok\", \"tanto faz\".",
+        "O Caio manda no privado: \"o Bruno ficou chateado? ele falou no café que não adianta dar opinião aqui\"."
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n2-corte-a",
+          "text": "Chamar o Bruno para conversar: dizer que cortou de um jeito que não gostou e pedir para ouvir o argumento dele agora, com calma.",
+          "effects": { "time": 1, "resultado": 1, "confianca": 2 },
+          "feedback": {
+            "title": "Admitir o erro abriu a porta de novo",
+            "body": "Um líder que diz \"errei na forma\" mostra ao time que errar e corrigir é normal. O Bruno conta o risco do reenvio, e você ainda tem tempo de colocá-lo no plano de testes. Falta repetir isso em público na próxima daily."
+          },
+          "next": null
+        },
+        {
+          "id": "n2-corte-b",
+          "text": "Deixar passar. O Bruno é sênior e vai superar. Responder ao Caio que está tudo bem.",
+          "effects": { "time": -1, "resultado": -1, "confianca": -1 },
+          "feedback": {
+            "title": "O silêncio também comunica",
+            "body": "O Bruno vai superar, provavelmente parando de dar opinião. O Caio já entendeu a regra. E ninguém mais vai falar do risco de março até ele acontecer de novo em produção."
+          },
+          "next": null
+        }
+      ]
+    },
+    "n2-recuo": {
+      "type": "decision",
+      "step": 2,
+      "when": "Terça-feira, 11h",
+      "narrative": [
+        "A Fernanda pergunta no canal do time: \"mudou o plano da migração? já avisei o cliente da data\".",
+        "A Letícia manda no privado: \"então eu paro a migração? não entendi o que foi decidido\"."
+      ],
+      "prompt": "Qual é o seu próximo passo?",
+      "choices": [
+        {
+          "id": "n2-recuo-a",
+          "text": "Reunir Bruno e Letícia por 20 minutos, dizer que recuou rápido demais, ouvir os dois lados e fechar uma decisão com critério claro. Depois, responder à Fernanda.",
+          "effects": { "time": 2, "resultado": 1, "confianca": 1 },
+          "feedback": {
+            "title": "Voltar atrás com método",
+            "body": "Reabrir uma decisão não é fraqueza quando você explica por quê e decide com critério. A Letícia volta a ser dona da tarefa e a Fernanda recebe uma resposta clara, em vez de duas versões."
+          },
+          "next": null
+        },
+        {
+          "id": "n2-recuo-b",
+          "text": "Manter o recuo e avisar a Fernanda que a data muda, sem dar mais detalhes ao time.",
+          "effects": { "time": -1, "resultado": -1, "confianca": -1 },
+          "feedback": {
+            "title": "Uma decisão sem dono e sem porquê",
+            "body": "A Letícia não sabe o que fazer, a Fernanda vai renegociar com o cliente sem um motivo para dar, e o argumento do Bruno nunca foi ouvido de verdade. Ninguém ficou satisfeito, nem quem pediu o recuo."
+          },
+          "next": null
+        }
+      ]
+    },
+    "fim-discordancia-util": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: a discordância virou qualidade",
+      "when": "Duas semanas depois",
+      "narrative": [
+        "A migração foi para produção com o teste de reenvio que o Bruno desenhou. Ele pegou um caso que ninguém tinha visto.",
+        "Na retro, o Caio levantou a mão pela primeira vez para discordar de uma estimativa."
+      ],
+      "lesson": "Discordância tratada com seriedade melhora a decisão e mostra ao time que falar é seguro.",
+      "takeaways": [
+        "Reconheça o ponto na hora e marque lugar e tempo para resolver.",
+        "Ouvir não é concordar: a decisão continua sua, com o risco tratado.",
+        "Quem discordou pode virar parte da solução."
+      ],
+      "relatedLessons": []
+    },
+    "fim-meio-caminho": {
+      "type": "ending",
+      "tone": "misto",
+      "title": "Final: consertado pela metade",
+      "when": "Duas semanas depois",
+      "narrative": [
+        "A migração andou, mas o time ainda não sabe bem como discordar de você. Algumas opiniões chegam pelo privado, outras não chegam."
+      ],
+      "lesson": "Você corrigiu o rumo, mas o time só confia que pode discordar quando vê isso acontecer de forma consistente.",
+      "takeaways": [
+        "Discordância em público pede uma resposta rápida e respeitosa, e uma conversa com hora marcada.",
+        "Recuar sem critério e cortar sem ouvir custam caro do mesmo jeito.",
+        "Admitir que errou na forma recupera muito da confiança perdida."
+      ],
+      "relatedLessons": []
+    },
+    "fim-racha": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o time aprendeu a ficar quieto",
+      "when": "Duas semanas depois",
+      "narrative": [
+        "A migração foi para produção e o reenvio quebrou com eventos antigos, como em março. O Bruno sabia, mas não falou de novo.",
+        "Nas dailies seguintes, ninguém discordou de nada."
+      ],
+      "lesson": "Silenciar ou ignorar uma discordância não elimina o risco: só tira ele da sua vista.",
+      "takeaways": [
+        "O time aprende mais com a forma como você reage à discordância do que com o que você diz sobre ela.",
+        "Uma decisão sem critério e sem dono gera confusão para o time e para os stakeholders.",
+        "Quando errar na forma, volte e diga isso: ainda dá tempo."
+      ],
+      "relatedLessons": []
+    }
+  }
+}
