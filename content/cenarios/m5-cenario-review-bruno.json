@@ -1,0 +1,436 @@
+{
+  "id": "m5-cenario-review-bruno",
+  "moduleId": "m5",
+  "kind": "branching-scenario",
+  "title": "O review do Bruno",
+  "subtitle": "Um sênior tecnicamente certo, um júnior que sumiu e um tom que ninguém comentou",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "feedback",
+    "seguranca",
+    "escuta"
+  ],
+  "techniques": [
+    "radical-candor",
+    "sbi",
+    "sbii",
+    "reconhecimento-especifico"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Fluxo de review e qualidade do código"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há dois meses."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência. Conhece o módulo de webhooks como ninguém."
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "role": "Dev júnior, 6 meses de casa. Dedicado, fala pouco nas cerimônias."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-agressividade",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "julgamento",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "julgamento"
+          }
+        ]
+      },
+      "why": "Você julgou a pessoa em vez de descrever o comportamento, mais de uma vez ou na decisão final."
+    },
+    {
+      "ending": "fim-franqueza",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 4
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 4
+            }
+          }
+        ]
+      },
+      "why": "Você foi claro e cuidadoso ao longo do caminho todo: cedo, em particular, com fatos, e voltou para acompanhar."
+    },
+    {
+      "ending": "fim-empatia-ruinosa",
+      "when": "default",
+      "why": "Em algum momento você recuou, adiou ou deixou de acompanhar com cuidado, e a mudança do Bruno não se firmou."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Terça-feira, 10h",
+      "narrative": [
+        "O Caio abriu um PR mexendo no reenvio de webhooks. O Bruno revisou e deixou 11 comentários. Três deles dizem: \"isso aqui é básico, você devia saber\", \"de novo?\" e \"leu a doc do gateway pelo menos?\".",
+        "Tecnicamente, o Bruno está certo em quase tudo. O tom é que não.",
+        "Desde aquele review, há duas semanas, o Caio só abre PRs enormes, no último dia da sprint. E você reparou outra coisa: ninguém mais revisa o código do Bruno. Os PRs dele ficam abertos até ele mesmo cobrar alguém.",
+        "Hoje de manhã, o Caio abriu um PR de 1.400 linhas."
+      ],
+      "prompt": "O que você faz primeiro?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Comentar no próprio PR, em público: \"Bruno, vamos manter o tom dos reviews respeitoso, por favor.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Rápido e visível, mas no lugar errado",
+            "body": "O comentário mostra ao time que você viu. Só que agora o Bruno foi corrigido na frente de todos, e o Caio virou o motivo de uma bronca pública no PR dele. Crítica em público, mesmo curta, costuma gerar defesa, não mudança."
+          },
+          "next": "n2-publico",
+          "tags": [
+            "julgamento"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Chamar o Bruno para 20 minutos em particular ainda hoje.",
+          "effects": {
+            "time": 1,
+            "resultado": 1,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Cedo e em particular",
+            "body": "Quanto mais perto do fato, mais concreta a conversa. E em particular o Bruno pode errar, discordar e mudar de ideia sem plateia."
+          },
+          "next": "n2-privado"
+        },
+        {
+          "id": "n1-c",
+          "text": "Esperar o 1:1 com o Bruno, que já está marcado para a próxima terça.",
+          "effects": {
+            "time": 0,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Uma semana parece pouco. Para o Caio, não é.",
+            "body": "O 1:1 é um bom lugar, mas uma semana de espera tem preço: o PR de 1.400 linhas fica parado, ninguém quer revisar, e o Caio passa mais uma semana achando que o tom do Bruno é o padrão do time."
+          },
+          "next": "n2-privado",
+          "tags": [
+            "adiou"
+          ]
+        },
+        {
+          "id": "n1-d",
+          "text": "Falar com o Caio primeiro, para entender como ele recebeu aqueles comentários, e depois com o Bruno, no mesmo dia.",
+          "effects": {
+            "time": 1,
+            "resultado": 0,
+            "confianca": 1
+          },
+          "feedback": {
+            "title": "Escutar quem foi afetado, sem transferir o problema",
+            "body": "O Caio conta que ficou com vergonha e passou a juntar tudo num PR só, para ser revisado uma vez só. Agora você sabe o impacto real. Só cuidado para não pedir ao Caio que resolva com o Bruno: a conversa difícil é sua."
+          },
+          "next": "n2-privado"
+        }
+      ]
+    },
+    "n2-publico": {
+      "type": "decision",
+      "step": 2,
+      "when": "Terça-feira, 10h20",
+      "narrative": [
+        "O Bruno responde no PR, em público: \"Só fui sincero. Agora vamos ter que pisar em ovos com júnior?\"",
+        "Três pessoas reagem com 👀. O Caio fecha o notebook e sai para um café."
+      ],
+      "prompt": "Como você responde?",
+      "choices": [
+        {
+          "id": "n2p-a",
+          "text": "Responder no PR: \"Tranquilo, Bruno, foi só um toque. Segue o jogo.\"",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "O recuo público ensina duas coisas",
+            "body": "O Bruno aprende que o tom dele é aceitável se ele reagir com firmeza. O Caio aprende que ninguém vai defender um ambiente seguro para ele. Você evitou o desconforto e pagou com a confiança dos dois."
+          },
+          "next": "n3",
+          "tags": [
+            "recuou"
+          ]
+        },
+        {
+          "id": "n2p-b",
+          "text": "Responder no PR: \"Não é pisar em ovos. Você foi grosseiro, e isso não vai se repetir.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Firme, e no pior palco",
+            "body": "Você está certo de que o tom foi ruim. Mas agora há um julgamento sobre o Bruno (\"grosseiro\") registrado no PR que o time todo lê. Ele não vai ouvir mais nada: vai defender a própria reputação."
+          },
+          "next": "n3",
+          "tags": [
+            "julgamento"
+          ]
+        },
+        {
+          "id": "n2p-c",
+          "text": "Escrever: \"Bruno, errei em trazer isso para cá. Posso te chamar agora, em particular?\" Na conversa, descrever os fatos e o impacto e perguntar o que ele queria com aqueles comentários.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Reparar o próprio erro abre a conversa",
+            "body": "Assumir que errou no canal reduz a defesa do Bruno na hora. Em particular, com fatos e uma pergunta, ele conta que acha que o time aprova código fraco por educação. É uma preocupação real, e agora vocês podem conversar sobre ela."
+          },
+          "next": "n3"
+        }
+      ]
+    },
+    "n2-privado": {
+      "type": "decision",
+      "step": 2,
+      "when": "Na conversa com o Bruno",
+      "narrative": [
+        "Você comenta os reviews no PR do Caio. O Bruno cruza os braços.",
+        "\"Só fui sincero. O código tinha problema, e eu falei. Agora vamos ter que pisar em ovos com júnior? Comigo ninguém pegou leve quando eu comecei.\""
+      ],
+      "prompt": "O que você diz?",
+      "choices": [
+        {
+          "id": "n2v-a",
+          "text": "\"Não, claro que não. Só pega um pouquinho mais leve, se der.\"",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "\"Se der\" quer dizer \"não precisa\"",
+            "body": "A conversa termina sem atrito, e é por isso que nada vai mudar. O Bruno não sabe o que fez, nem qual foi o impacto. Para ele, você só pediu um favor."
+          },
+          "next": "n3",
+          "tags": [
+            "recuou"
+          ]
+        },
+        {
+          "id": "n2v-b",
+          "text": "\"Bruno, isso não é sinceridade. É falta de respeito, e você sabe disso.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Um julgamento contra outro",
+            "body": "Você trocou o \"básico, você devia saber\" dele por um \"falta de respeito\" seu. O Bruno passa a defender o próprio caráter e não volta a falar dos comentários. Ele sai da sala convencido de que você está protegendo o Caio."
+          },
+          "next": "n3",
+          "tags": [
+            "julgamento"
+          ]
+        },
+        {
+          "id": "n2v-c",
+          "text": "\"Sua análise técnica estava certa, e eu quero que você continue apontando. No PR do webhook, três comentários diziam 'isso é básico' e 'de novo?'. Desde então o Caio só abre PRs gigantes no fim da sprint, e ninguém mais revisa o seu código. O que você queria que o Caio fizesse depois de ler aqueles comentários?\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Franqueza com cuidado",
+            "body": "Você separou o conteúdo (certo) do comportamento (os três comentários) e mostrou o impacto, inclusive para o próprio Bruno. Ele fica um tempo calado e diz: \"Queria que ele aprendesse. Acho que consegui o contrário.\""
+          },
+          "next": "n3"
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Duas semanas depois",
+      "narrative": [
+        "Os reviews do Bruno estão diferentes: mais perguntas, menos sentenças. Num PR do Caio, ele escreveu: \"boa, esse teste de idempotência ficou melhor que o meu\".",
+        "Mas ontem, num PR da Letícia, apareceu um \"óbvio isso, né\".",
+        "O Caio voltou a abrir PRs pequenos. Ainda evita pedir review ao Bruno."
+      ],
+      "prompt": "O que você faz agora?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "Em particular, dizer ao Bruno o que mudou e o impacto que você viu. Mencionar o \"óbvio isso\" como algo que ainda escapa, com uma pergunta. E propor que ele pareie com o Caio no próximo PR de webhook.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Acompanhar é metade do feedback",
+            "body": "Reconhecer a mudança mostra que você estava prestando atenção, e não só procurando erro. O \"óbvio isso\" vira um detalhe de ajuste, não uma recaída. E o pareamento dá ao Bruno um jeito novo de ensinar, que é o que ele queria desde o começo."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-b",
+          "text": "Não falar mais disso. Melhorou bastante, e você não quer parecer que está vigiando.",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Melhorou, mas ninguém disse",
+            "body": "Sem reconhecimento, o Bruno não sabe se a mudança foi notada, ou se valeu a pena. E o \"óbvio isso\" de ontem vai se tornar o novo normal, um pouco mais suave."
+          },
+          "next": null,
+          "tags": [
+            "recuou"
+          ]
+        },
+        {
+          "id": "n3-c",
+          "text": "Mandar ao Bruno o print do comentário no PR da Letícia, com a mensagem: \"De novo?\"",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Você usou a frase dele",
+            "body": "\"De novo?\" era exatamente o tom que você pediu para ele mudar. Duas semanas de esforço do Bruno viram uma única falha. Ele entende que não adiantou tentar."
+          },
+          "next": null,
+          "tags": [
+            "julgamento"
+          ]
+        },
+        {
+          "id": "n3-d",
+          "text": "Na retro, perguntar ao Caio, na frente do time, se os reviews melhoraram.",
+          "effects": {
+            "time": -1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "A intenção é boa. O palco, não.",
+            "body": "Você queria dar voz ao Caio, mas colocou-o numa posição impossível: avaliar um sênior em público. Ele diz \"melhoraram, sim\" e olha para o chão. O Bruno se sente julgado na frente de todos."
+          },
+          "next": null
+        }
+      ]
+    },
+    "fim-franqueza": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: franqueza radical",
+      "when": "Dois meses depois",
+      "narrative": [
+        "O Bruno e o Caio pareiam toda semana no módulo de webhooks. O Caio passou a revisar os PRs do Bruno, e o Bruno respondeu um desses reviews com: \"boa pegada, não tinha visto isso\".",
+        "Na retro, o Bruno propôs ao time um guia de code review. A primeira regra: \"comente o código, não a pessoa\"."
+      ],
+      "lesson": "Você disse uma coisa difícil a um sênior sem diminuir o que ele sabe e sem fingir que o tom não importava. E voltou ao assunto quando a mudança apareceu.",
+      "takeaways": [
+        "Separe o conteúdo, que pode estar certo, do comportamento, que precisa mudar.",
+        "Fatos e uma pergunta de intenção abrem conversas que julgamentos fecham.",
+        "Feedback não termina na conversa: reconhecer a mudança é o que faz ela durar."
+      ],
+      "relatedLessons": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l3"
+      ]
+    },
+    "fim-empatia-ruinosa": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: empatia ruinosa",
+      "when": "Dois meses depois",
+      "narrative": [
+        "Os reviews do Bruno voltaram a ser como antes, só um pouco mais curtos. Ninguém reclama em voz alta.",
+        "No 1:1, o Caio pergunta se pode mudar para o time de Antifraude. Ele diz que quer \"aprender outras coisas\"."
+      ],
+      "lesson": "Você evitou o desconforto de uma conversa clara com o Bruno. Quem pagou foi o Caio, e o próprio Bruno, que nunca soube o impacto do que fazia.",
+      "takeaways": [
+        "Pedir \"pega mais leve, se der\" não é feedback: a pessoa não sabe o que fez, nem por que importa.",
+        "O silêncio do líder também é uma mensagem, e o time a lê.",
+        "Gentileza que evita a verdade protege você, não a pessoa."
+      ],
+      "relatedLessons": [
+        "m5-l1",
+        "m5-l2"
+      ]
+    },
+    "fim-agressividade": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: agressividade desagradável",
+      "when": "Dois meses depois",
+      "narrative": [
+        "O Bruno não deixa mais comentários duros. Na verdade, quase não comenta: aprova os PRs com 👍 e sai.",
+        "Nas plannings, ele concorda com tudo. A Fernanda comentou que ele \"parece outra pessoa\". O Paulo perguntou se aconteceu alguma coisa."
+      ],
+      "lesson": "Você tinha razão sobre o tom do Bruno, e corrigiu do mesmo jeito que pediu para ele não fazer. Ele aprendeu a ficar quieto, não a ensinar melhor.",
+      "takeaways": [
+        "Julgar a pessoa (\"grosseiro\", \"falta de respeito\") faz ela defender o próprio caráter, em vez de olhar o comportamento.",
+        "Crítica em público vira disputa de reputação.",
+        "O objetivo do feedback é a mudança, não ter razão."
+      ],
+      "relatedLessons": [
+        "m5-l1",
+        "m5-l2",
+        "m5-l4"
+      ]
+    }
+  }
+}

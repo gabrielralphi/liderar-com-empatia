@@ -20,14 +20,16 @@ export const nomeCompetencia = Object.fromEntries(competencias.map((c) => [c.id,
 /* ---------- Conteúdo dos módulos (Fase 2 em diante) ---------- */
 import m1Json from "@content/modulos/m1.json";
 import cenarioM1Json from "@content/cenarios/m1-cenario-pr-travado.json";
+import m5Json from "@content/modulos/m5.json";
+import cenarioM5Json from "@content/cenarios/m5-cenario-review-bruno.json";
 import { ConteudoModulo } from "./schema";
 
 export const cenarios: Record<string, Cenario> = Object.fromEntries(
-  [cenarioOnboarding, Cenario.parse(cenarioM1Json)].map((c) => [c.id, c]),
+  [cenarioOnboarding, Cenario.parse(cenarioM1Json), Cenario.parse(cenarioM5Json)].map((c) => [c.id, c]),
 );
 
 export const conteudos: Record<string, ConteudoModulo> = Object.fromEntries(
-  [ConteudoModulo.parse(m1Json)].map((c) => [c.moduloId, c]),
+  [ConteudoModulo.parse(m1Json), ConteudoModulo.parse(m5Json)].map((c) => [c.moduloId, c]),
 );
 
 // Toda tela de cenário precisa apontar para um cenário que existe.

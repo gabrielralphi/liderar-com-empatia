@@ -1,0 +1,669 @@
+{
+  "moduloId": "m5",
+  "licoes": [
+    {
+      "id": "m5-l1",
+      "numero": "5.1",
+      "titulo": "O feedback que você está adiando",
+      "ideia": "O feedback que você não dá também comunica alguma coisa.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "Há três sprints, os PRs da Letícia chegam sem testes.\n\nVocê revisa, comenta \"ficou ótimo!\" e aprova. À noite, escreve os testes que faltam. São só uns 40 minutos.\n\nNa retro de ontem, a Renata comentou: \"a cobertura do módulo de assinaturas caiu de 82% para 64% e ninguém sabe por quê\". A Letícia ficou em silêncio. Você também.\n\nVocê sabe por quê.",
+          "pergunta": "Por que você ainda não falou com a Letícia?",
+          "opcoes": [
+            "Ela está numa fase difícil e eu não quero pesar mais.",
+            "Até o mês passado éramos colegas. Fica estranho eu cobrar.",
+            "Não tenho certeza de que é um padrão. Pode ser só pressa.",
+            "Escrever os testes eu mesmo é mais rápido do que a conversa."
+          ],
+          "devolutiva": "Todas essas razões são humanas, e todas têm algo em comum: protegem você do desconforto da conversa.\n\nEnquanto isso, a Letícia não sabe que há um problema. Ela acha que está indo bem, porque o seu \"ficou ótimo!\" diz exatamente isso. Quando a cobertura virar um incidente, ela vai descobrir da pior forma, e vai se perguntar por que você não disse nada antes."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Dois eixos, quatro quadrantes",
+          "corpo": "Kim Scott, em *Radical Candor*, organiza o feedback em dois eixos:\n\n- **Cuidar pessoalmente:** a pessoa sente que você se importa com ela, não só com o trabalho.\n- **Desafiar diretamente:** você diz com clareza o que precisa mudar.\n\nO cruzamento dá quatro quadrantes:\n\n- **Franqueza Radical:** cuida e desafia.\n- **Empatia Ruinosa:** cuida, mas não desafia.\n- **Agressividade Desagradável:** desafia, mas não cuida.\n- **Insinceridade Manipuladora:** nem cuida, nem desafia. Fala pelas costas ou elogia sem acreditar."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O quadrante dos líderes novos",
+          "corpo": "Quem acabou de virar líder raramente erra por grosseria. Erra por gentileza.\n\nA **Empatia Ruinosa** parece cuidado: você poupa a pessoa de um momento ruim. Mas ela paga a conta depois, com juros. Descobre o problema na avaliação de desempenho, numa promoção negada ou num incidente.\n\nKim Scott conta que um funcionário dela foi demitido por um problema que ninguém tinha apontado em meses. A frase dele foi: \"Por que ninguém me disse?\"\n\nSilêncio não é neutro. É uma escolha, e ela tem custo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Por que a gente adia",
+          "corpo": "Os motivos mais comuns:\n\n- **Medo de magoar.** Você imagina a reação pior do que ela costuma ser.\n- **Medo de perder a amizade** com quem era seu colega até ontem.\n- **Falta de certeza.** \"E se eu estiver errado?\" (Ótimo: pergunte. Feedback pode terminar com uma pergunta.)\n\nO custo de adiar:\n\n- **Para a pessoa:** perde semanas em que poderia ter melhorado.\n- **Para o time:** percebe que padrões não valem para todos.\n- **Para você:** acumula irritação, e ela sai no pior momento, do pior jeito."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Em que quadrante?",
+          "instrucao": "Seis falas reais de líderes. Em que quadrante de Radical Candor fica cada uma?",
+          "categorias": [
+            "Franqueza Radical",
+            "Empatia Ruinosa",
+            "Agressividade Desagradável",
+            "Insinceridade Manipuladora"
+          ],
+          "itens": [
+            {
+              "id": "doc",
+              "texto": "\"Não esquenta, ninguém lê esse doc mesmo.\"",
+              "correta": 1,
+              "porque": "Tenta aliviar, mas tira da pessoa a informação de que o doc estava fraco e de que docs importam."
+            },
+            {
+              "id": "concorrencia",
+              "texto": "\"Seu PR de ontem tinha três problemas de concorrência. Posso te mostrar onde? Isso pega muita gente.\"",
+              "correta": 0,
+              "porque": "Diz o problema com clareza, oferece ajuda e normaliza o erro. Cuida e desafia ao mesmo tempo."
+            },
+            {
+              "id": "ja-falei",
+              "texto": "\"Já falei mil vezes. Será que dá pra prestar atenção?\"",
+              "correta": 2,
+              "porque": "Desafia, mas humilha. A pessoa vai lembrar do tom e esquecer o conteúdo."
+            },
+            {
+              "id": "costas",
+              "texto": "No 1:1 com o Paulo: \"a Renata é ótima, mas trava tudo\". Para a Renata: \"tá tudo certo\".",
+              "correta": 3,
+              "porque": "Ela não recebe o feedback e ainda fica com a reputação arranhada sem saber. É o quadrante que mais destrói confiança."
+            },
+            {
+              "id": "demo",
+              "texto": "\"A demo travou duas vezes no mesmo passo. Sei que você virou a noite nela. O que aconteceu ali?\"",
+              "correta": 0,
+              "porque": "Nomeia o fato, reconhece o esforço e abre espaço para entender antes de concluir."
+            },
+            {
+              "id": "otimo",
+              "texto": "\"Ficou ótimo!\", num PR sem nenhum teste.",
+              "correta": 1,
+              "porque": "É o caso da Letícia. Um elogio falso não é gentileza: ensina a pessoa a repetir o que precisa mudar."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "O feedback que está na gaveta",
+          "instrucao": "Só para você. O app não pede o nome de ninguém, e o texto fica no seu diário.\n\nPense no feedback que você está adiando há mais tempo.",
+          "campos": [
+            {
+              "id": "quem",
+              "rotulo": "Para quem é (pode ser só uma inicial ou um apelido)",
+              "exemplo": "L."
+            },
+            {
+              "id": "o-que",
+              "rotulo": "O que você precisa dizer e ainda não disse",
+              "exemplo": "Que os PRs dela estão chegando sem testes e que eu venho escrevendo os testes por ela."
+            },
+            {
+              "id": "por-que",
+              "rotulo": "Por que você está adiando",
+              "exemplo": "Medo de que ela ache que eu virei chefe e mudei com ela."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Guarde esse feedback. Na próxima lição você vai reescrevê-lo, e na missão da semana você vai entregá-lo."
+        }
+      ]
+    },
+    {
+      "id": "m5-l2",
+      "numero": "5.2",
+      "titulo": "Situação, comportamento, impacto",
+      "ideia": "Descreva o que aconteceu, não quem a pessoa é.",
+      "etapa": "licao",
+      "duracaoMin": 10,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O modelo SBI",
+          "corpo": "O Center for Creative Leadership criou um formato simples para feedback, o **SBI**:\n\n- **Situação:** quando e onde. \"Na daily de terça...\"\n- **Comportamento:** o que deu para ver ou ouvir. Sem adjetivo. \"...você interrompeu o Caio duas vezes antes de ele terminar.\"\n- **Impacto:** o que aconteceu por causa disso, e para quem. \"Ele não voltou a falar, e a gente não soube do bloqueio dele até quinta.\"\n\nO SBI troca opinião por fato. É difícil discordar de um fato. É fácil discordar de \"você é desrespeitoso\"."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O teste da câmera",
+          "corpo": "Como saber se você está descrevendo um comportamento ou fazendo um julgamento?\n\nPergunte: **uma câmera conseguiria gravar isso?**\n\n- \"Você foi desleixado\": a câmera não grava desleixo.\n- \"O PR foi para review sem testes nos três últimos merges\": a câmera grava.\n- \"Você não se importa com o time\": não grava.\n- \"Você chegou 20 minutos depois do início do planning duas vezes este mês\": grava.\n\nAdjetivos sobre a pessoa (desleixado, arrogante, desmotivado) são conclusões suas. Deixe que ela tire as próprias conclusões a partir dos fatos."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "SBII: a intenção, como pergunta",
+          "corpo": "Uma variação do modelo acrescenta um quarto elemento: a **Intenção**.\n\nVocê descreveu o que viu e o impacto. Agora pergunta:\n\n> \"O que você estava tentando fazer ali?\"\n\nÉ aqui que a empatia entra **sem diluir a mensagem**. Você não supõe a intenção (\"sei que você não fez por mal\"), nem acusa (\"você fez de propósito\"). Você pergunta, e escuta.\n\nMuitas vezes a resposta muda a conversa. A Letícia pode dizer: \"Achei que testes de integração eram responsabilidade da Renata.\" Isso não é desculpa. É informação que você não tinha."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "O mesmo feedback para a Letícia",
+          "versoes": [
+            {
+              "rotulo": "Versão A: o julgamento",
+              "tom": "ruim",
+              "texto": "Líder: \"Letícia, preciso falar uma coisa. Você anda meio desleixada com testes. Precisa ter mais cuidado, tá?\"",
+              "consequencia": "A Letícia fica vermelha e responde \"tá bom\". Ela não sabe o que é \"mais cuidado\", nem desde quando. Passa a semana ansiosa, revisa tudo duas vezes e entrega mais devagar. Os testes continuam faltando, porque ela não entendeu qual era o problema."
+            },
+            {
+              "rotulo": "Versão B: SBI com pergunta",
+              "tom": "bom",
+              "texto": "Líder: \"Letícia, nos últimos três PRs do módulo de assinaturas não veio nenhum teste. Eu aprovei e escrevi os testes depois, o que foi um erro meu, porque você nem ficou sabendo. A cobertura caiu de 82% para 64%, que foi o que a Renata levantou na retro. Como você está vendo os testes nesse módulo?\"",
+              "consequencia": "Ela explica que a fixture de assinaturas quebra toda vez e que ela desistiu de lutar com ela. Vocês combinam que ela conserta a fixture com a Renata nesta sprint. A cobertura volta a 80% em duas semanas."
+            }
+          ],
+          "nota": "Repare que a versão B começa assumindo a parte do líder (\"o que foi um erro meu\"). Isso não enfraquece o feedback. Mostra que você está falando de um problema, não atacando uma pessoa."
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva para o Caio",
+          "contexto": "O Caio é dev júnior, há 5 meses no time. Na sprint passada, ele ficou dois dias travado num erro de configuração do ambiente de homologação e não avisou ninguém. Você só soube na review da sprint, quando a tarefa dele não estava pronta.",
+          "original": "\"Caio, você precisa ser mais proativo.\"",
+          "instrucao": "Reescreva no modelo SBI e termine com uma pergunta de intenção.",
+          "referencia": "\"Caio, na sprint passada você ficou dois dias no erro de configuração da homologação, e eu só fiquei sabendo na review. O impacto foi que a tarefa escorregou para esta sprint e a Fernanda teve que reavisar o cliente. Eu imagino que você tenha tentado resolver sozinho. O que fez você não chamar ninguém naqueles dois dias?\"",
+          "checklist": [
+            "Tem uma situação concreta (quando, onde)?",
+            "O comportamento passa no teste da câmera?",
+            "O impacto diz o que aconteceu e para quem?",
+            "Termina com uma pergunta, e não com um veredito?"
+          ]
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva para o Bruno",
+          "contexto": "O Bruno é dev sênior. Na call de ontem com o cliente, quando o cliente perguntou por que a integração atrasou, o Bruno respondeu: \"porque vocês mudaram o contrato da API três vezes\". O cliente ficou em silêncio e a Fernanda precisou mudar de assunto.",
+          "original": "\"Bruno, sua postura na reunião com o cliente foi péssima.\"",
+          "instrucao": "Reescreva no modelo SBI. Lembre que a informação do Bruno estava certa: o problema não é o conteúdo.",
+          "referencia": "\"Bruno, na call de ontem, quando o cliente perguntou do atraso, você respondeu que era porque eles tinham mudado o contrato três vezes. A informação está certa. O impacto foi que o cliente ficou em silêncio, a Fernanda precisou mudar de assunto e a gente não conseguiu combinar a nova data. O que você queria que o cliente entendesse naquele momento?\"",
+          "checklist": [
+            "Tem uma situação concreta (quando, onde)?",
+            "O comportamento passa no teste da câmera?",
+            "Reconhece o que estava certo, sem usar um \"mas\" para apagar?",
+            "Termina com uma pergunta, e não com um veredito?"
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "O seu feedback, em SBI",
+          "instrucao": "Pegue o feedback que você anotou na Lição 5.1 e reescreva em SBI.",
+          "campos": [
+            {
+              "id": "s",
+              "rotulo": "Situação: quando e onde",
+              "exemplo": "Nos três últimos PRs do módulo de assinaturas."
+            },
+            {
+              "id": "b",
+              "rotulo": "Comportamento: o que uma câmera gravaria",
+              "exemplo": "Os PRs foram para review sem testes, e eu aprovei e escrevi os testes depois."
+            },
+            {
+              "id": "i",
+              "rotulo": "Impacto: o que aconteceu, para quem",
+              "exemplo": "A cobertura caiu de 82% para 64%, e a Renata está achando bugs em homologação."
+            },
+            {
+              "id": "pergunta",
+              "rotulo": "Pergunta de intenção",
+              "exemplo": "Como você está vendo os testes nesse módulo?"
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Leia o seu SBI em voz alta uma vez. Se alguma palavra soar como julgamento, troque por um fato. Você vai usar esse texto na missão."
+        }
+      ]
+    },
+    {
+      "id": "m5-l3",
+      "numero": "5.3",
+      "titulo": "Elogio que ensina",
+      "ideia": "\"Bom trabalho\" não ensina nada. Um elogio específico mostra o que repetir.",
+      "etapa": "licao",
+      "duracaoMin": 6,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "Quarta-feira, 9h30. Ontem à noite, o Pix ficou instável por duas horas. O Thiago, de on-call, estabilizou tudo às 3h da manhã.\n\nAntes de dormir, ele escreveu um runbook detalhado: como identificar o problema, o comando para drenar a fila e quando escalar.\n\nNa daily, você diz: \"Valeu, Thiago, mandou bem ontem!\" Ele sorri. O time aplaude com emojis.",
+          "pergunta": "O que o time aprendeu com esse elogio?",
+          "opcoes": [
+            "Que o Thiago é bom em incidentes.",
+            "Que vale a pena virar a noite.",
+            "Não sei dizer."
+          ],
+          "devolutiva": "Provavelmente, nada de específico. E talvez a coisa errada: que o heroísmo de madrugada é o que você valoriza.\n\nO que o Thiago fez de mais valioso foi o runbook. É ele que permite que a próxima pessoa de on-call resolva sozinha. Mas ninguém sabe disso, porque o elogio não disse."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Reconhecimento também usa SBI",
+          "corpo": "Um elogio genérico agrada por um minuto. Um elogio específico **ensina**: mostra ao time o comportamento que você quer ver mais.\n\nUse a mesma estrutura:\n\n- **Situação:** \"No incidente do Pix de ontem...\"\n- **Comportamento:** \"...você escreveu um runbook com o passo a passo e os sinais para escalar.\"\n- **Impacto:** \"Agora qualquer pessoa de on-call resolve isso em 15 minutos, sem precisar acordar ninguém.\"\n\nElogie o comportamento, não só o resultado. \"O deploy saiu\" é resultado. \"Você quebrou a mudança em três PRs pequenos\" é o comportamento que fez o deploy sair."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Em público ou em particular?",
+          "corpo": "A regra conhecida é: **elogio em público, crítica em particular**. Ela é boa, com um cuidado.\n\nNem todo mundo gosta de exposição. Para algumas pessoas, ser elogiada na frente de 12 colegas é mais desconfortável do que útil.\n\nSe você não sabe, pergunte no 1:1: \"Quando você faz algo legal, você prefere que eu fale no canal do time ou que eu te diga direto?\"\n\nE a crítica fica sempre em particular. Mesmo a pequena. Mesmo a \"engraçada\"."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "Dois elogios para o Thiago",
+          "versoes": [
+            {
+              "rotulo": "Versão A: genérico",
+              "tom": "ruim",
+              "texto": "Na daily: \"Valeu, Thiago, mandou bem ontem!\"",
+              "consequencia": "O Thiago fica contente. No próximo incidente, a Letícia, de on-call, liga para ele às 2h, porque não sabia que o runbook existia."
+            },
+            {
+              "rotulo": "Versão B: específico",
+              "tom": "bom",
+              "texto": "No canal do time: \"Thiago, no incidente do Pix de ontem, além de estabilizar, você escreveu um runbook com os sinais e o comando para drenar a fila (link). Com isso, qualquer pessoa de on-call resolve em 15 minutos. Esse é o tipo de coisa que faz o time inteiro dormir melhor.\"",
+              "consequencia": "Todo mundo fica sabendo do runbook. Duas semanas depois, o Caio escreve o primeiro runbook dele, sem ninguém pedir."
+            }
+          ]
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva para a Renata",
+          "contexto": "Na entrega de ontem, a Renata montou uma matriz de testes cobrindo os 14 meios de pagamento e achou um bug de arredondamento no boleto parcelado dois dias antes do release. Sem isso, clientes teriam sido cobrados R$ 0,01 a mais em cada parcela.",
+          "original": "\"Parabéns pela entrega, time!\"",
+          "instrucao": "Escreva um reconhecimento específico para a Renata, em SBI.",
+          "referencia": "\"Renata, na entrega de ontem você montou a matriz com os 14 meios de pagamento e achou o bug de arredondamento no boleto parcelado dois dias antes do release. Isso evitou cobrança errada em todas as parcelas, e um problema com o jurídico. Vou usar sua matriz como modelo para os próximos releases.\"",
+          "checklist": [
+            "Diz o que ela fez, e não só que a entrega foi boa?",
+            "O impacto mostra por que isso importou?",
+            "Elogia o comportamento que você quer ver de novo?"
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Dê **dois** reconhecimentos específicos nesta semana, em SBI. Pelo menos um por escrito, para a pessoa poder reler."
+        }
+      ]
+    },
+    {
+      "id": "m5-l4",
+      "numero": "5.4",
+      "titulo": "Olhar para a frente",
+      "ideia": "Para um comportamento que se repete, a pergunta mais útil é o que fazer da próxima vez.",
+      "etapa": "licao",
+      "duracaoMin": 6,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Feedforward",
+          "corpo": "Marshall Goldsmith propôs uma alternativa para algumas situações: o **feedforward**. Em vez de analisar o que já passou, você oferece sugestões para a próxima vez.\n\n> \"Na próxima apresentação para o cliente, que tal abrir com a decisão que você precisa deles, e só depois mostrar o contexto?\"\n\nPor que funciona:\n\n- Ninguém consegue mudar o passado. Todo mundo pode mudar a próxima vez.\n- Gera menos defesa: não há nada para justificar.\n- Serve muito bem para desenvolvimento, quando não houve erro, só espaço para crescer."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Quando o feedforward não basta",
+          "corpo": "O feedforward pode virar uma forma elegante de **fugir da conversa difícil**.\n\nAlgumas coisas precisam ser nomeadas antes de olhar para a frente:\n\n- **Um incidente grave.** Se um deploy sem revisão derrubou o checkout, a conversa começa pelo que aconteceu.\n- **Um desrespeito.** Se alguém humilhou um colega numa reunião, \"da próxima vez, tenta ser mais gentil\" diz que não foi tão sério.\n- **Algo que já foi dito antes.** Se é a terceira vez, a pessoa precisa saber que é a terceira vez.\n\nNesses casos, use SBI primeiro. O feedforward entra no fim, quando vocês combinam o que muda."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "SBI, feedforward ou os dois?",
+          "instrucao": "Para cada situação, o que você usaria?",
+          "categorias": [
+            "SBI",
+            "Feedforward",
+            "Os dois"
+          ],
+          "itens": [
+            {
+              "id": "apresentacao",
+              "texto": "A Letícia vai apresentar pela primeira vez na review trimestral. No ensaio, ela ficou muito tempo nos detalhes técnicos.",
+              "correta": 1,
+              "porque": "Não houve erro. É desenvolvimento: sugestões para a apresentação de verdade funcionam melhor do que analisar o ensaio."
+            },
+            {
+              "id": "deploy",
+              "texto": "O Bruno fez deploy na sexta às 18h, sem aviso, e o checkout ficou fora por 25 minutos.",
+              "correta": 2,
+              "porque": "O incidente precisa ser nomeado (SBI). Depois, combinem juntos o que muda nos próximos deploys (feedforward)."
+            },
+            {
+              "id": "ironia",
+              "texto": "Na retro, o Thiago disse \"claro, porque QA nunca erra\" depois de um comentário da Renata.",
+              "correta": 0,
+              "porque": "É um desrespeito. Ele precisa ouvir o que fez e o impacto, em particular, antes de qualquer sugestão para o futuro."
+            },
+            {
+              "id": "estimativa",
+              "texto": "O Caio costuma estimar tarefas sem considerar o tempo de review. Nada grave aconteceu ainda.",
+              "correta": 1,
+              "porque": "É um padrão em formação, sem dano. \"Na próxima estimativa, que tal somar um dia para review?\" resolve sem drama."
+            },
+            {
+              "id": "terceira",
+              "texto": "É a terceira vez que a mesma pessoa esquece de atualizar o status no board antes da planning.",
+              "correta": 2,
+              "porque": "A pessoa precisa saber que é um padrão (SBI, com as três vezes). Depois, pergunte o que ajudaria da próxima vez."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "No próximo 1:1, **ofereça** uma sugestão de \"da próxima vez\" e **peça** uma para você também: \"Uma coisa que eu poderia fazer diferente na próxima planning?\""
+        }
+      ]
+    },
+    {
+      "id": "m5-l5",
+      "numero": "5.5",
+      "titulo": "Pedir feedback sobre você",
+      "ideia": "O time só critica você se for seguro, e quem cria essa segurança é você.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "Fim da retro. Você quer dar o exemplo e pergunta: \"E aí, alguma crítica para mim?\"\n\nSilêncio.\n\nO Bruno olha o celular. O Caio olha para o chão. A Fernanda diz: \"Não, tá tudo ótimo!\" Alguém ri, meio sem graça.",
+          "pergunta": "O que esse silêncio quer dizer?",
+          "opcoes": [
+            "Que está tudo bem mesmo.",
+            "Que ninguém se sente seguro para criticar o chefe em público.",
+            "Que a pergunta foi difícil demais de responder na hora."
+          ],
+          "devolutiva": "Provavelmente as duas últimas. \"Alguma crítica para mim?\", na frente de todos, para quem decide a sua avaliação, é uma das perguntas mais difíceis de responder com sinceridade.\n\nO silêncio não quer dizer que não há nada. Quer dizer que a pergunta ainda não está pronta."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Perguntas que facilitam a crítica",
+          "corpo": "Perguntas abertas e genéricas (\"algum feedback?\") quase sempre recebem \"não\". Funcionam melhor perguntas específicas, que pressupõem que há algo a dizer:\n\n- \"O que eu faço que atrapalha o seu trabalho?\"\n- \"Uma coisa que eu deveria parar de fazer?\"\n- \"Na planning de ontem, teve algum momento em que eu cortei alguém?\"\n\nE mais três hábitos:\n\n1. **Aguente o silêncio.** Conte até dez antes de falar.\n2. **Pergunte mais de uma vez.** A primeira resposta é um teste.\n3. **Use mais de um canal:** 1:1, mensagem escrita, formulário anônimo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Quando a crítica chega",
+          "corpo": "A forma como você reage ao **primeiro** feedback decide se vai existir um segundo.\n\n1. **Agradeça.** \"Obrigado por me dizer isso. Sei que não é fácil.\"\n2. **Não se defenda na hora.** Mesmo que você ache injusto. Pergunte para entender: \"Pode me dar um exemplo?\"\n3. **Volte com o que vai mudar.** Dias depois: \"Pensei no que você disse. Vou tentar isso. Me avisa se não estiver funcionando.\"\n\nAmy Edmondson chama isso de \"responder de forma produtiva\". É o terceiro passo para criar segurança psicológica, depois de preparar o terreno e convidar a participação."
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "A crítica do Bruno",
+          "questoes": [
+            {
+              "id": "m5-l5-q1",
+              "enunciado": "Como você responde?",
+              "alternativas": [
+                {
+                  "texto": "\"Entendo, mas o problema é que muita coisa chega para mim sem o contexto todo, então às vezes preciso decidir rápido.\"",
+                  "correta": false,
+                  "explicacao": "Pode até ser verdade, mas é uma defesa. O Bruno aprende que criticar você gera uma explicação, e não uma mudança. A próxima crítica dele vai ficar guardada."
+                },
+                {
+                  "texto": "\"Obrigado por me dizer isso. Pode me dar um exemplo recente, para eu entender melhor?\"",
+                  "correta": true,
+                  "explicacao": "Agradece, não se defende e busca entender. Você mostra que a crítica é bem-vinda, e o exemplo vai te ajudar a mudar de verdade. Depois, volte com o que vai fazer diferente."
+                },
+                {
+                  "texto": "\"Nossa, desculpa, eu sou péssimo nisso mesmo. Não sei se nasci para ser líder.\"",
+                  "correta": false,
+                  "explicacao": "Parece humildade, mas transforma o feedback num problema que o Bruno agora precisa consolar. Ele vai pensar duas vezes antes de criticar você de novo."
+                }
+              ],
+              "contexto": "No 1:1, você pergunta: \"Uma coisa que eu deveria parar de fazer?\". O Bruno pensa e diz: \"Parar de mudar as decisões técnicas depois que o time já decidiu. Na semana passada você trocou a fila do webhook depois da gente ter fechado em Kafka. Desmotiva.\""
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escolha **uma** das perguntas desta lição e faça no próximo 1:1. Aguente o silêncio. Anote no diário o que você ouviu e o que vai fazer com isso."
+        }
+      ]
+    },
+    {
+      "id": "m5-simulado",
+      "numero": "Simulado",
+      "titulo": "O review do Bruno",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m5-cenario-review-bruno"
+        }
+      ]
+    },
+    {
+      "id": "m5-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m5-q1",
+              "enunciado": "Depois de uma demo fraca, o líder diz à Letícia: \"Ficou ótima!\". No 1:1 com o Paulo, comenta: \"A demo dela foi fraca\". Em que quadrante isso fica?",
+              "alternativas": [
+                {
+                  "texto": "Empatia Ruinosa, porque o líder quis poupar a Letícia.",
+                  "correta": false,
+                  "explicacao": "Seria Empatia Ruinosa se parasse no \"ficou ótima\". Mas o líder disse o contrário pelas costas: aí já não há cuidado real com ela."
+                },
+                {
+                  "texto": "Insinceridade Manipuladora.",
+                  "correta": true,
+                  "explicacao": "Nem cuida, nem desafia: elogia sem acreditar e critica onde ela não pode responder. É o quadrante que mais corrói confiança quando aparece."
+                },
+                {
+                  "texto": "Agressividade Desagradável.",
+                  "correta": false,
+                  "explicacao": "Não houve desafio direto à Letícia. Ela não ouviu nenhuma crítica."
+                },
+                {
+                  "texto": "Franqueza Radical, porque o líder foi sincero com o Paulo.",
+                  "correta": false,
+                  "explicacao": "Sinceridade com terceiros não é franqueza com a pessoa. Ela continua sem saber o que melhorar."
+                }
+              ]
+            },
+            {
+              "id": "m5-q2",
+              "enunciado": "Qual destas frases descreve um comportamento, e não um julgamento?",
+              "alternativas": [
+                {
+                  "texto": "\"Você não liga para a qualidade do código.\"",
+                  "correta": false,
+                  "explicacao": "É uma conclusão sobre o que a pessoa sente. Uma câmera não grava \"não ligar\"."
+                },
+                {
+                  "texto": "\"Você foi arrogante com o Caio.\"",
+                  "correta": false,
+                  "explicacao": "\"Arrogante\" é um adjetivo sobre a pessoa. Descreva o que ela disse ou fez."
+                },
+                {
+                  "texto": "\"Nos dois últimos reviews, você aprovou PRs que mudavam o schema sem rodar a migração localmente.\"",
+                  "correta": true,
+                  "explicacao": "Passa no teste da câmera: é específico, verificável e não diz nada sobre o caráter de ninguém."
+                },
+                {
+                  "texto": "\"Você anda desmotivado.\"",
+                  "correta": false,
+                  "explicacao": "Pode até ser verdade, mas é uma interpretação. Descreva o que você viu e pergunte."
+                }
+              ]
+            },
+            {
+              "id": "m5-q3",
+              "enunciado": "Quando um feedback pode ser dado em público?",
+              "alternativas": [
+                {
+                  "texto": "Quando é um elogio específico e a pessoa não se incomoda com exposição.",
+                  "correta": true,
+                  "explicacao": "Elogio público ensina o time o que valorizar. Mas pergunte antes: algumas pessoas preferem ouvir em particular."
+                },
+                {
+                  "texto": "Quando a crítica é pequena, para o time todo aprender.",
+                  "correta": false,
+                  "explicacao": "Crítica pequena em público continua sendo crítica em público. A pessoa lembra da exposição, não do aprendizado."
+                },
+                {
+                  "texto": "Sempre, porque transparência gera confiança.",
+                  "correta": false,
+                  "explicacao": "Transparência sobre decisões, sim. Expor o erro de alguém na frente dos colegas gera medo."
+                },
+                {
+                  "texto": "Nunca. Todo feedback deve ser em particular.",
+                  "correta": false,
+                  "explicacao": "Reconhecimento público, feito com cuidado, é uma ferramenta poderosa para mostrar ao time o que importa."
+                }
+              ]
+            },
+            {
+              "id": "m5-q4",
+              "enunciado": "Qual elogio ensina alguma coisa ao time?",
+              "alternativas": [
+                {
+                  "texto": "\"Time, vocês são incríveis!\"",
+                  "correta": false,
+                  "explicacao": "Agradável, mas ninguém sabe o que fazer de novo."
+                },
+                {
+                  "texto": "\"Caio, mandou muito bem nessa sprint!\"",
+                  "correta": false,
+                  "explicacao": "Específico na pessoa, genérico no comportamento. O que exatamente foi bom?"
+                },
+                {
+                  "texto": "\"Caio, você quebrou a migração em quatro PRs pequenos, e cada um foi revisado no mesmo dia. Foi a primeira sprint sem PR parado.\"",
+                  "correta": true,
+                  "explicacao": "Diz o comportamento (PRs pequenos), o impacto (review no mesmo dia) e mostra a todos o que vale repetir."
+                },
+                {
+                  "texto": "\"Parabéns pela entrega, Caio, você é o futuro do time!\"",
+                  "correta": false,
+                  "explicacao": "Elogia a pessoa, não o comportamento. E cria uma expectativa que pode pesar."
+                }
+              ]
+            },
+            {
+              "id": "m5-q5",
+              "enunciado": "Em qual situação o feedforward sozinho não é suficiente?",
+              "alternativas": [
+                {
+                  "texto": "A Renata vai conduzir a primeira retro dela.",
+                  "correta": false,
+                  "explicacao": "Aqui o feedforward é ideal: sugestões para algo que ainda vai acontecer."
+                },
+                {
+                  "texto": "O Bruno fez um comentário ofensivo sobre o sotaque de um colega numa reunião.",
+                  "correta": true,
+                  "explicacao": "Um desrespeito precisa ser nomeado. \"Da próxima vez, cuidado com as piadas\" diz que não foi grave. Use SBI primeiro; o \"da próxima vez\" vem no fim."
+                },
+                {
+                  "texto": "O Caio quer melhorar as estimativas dele.",
+                  "correta": false,
+                  "explicacao": "É desenvolvimento, e ele mesmo pediu. Sugestões para a frente funcionam muito bem."
+                },
+                {
+                  "texto": "A Letícia quer começar a fazer apresentações para clientes.",
+                  "correta": false,
+                  "explicacao": "Não houve erro, só ambição. Feedforward é a ferramenta certa."
+                }
+              ]
+            },
+            {
+              "id": "m5-q6",
+              "enunciado": "O Caio, no 1:1, diz que você corta as pessoas na daily. Você acha injusto. O que fazer?",
+              "alternativas": [
+                {
+                  "texto": "Explicar que a daily tem 15 minutos e alguém precisa controlar o tempo.",
+                  "correta": false,
+                  "explicacao": "Pode ser verdade, mas é defesa. O Caio, que já fala pouco, aprende que criticar você não vale a pena."
+                },
+                {
+                  "texto": "Agradecer, pedir um exemplo e, nos dias seguintes, prestar atenção. Depois, voltar ao Caio com o que percebeu.",
+                  "correta": true,
+                  "explicacao": "Você não precisa concordar na hora. Precisa mostrar que a crítica foi ouvida. Voltar depois é o que convence o time de que vale a pena falar."
+                },
+                {
+                  "texto": "Perguntar ao resto do time se eles concordam com o Caio.",
+                  "correta": false,
+                  "explicacao": "Expõe o Caio e transforma o feedback numa votação. Ele não vai repetir a experiência."
+                },
+                {
+                  "texto": "Agradecer e não tocar mais no assunto.",
+                  "correta": false,
+                  "explicacao": "Melhor do que se defender, mas, sem um retorno, o Caio não sabe se adiantou falar."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 5",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Que feedback você recebeu na carreira que mudou o seu trabalho? O que fez ele funcionar?",
+            "Em qual quadrante de Radical Candor você cai quando está cansado ou com pressa?",
+            "Quem do seu time você elogia menos do que deveria? Por quê?",
+            "O que você tem medo de ouvir se pedir feedback ao time?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5-missao",
+      "numero": "Missão",
+      "titulo": "O feedback que estava esperando",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "O feedback que estava esperando",
+          "contexto": "Nos próximos 7 dias, entregue o feedback que você anotou na **Lição 5.1** e reescreveu em SBI na **Lição 5.2**.",
+          "passos": [
+            "Revise o seu SBI: situação concreta, comportamento que passa no teste da câmera, impacto para alguém.",
+            "Escolha o lugar e o momento: em particular, em até 7 dias, sem ser logo antes de um deploy ou de uma reunião difícil.",
+            "Termine com uma pergunta de intenção e escute a resposta até o fim.",
+            "Combinem juntos o que muda e quando vocês voltam a falar disso.",
+            "Peça feedback sobre como você deu o feedback."
+          ],
+          "pergunta": "Em até 3 linhas: o que você disse, como a pessoa reagiu e o que você faria diferente.",
+          "conquista": {
+            "titulo": "Primeiro feedback difícil dado",
+            "mensagem": "A conversa que você adiava agora é uma conversa que aconteceu. A próxima vai ser mais fácil."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Kim Scott, *Radical Candor* (2017); no Brasil, *Empatia Assertiva*. Os quatro quadrantes do feedback.",
+    "Center for Creative Leadership, \"Situation-Behavior-Impact (SBI)\", ccl.org. O modelo SBI e a extensão com a intenção.",
+    "Marshall Goldsmith, \"Try Feedforward Instead of Feedback\" (2002), marshallgoldsmith.com.",
+    "Douglas Stone e Sheila Heen, *Obrigado pelo feedback* (2014). Como receber feedback, inclusive o injusto.",
+    "Amy Edmondson, *A organização sem medo* (2018). Segurança psicológica e como responder de forma produtiva.",
+    "Lara Hogan, \"The feedback equation\" (2017), larahogan.me. Observação, impacto, pergunta.",
+    "Camille Fournier, *The Manager's Path* (2017). Feedback na transição de colega para líder."
+  ]
+}

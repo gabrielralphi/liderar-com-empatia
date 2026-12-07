@@ -75,3 +75,24 @@ describe("progresso do módulo", () => {
     expect(statusLicao("m1-missao", [], [{ ...adiada, status: "feita" }], "missao")).toBe("concluida");
   });
 });
+
+describe("Módulo 5: feedback", () => {
+  const m5 = conteudos.m5;
+  it("segue o mesmo formato do Módulo 1, com reescritas nas lições 5.2 e 5.3", () => {
+    expect(m5.licoes.map((l) => l.etapa)).toEqual(["licao", "licao", "licao", "licao", "licao", "simulado", "quiz", "reflexao", "missao"]);
+    const reescritas = m5.licoes.flatMap((l) => l.telas.filter((t) => t.tipo === "reescrita").map(() => l.id));
+    expect(reescritas).toEqual(["m5-l2", "m5-l2", "m5-l3"]);
+  });
+
+  it("o simulado tem 48 rotas e a franqueza radical só vem com um caminho consistente", () => {
+    const c = cenarios["m5-cenario-review-bruno"];
+    const fins: Record<string, number> = {};
+    const visitar = (caminho: Caminho) => {
+      const e = estadoDoCenario(c, caminho);
+      if (e.tipo === "final") return void (fins[e.noId] = (fins[e.noId] ?? 0) + 1);
+      for (const esc of e.no.choices) visitar([...caminho, { noId: e.noId, escolhaId: esc.id }]);
+    };
+    visitar([]);
+    expect(fins).toEqual({ "fim-franqueza": 2, "fim-agressividade": 15, "fim-empatia-ruinosa": 31 });
+  });
+});
