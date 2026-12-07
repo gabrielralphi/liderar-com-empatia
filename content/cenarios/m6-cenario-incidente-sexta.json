@@ -1,0 +1,368 @@
+{
+  "id": "m6-cenario-incidente-sexta",
+  "moduleId": "m6",
+  "kind": "branching-scenario",
+  "title": "O incidente das 18h de sexta",
+  "subtitle": "O checkout fora do ar, um dev júnior pálido na call e o seu gestor perguntando quem foi",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "seguranca",
+    "conflito",
+    "feedback"
+  ],
+  "techniques": [
+    "seguranca-psicologica",
+    "postmortem-sem-culpa",
+    "falibilidade-do-lider"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "role": "Dev júnior, 6 meses de casa. Fala pouco nas cerimônias."
+    },
+    {
+      "id": "thiago",
+      "name": "Thiago",
+      "role": "SRE do time."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    },
+    {
+      "id": "renata",
+      "name": "Renata",
+      "role": "QA sênior do time."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-culpa",
+      "when": {
+        "any": [
+          {
+            "tagCountAtLeast": {
+              "tag": "culpa",
+              "count": 2
+            }
+          },
+          {
+            "lastChoiceTag": "culpa"
+          }
+        ]
+      },
+      "why": "O incidente ganhou o nome de uma pessoa mais de uma vez, ou na decisão final."
+    },
+    {
+      "ending": "fim-aprendizado",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 5
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 5
+            }
+          }
+        ]
+      },
+      "why": "Você protegeu as pessoas, assumiu a sua parte e transformou o incidente em melhoria do sistema."
+    },
+    {
+      "ending": "fim-conforto",
+      "when": "default",
+      "why": "O incidente não deixou um culpado, mas também não deixou mudanças no sistema."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Sexta-feira, 18h07",
+      "narrative": [
+        "O alerta dispara: a taxa de erro no checkout subiu para 30%. Clientes não estão conseguindo pagar.",
+        "Na sala de incidente, o Thiago encontra a causa em 4 minutos: um deploy do Caio, às 17h50, mudou a validação do cartão sem feature flag.",
+        "O Caio está na call, com a câmera ligada, pálido. No canal de incidentes, o Paulo escreve: \"Quem subiu isso?\""
+      ],
+      "prompt": "O que você responde ao Paulo?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "\"Foi o Caio. Já estamos revertendo.\"",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Verdade, e um nome desnecessário",
+            "body": "É um fato, mas o Paulo não precisava de um nome para ajudar a resolver. O Caio lê o canal na hora, com a call aberta. O resto do time também lê, e aprende que, num incidente, o primeiro passo é dizer quem foi."
+          },
+          "next": "n2",
+          "tags": [
+            "culpa"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "\"Foi uma mudança do nosso time na validação do cartão. O Thiago está revertendo, e eu estou com o Caio olhando os logs. Próximo update em 10 minutos.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "O time responde, e o foco é resolver",
+            "body": "O Paulo recebe tudo o que precisa: o que aconteceu, quem está cuidando e quando vem a próxima notícia. O Caio continua na call, ajudando a explicar o que a mudança fazia."
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-c",
+          "text": "Tirar o Caio da call (\"pode deixar, eu resolvo\"), fazer o rollback você mesmo e responder ao Paulo: \"Resolvido, foi um deploy\".",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Resolve rápido, e tira o Caio da história",
+            "body": "O checkout volta. Mas o Caio, que era quem mais sabia sobre a mudança, foi mandado embora, e vai passar o fim de semana imaginando o que vai acontecer com ele."
+          },
+          "next": "n2",
+          "tags": [
+            "heroi"
+          ]
+        },
+        {
+          "id": "n1-d",
+          "text": "Não responder ao Paulo. Primeiro resolver, depois explicar.",
+          "effects": {
+            "time": 0,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "O silêncio também é lido",
+            "body": "O incidente é resolvido em 15 minutos. Mas o Paulo ficou sem resposta, e escreveu de novo, mais irritado. Na segunda, ele chega ao postmortem com a própria versão do que aconteceu."
+          },
+          "next": "n2"
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "Segunda-feira, 10h, postmortem",
+      "narrative": [
+        "O incidente durou 22 minutos. Algumas centenas de pagamentos falharam e foram reprocessados.",
+        "Você vai conduzir o postmortem. Estão na call: o Caio, o Thiago, o Bruno, a Renata e, para a sua surpresa, o Paulo."
+      ],
+      "prompt": "Como você abre a reunião?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "\"Caio, pode começar explicando o que aconteceu?\"",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Um réu, não um especialista",
+            "body": "O Caio conta, em voz baixa, e pede desculpas três vezes. O resto do time fica em silêncio. O postmortem vira o julgamento de uma pessoa, e os fatores do sistema quase não aparecem."
+          },
+          "next": "n3",
+          "tags": [
+            "culpa"
+          ]
+        },
+        {
+          "id": "n2-b",
+          "text": "\"Este é um postmortem sem culpa. Vamos montar a linha do tempo primeiro. E começo com uma parte minha: o checklist de deploy que eu revisei mês passado não exige feature flag no checkout. Isso é um fator.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 2,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "O líder erra primeiro",
+            "body": "O Paulo levanta a sobrancelha, mas não interrompe. O Caio relaxa um pouco. O Thiago completa: \"E o alerta demorou 12 minutos para disparar.\" A conversa vira sobre o sistema."
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2-c",
+          "text": "\"Não vou fazer um postmortem longo. Já sabemos o que foi: deploy sem flag. Vamos só combinar de não repetir.\"",
+          "effects": {
+            "time": -1,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Rápido, e raso",
+            "body": "Ninguém se sente julgado. Mas também ninguém analisa por que o pipeline deixou passar, nem por que o alerta demorou. Daqui a dois meses, um deploy diferente vai pelo mesmo caminho."
+          },
+          "next": "n3",
+          "tags": [
+            "raso"
+          ]
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Depois do postmortem",
+      "narrative": [
+        "O Paulo te chama no privado: \"Entendi a parte do processo. Mas eu preciso responder para a diretoria. Quero que o responsável faça um treinamento de deploy e que fique registrado.\""
+      ],
+      "prompt": "O que você responde?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "\"Tudo bem, eu peço para o Caio fazer o treinamento.\"",
+          "effects": {
+            "time": -2,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Você cedeu na parte que mais importava",
+            "body": "O registro vai para a ficha do Caio. O time vê, e aprende que \"sem culpa\" vale até alguém de cima pedir um nome."
+          },
+          "next": null,
+          "tags": [
+            "culpa"
+          ]
+        },
+        {
+          "id": "n3-b",
+          "text": "\"Entendo, você precisa de uma resposta para a diretoria. Proponho levar as três ações sistêmicas, com dono e prazo, e eu assino como responsável pelo incidente, porque o processo é meu. Um treinamento para uma pessoa não teria evitado isso: o pipeline teria deixado outra pessoa passar.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 2,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Proteger o time e assumir a responsabilidade",
+            "body": "Você deu ao Paulo o que ele precisa (uma resposta clara, com ações) sem entregar uma pessoa. Ele pensa um pouco e responde: \"Ok. Me manda até amanhã.\""
+          },
+          "next": null
+        },
+        {
+          "id": "n3-c",
+          "text": "\"Não vai ter responsável. Foi um problema de processo e pronto.\"",
+          "effects": {
+            "time": 0,
+            "resultado": -1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Sem culpa virou sem resposta",
+            "body": "Você protegeu o Caio, mas não deu ao Paulo nada para levar adiante. Para ele, \"sem culpa\" soou como \"sem responsabilidade\". Na próxima, ele vai conduzir o postmortem pessoalmente."
+          },
+          "next": null,
+          "tags": [
+            "raso"
+          ]
+        }
+      ]
+    },
+    "fim-aprendizado": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: o time que aprende",
+      "when": "Dois meses depois",
+      "narrative": [
+        "O pipeline do checkout exige feature flag, o alerta dispara em 2 minutos e há uma janela de deploy para serviços críticos.",
+        "No mês seguinte, a Letícia avisa no canal, às 17h: \"Acho que eu quebrei uma coisa em homologação, alguém me ajuda?\". Em 10 minutos, três pessoas estão ajudando."
+      ],
+      "lesson": "Você tratou o incidente como um problema do sistema, assumiu a sua parte primeiro e protegeu quem errou sem deixar de responder à liderança.",
+      "takeaways": [
+        "Num incidente, o que importa é o que aconteceu, quem está resolvendo e quando vem a próxima notícia. Nomes não ajudam.",
+        "Quando o líder admite um erro primeiro, o time admite os dele.",
+        "Sem culpa não é sem responsabilidade: a responsabilidade é de mudar o sistema."
+      ],
+      "relatedLessons": [
+        "m6-l2",
+        "m6-l3",
+        "m6-l4"
+      ]
+    },
+    "fim-culpa": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a cultura do culpado",
+      "when": "Dois meses depois",
+      "narrative": [
+        "O Caio não faz mais deploy sozinho. Na verdade, ninguém faz: todo deploy espera a aprovação de duas pessoas, e o ciclo de entrega dobrou.",
+        "No incidente seguinte, a pessoa que subiu a mudança leva 40 minutos para admitir. O time perdeu esse tempo procurando a causa."
+      ],
+      "lesson": "Em algum momento, o incidente ganhou um nome de pessoa. O time aprendeu a lição errada: errar é perigoso, então é melhor esconder.",
+      "takeaways": [
+        "Quem é punido por errar aprende a esconder, e não a errar menos.",
+        "Um nome no canal do incidente custa mais do que parece.",
+        "Ações sobre pessoas (\"mais cuidado\", \"treinamento\") raramente mudam o sistema."
+      ],
+      "relatedLessons": [
+        "m6-l1",
+        "m6-l4"
+      ]
+    },
+    "fim-conforto": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: a zona de conforto",
+      "when": "Dois meses depois",
+      "narrative": [
+        "Ninguém foi culpado. Mas também nada mudou: o pipeline continua sem checagem de flag, e o alerta continua lento.",
+        "Um incidente parecido acontece, num serviço diferente. O Paulo agora pede para aprovar pessoalmente os deploys do time."
+      ],
+      "lesson": "Você evitou a culpa, mas não transformou o incidente em melhoria. Segurança sem exigência vira conforto, e a liderança acima de você preenche o vazio com controle.",
+      "takeaways": [
+        "Segurança psicológica e padrão alto andam juntos.",
+        "Um postmortem raso protege as pessoas hoje e expõe o time amanhã.",
+        "Para a liderança, ações concretas com dono e prazo valem mais do que um nome."
+      ],
+      "relatedLessons": [
+        "m6-l1",
+        "m6-l4",
+        "m6-l5"
+      ]
+    }
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "moduloId": "m6",
+  "licoes": [
+    {
+      "id": "m6-l1",
+      "numero": "6.1",
+      "titulo": "O que é, e o que não é",
+      "ideia": "Segurança psicológica não é conforto. É poder correr riscos interpessoais sem ser punido.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "Planning de segunda. Você apresenta a estimativa da integração com o novo gateway: duas sprints.\n\n\"Alguma dúvida? Alguém vê algum risco?\"\n\nSilêncio. Todo mundo concorda com a cabeça.\n\nTrês semanas depois, a integração está atrasada. Na retro, o Bruno comenta: \"Desde o começo eu achei que era pouco tempo.\" A Letícia completa: \"Eu também.\"",
+          "pergunta": "Por que eles não falaram na planning?",
+          "opcoes": [
+            "Não tinham certeza e não queriam parecer pessimistas.",
+            "Já falaram antes em outras plannings, e nada mudou.",
+            "Acharam que discordar do líder em público ia pegar mal.",
+            "Não acharam que era responsabilidade deles."
+          ],
+          "devolutiva": "Qualquer uma pode ser verdade, e todas apontam para a mesma coisa: no seu time, o custo de falar parecia maior do que o custo de ficar quieto.\n\nNinguém escondeu o risco por má-fé. Foi uma conta silenciosa que cada pessoa fez. Este módulo é sobre mudar essa conta."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O que o Google descobriu",
+          "corpo": "Entre 2012 e 2015, o Google estudou 180 times no **Projeto Aristóteles** para entender o que fazia alguns times serem mais eficazes que outros.\n\nNão foi a senioridade, nem o QI médio, nem a mistura de perfis. O fator que mais pesou foi a **segurança psicológica**: a crença compartilhada de que o time é um lugar seguro para correr riscos interpessoais.\n\nO conceito é de **Amy Edmondson**, professora de Harvard. Ela começou a estudar isso por acaso: descobriu que as melhores equipes de hospital **reportavam mais erros**. Não porque erravam mais, mas porque se sentiam seguras para falar."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Segurança não é baixar o padrão",
+          "corpo": "Edmondson cruza dois eixos: **segurança psicológica** e **padrão de exigência**.\n\n- **Baixa segurança, baixo padrão:** apatia. Ninguém se importa.\n- **Alta segurança, baixo padrão:** zona de conforto. Todo mundo é gentil, nada melhora.\n- **Baixa segurança, alto padrão:** ansiedade. Todo mundo se esforça e esconde os erros.\n- **Alta segurança, alto padrão:** zona de aprendizado. É onde os melhores times estão.\n\nO objetivo não é um time onde ninguém é cobrado. É um time onde a cobrança é alta **e** dizer \"eu errei\" ou \"não sei\" não custa caro."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Em que zona está esse time?",
+          "instrucao": "Classifique cada time pela descrição.",
+          "categorias": [
+            "Apatia",
+            "Zona de conforto",
+            "Ansiedade",
+            "Zona de aprendizado"
+          ],
+          "itens": [
+            {
+              "id": "gentil",
+              "texto": "Todo mundo se dá bem, as retros são leves, e o mesmo bug de timezone voltou três vezes este ano.",
+              "correta": 1,
+              "porque": "Segurança alta, padrão baixo. O clima é bom, mas ninguém cobra a melhoria."
+            },
+            {
+              "id": "medo",
+              "texto": "As entregas saem no prazo, mas os bugs só aparecem em produção, porque ninguém admite que testou pouco.",
+              "correta": 2,
+              "porque": "Padrão alto, segurança baixa. As pessoas se esforçam e escondem o que não deu certo."
+            },
+            {
+              "id": "aprendizado",
+              "texto": "Num postmortem, a dev que causou o incidente conduz a análise e propõe três mudanças no processo.",
+              "correta": 3,
+              "porque": "Ela falou abertamente do erro e o time transformou isso em melhoria. Os dois eixos altos."
+            },
+            {
+              "id": "apatia",
+              "texto": "As retros foram canceladas porque \"nada muda mesmo\", e a câmera fica desligada em todas as reuniões.",
+              "correta": 0,
+              "porque": "Nem segurança, nem exigência. O time desistiu."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Na próxima reunião em que você pedir opinião, repare quanto tempo leva para alguém falar, e quem fala. É o seu primeiro termômetro."
+        }
+      ]
+    },
+    {
+      "id": "m6-l2",
+      "numero": "6.2",
+      "titulo": "O que constrói e o que destrói",
+      "ideia": "A segurança do time se forma em pequenos momentos, quase todos protagonizados pelo líder.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "As sete perguntas de Edmondson",
+          "corpo": "Amy Edmondson mede a segurança psicológica de um time com sete afirmações. Cada pessoa responde de \"discordo totalmente\" a \"concordo totalmente\". Adaptadas:\n\n1. Se eu cometer um erro neste time, isso costuma ser usado contra mim. *(invertida)*\n2. Aqui, as pessoas conseguem trazer problemas e questões difíceis.\n3. Às vezes, pessoas deste time são rejeitadas por serem diferentes. *(invertida)*\n4. É seguro correr riscos neste time.\n5. É difícil pedir ajuda a outras pessoas deste time. *(invertida)*\n6. Ninguém aqui agiria de propósito para prejudicar o meu trabalho.\n7. As minhas habilidades e talentos são valorizados e usados aqui.\n\nAplicada de forma anônima, ela vira um termômetro do time. Está no Kit do líder."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Pequenos momentos, grandes efeitos",
+          "corpo": "A segurança não se constrói com um discurso (\"aqui todo mundo pode falar\"). Ela se constrói, ou se destrói, em reações pequenas:\n\n- O que você faz quando alguém dá uma má notícia.\n- O que você faz quando alguém faz uma pergunta \"boba\".\n- O que você faz quando alguém discorda de você em público.\n- O que você faz quando **você** erra.\n\nO time observa essas reações e calcula, em silêncio, quanto custa falar. Uma reação ruim pesa mais do que dez boas."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Constrói ou destrói?",
+          "instrucao": "Classifique cada reação de um líder.",
+          "categorias": [
+            "Constrói segurança",
+            "Destrói segurança"
+          ],
+          "itens": [
+            {
+              "id": "obrigado",
+              "texto": "Quando o Caio avisa que um deploy vai atrasar: \"Obrigado por avisar cedo. O que você precisa?\"",
+              "correta": 0,
+              "porque": "Agradece a má notícia. O time aprende que avisar cedo é valorizado."
+            },
+            {
+              "id": "suspiro",
+              "texto": "Um suspiro audível quando alguém faz uma pergunta que já foi respondida no canal.",
+              "correta": 1,
+              "porque": "Nenhuma palavra, e a mensagem é clara: perguntar custa caro."
+            },
+            {
+              "id": "nao-sei",
+              "texto": "\"Não sei a resposta. Alguém aqui sabe, ou vamos descobrir juntos?\"",
+              "correta": 0,
+              "porque": "O líder mostra que não saber é normal."
+            },
+            {
+              "id": "quem",
+              "texto": "No canal do incidente: \"Quem fez esse deploy?\"",
+              "correta": 1,
+              "porque": "A pergunta procura um culpado, não um caminho. Na próxima vez, as pessoas vão demorar mais para dizer o que fizeram."
+            },
+            {
+              "id": "discordou",
+              "texto": "Depois que o Bruno discordou da arquitetura na reunião: \"Boa provocação. Bruno, me ajuda a ver o que eu não estou vendo?\"",
+              "correta": 0,
+              "porque": "Transforma a discordância em contribuição, na frente de todos."
+            },
+            {
+              "id": "piada",
+              "texto": "Uma piada sobre \"o famoso bug da Letícia\" na retro, meses depois.",
+              "correta": 1,
+              "porque": "Parece leve, mas mostra que erros ficam colados nas pessoas."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escolha uma das reações que constroem e use nesta semana, de propósito. A mais poderosa costuma ser agradecer uma má notícia."
+        }
+      ]
+    },
+    {
+      "id": "m6-l3",
+      "numero": "6.3",
+      "titulo": "O líder erra primeiro",
+      "ideia": "Se você nunca admite um erro, o time aprende que errar não é permitido.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Três movimentos do líder",
+          "corpo": "Edmondson descreve três coisas que o líder faz para criar segurança:\n\n1. **Enquadrar o trabalho como aprendizado.** \"Nunca fizemos uma integração com esse gateway. Vamos errar no caminho, e eu quero saber dos erros cedo.\"\n2. **Reconhecer a própria falibilidade.** \"Posso estar errado. O que eu não estou vendo?\"\n3. **Fazer perguntas de verdade.** Perguntas abertas, para as quais você não sabe a resposta.\n\nO segundo é o mais difícil para quem acabou de virar líder. Parece que admitir um erro diminui a sua autoridade. Na prática, acontece o contrário."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A estimativa errada",
+          "versoes": [
+            {
+              "rotulo": "Versão A: o erro dos outros",
+              "tom": "ruim",
+              "texto": "Na retro, sobre a integração atrasada: \"A estimativa foi otimista. Da próxima vez, quero que vocês levantem os riscos na planning.\"",
+              "consequencia": "Tecnicamente justo. Mas quem fez a estimativa foi você, e quem pediu para levantar riscos e ouviu silêncio também. O time escuta: \"o erro é de vocês\"."
+            },
+            {
+              "rotulo": "Versão B: o líder erra primeiro",
+              "tom": "bom",
+              "texto": "\"Eu errei na estimativa, e errei de novo quando perguntei se havia riscos e aceitei o silêncio como um sim. Daqui para frente, vou pedir que cada um escreva um risco num post-it antes de eu falar a minha estimativa. O que mais eu poderia fazer diferente?\"",
+              "consequencia": "O Bruno responde: \"Eu também podia ter falado.\" A Letícia sugere uma estimativa em três cenários. A retro vira sobre o processo, e não sobre culpa."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Um erro que você pode contar",
+          "instrucao": "Pense num erro seu, recente e real, que afetou o time. Não precisa ser grande.",
+          "campos": [
+            {
+              "id": "erro",
+              "rotulo": "O erro",
+              "exemplo": "Prometi para a Fernanda uma data sem consultar o time."
+            },
+            {
+              "id": "impacto",
+              "rotulo": "O impacto no time",
+              "exemplo": "Duas pessoas trabalharam até tarde na última semana para cumprir."
+            },
+            {
+              "id": "frase",
+              "rotulo": "Como você diria isso ao time, em duas frases",
+              "exemplo": "\"Na entrega do fiscal, eu prometi a data sem perguntar a vocês, e isso custou noites de algumas pessoas. Da próxima vez, nenhuma data sai sem a gente olhar junto.\""
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Conte esse erro ao time nesta semana, na retro ou na daily. Curto, sem drama, com o que vai mudar."
+        }
+      ]
+    },
+    {
+      "id": "m6-l4",
+      "numero": "6.4",
+      "titulo": "Postmortem sem culpa",
+      "ideia": "Pergunte como o sistema permitiu o erro, e não quem errou.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Por que sem culpa",
+          "corpo": "John Allspaw, quando era CTO da Etsy, popularizou o **postmortem sem culpa** (*blameless*). A ideia, também central no livro de SRE do Google:\n\n- Pessoas quase sempre agem de forma razoável com a informação que têm no momento.\n- Se alguém conseguiu derrubar o checkout com um deploy, o problema é que o sistema permitiu.\n- Se a pessoa for punida, da próxima vez ela vai esconder o que fez, e o time perde a informação mais valiosa para não repetir.\n\nSem culpa não quer dizer sem responsabilidade. Quer dizer que a responsabilidade é de melhorar o sistema, e não de encontrar um culpado."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Como conduzir",
+          "corpo": "1. **Linha do tempo primeiro.** O que aconteceu, minuto a minuto, antes de qualquer análise.\n2. **Perguntas de \"como\" e \"o quê\".** \"O que você estava vendo naquele momento?\" \"Como essa mudança chegou em produção sem passar pelo teste de carga?\"\n3. **Procure fatores contribuintes**, no plural. Raramente há uma causa raiz única.\n4. **Ações sistêmicas.** \"Adicionar checagem no pipeline\" é melhor que \"ter mais cuidado\".\n5. **Quem errou pode, e deve, participar.** Muitas vezes é quem mais sabe sobre o que aconteceu.\n\nE o líder abre a reunião dizendo, em voz alta, que ela é sem culpa."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Aprendizado ou culpa?",
+          "instrucao": "Classifique cada pergunta feita num postmortem.",
+          "categorias": [
+            "Busca aprendizado",
+            "Busca culpado"
+          ],
+          "itens": [
+            {
+              "id": "quem",
+              "texto": "\"Quem aprovou esse PR?\"",
+              "correta": 1,
+              "porque": "Leva a conversa a uma pessoa. Melhor: \"O que o review deixou de pegar, e por quê?\""
+            },
+            {
+              "id": "via",
+              "texto": "\"O que você estava vendo no dashboard quando decidiu continuar o deploy?\"",
+              "correta": 0,
+              "porque": "Entende a decisão pelo contexto que a pessoa tinha, e mostra lacunas na informação disponível."
+            },
+            {
+              "id": "cuidado",
+              "texto": "\"Como a gente garante que todo mundo vai ter mais cuidado?\"",
+              "correta": 1,
+              "porque": "\"Mais cuidado\" põe a solução nas pessoas. Não muda nada no sistema."
+            },
+            {
+              "id": "pipeline",
+              "texto": "\"O que no pipeline permitiu que isso chegasse em produção?\"",
+              "correta": 0,
+              "porque": "Pergunta sistêmica. A resposta vira ação concreta."
+            },
+            {
+              "id": "sabia",
+              "texto": "\"Você não sabia que sexta à tarde não se faz deploy?\"",
+              "correta": 1,
+              "porque": "Indutora e com julgamento. Se a regra existia, a pergunta útil é por que ela não foi aplicada."
+            }
+          ]
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva o trecho do postmortem",
+          "contexto": "Este é o resumo de um postmortem que circulou no canal da engenharia.",
+          "original": "\"Causa raiz: o dev júnior Caio subiu uma mudança sem feature flag na sexta às 17h50, sem avisar ninguém. Ação: o Caio vai refazer o treinamento de deploy.\"",
+          "instrucao": "Reescreva o resumo no formato sem culpa.",
+          "referencia": "\"Fatores contribuintes: (1) a mudança no checkout pôde ir para produção sem feature flag, porque o pipeline não exige; (2) não temos regra de horário de deploy para serviços críticos; (3) o alerta de erro no checkout levou 12 minutos para disparar. Ações: checagem de flag obrigatória no pipeline do checkout (Bruno, até dia 20); janela de deploy para serviços críticos (time, na próxima retro); limiar do alerta para 2 minutos (Thiago, esta semana).\"",
+          "checklist": [
+            "Tirou o nome de quem fez o deploy?",
+            "Traz mais de um fator contribuinte?",
+            "As ações mudam o sistema, e não as pessoas?",
+            "Cada ação tem dono e prazo?"
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "No próximo incidente, por menor que seja, conduza uma conversa de 30 minutos com a linha do tempo e só perguntas de \"como\" e \"o quê\"."
+        }
+      ]
+    },
+    {
+      "id": "m6-l5",
+      "numero": "6.5",
+      "titulo": "Times têm fases",
+      "ideia": "Conflito num time novo não é sinal de fracasso. Pode ser a fase.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Os estágios de Tuckman",
+          "corpo": "Bruce Tuckman descreveu, em 1965, quatro fases pelas quais um time costuma passar:\n\n- **Formação:** todos educados, cautelosos, dependentes do líder. *Você:* deixe claros objetivo, papéis e combinados.\n- **Conflito:** as diferenças aparecem. Discussões sobre como fazer, quem decide. *Você:* não abafe; ajude a discordar bem.\n- **Normatização:** o time cria os próprios acordos. *Você:* dê espaço e apoie os combinados.\n- **Desempenho:** o time funciona com autonomia. *Você:* saia do caminho, desafie e proteja.\n\nToda mudança relevante (alguém entra, alguém sai, uma reorganização) pode levar o time de volta a uma fase anterior."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "A base de tudo: confiança",
+          "corpo": "Patrick Lencioni, em *Os 5 desafios das equipes*, descreve cinco disfunções em pirâmide:\n\n1. **Ausência de confiança** (a base): ninguém admite fraqueza.\n2. **Medo de conflito:** sem confiança, ninguém discorda de verdade.\n3. **Falta de comprometimento:** sem debate, as decisões não são de ninguém.\n4. **Evitar responsabilização:** sem compromisso, ninguém cobra ninguém.\n5. **Desatenção aos resultados:** cada um cuida do seu.\n\nRepare que a base é o mesmo tema deste módulo. Um time que não discute não está em paz: provavelmente está no andar 1 ou 2."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Em que fase está o time?",
+          "instrucao": "Classifique cada situação.",
+          "categorias": [
+            "Formação",
+            "Conflito",
+            "Normatização",
+            "Desempenho"
+          ],
+          "itens": [
+            {
+              "id": "novo",
+              "texto": "Três semanas depois de juntar Pagamentos e Antifraude, todo mundo concorda com tudo nas reuniões e espera o líder decidir.",
+              "correta": 0,
+              "porque": "Cautela e dependência do líder. É hora de deixar claros objetivo, papéis e combinados."
+            },
+            {
+              "id": "review",
+              "texto": "Duas pessoas discutem em todo code review sobre o padrão de tratamento de erros.",
+              "correta": 1,
+              "porque": "As diferenças apareceram. O papel do líder é ajudar o time a chegar num acordo, não abafar."
+            },
+            {
+              "id": "canvas",
+              "texto": "O time escreveu, sozinho, um documento com acordos de review e de on-call.",
+              "correta": 2,
+              "porque": "O time está criando as próprias normas. Apoie e não reescreva."
+            },
+            {
+              "id": "ferias",
+              "texto": "Você ficou duas semanas de férias, o time entregou a release e ainda resolveu um incidente sem chamar você.",
+              "correta": 3,
+              "porque": "Autonomia de verdade. Seu papel agora é desafiar e proteger o time."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Em que fase está o seu time hoje? Anote no diário e escolha uma atitude da lista desta lição para as próximas duas semanas."
+        }
+      ]
+    },
+    {
+      "id": "m6-simulado",
+      "numero": "Simulado",
+      "titulo": "O incidente das 18h de sexta",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m6-cenario-incidente-sexta"
+        }
+      ]
+    },
+    {
+      "id": "m6-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m6-q1",
+              "enunciado": "O que o Projeto Aristóteles, do Google, encontrou como fator mais importante para a eficácia de um time?",
+              "alternativas": [
+                {
+                  "texto": "A senioridade média das pessoas.",
+                  "correta": false,
+                  "explicacao": "Foi uma das hipóteses iniciais, e não se confirmou como fator principal."
+                },
+                {
+                  "texto": "A segurança psicológica.",
+                  "correta": true,
+                  "explicacao": "Entre os fatores estudados, foi o que mais pesou. Sem ela, os outros (clareza, confiabilidade, propósito) rendem menos."
+                },
+                {
+                  "texto": "Ter pessoas com perfis parecidos.",
+                  "correta": false,
+                  "explicacao": "A composição do time pesou menos do que a forma como ele interage."
+                },
+                {
+                  "texto": "Reuniões curtas.",
+                  "correta": false,
+                  "explicacao": "Não foi um dos fatores identificados."
+                }
+              ]
+            },
+            {
+              "id": "m6-q2",
+              "enunciado": "Um time tem um clima ótimo, retros leves e os mesmos bugs voltando há meses. Na matriz de Edmondson, ele está em:",
+              "alternativas": [
+                {
+                  "texto": "Zona de aprendizado.",
+                  "correta": false,
+                  "explicacao": "Faltaria o padrão alto. Os bugs que voltam mostram que ninguém cobra melhoria."
+                },
+                {
+                  "texto": "Zona de conforto.",
+                  "correta": true,
+                  "explicacao": "Segurança alta, exigência baixa. O próximo passo não é piorar o clima: é subir o padrão."
+                },
+                {
+                  "texto": "Ansiedade.",
+                  "correta": false,
+                  "explicacao": "Na ansiedade, o clima não seria ótimo."
+                },
+                {
+                  "texto": "Apatia.",
+                  "correta": false,
+                  "explicacao": "Na apatia, nem o clima seria bom."
+                }
+              ]
+            },
+            {
+              "id": "m6-q3",
+              "enunciado": "Qual destas atitudes do líder mais constrói segurança psicológica?",
+              "alternativas": [
+                {
+                  "texto": "Dizer na reunião de kickoff: \"aqui todo mundo pode falar o que pensa\".",
+                  "correta": false,
+                  "explicacao": "Ajuda pouco. O time acredita no que você faz, e não no que você diz."
+                },
+                {
+                  "texto": "Agradecer quando alguém traz uma má notícia cedo.",
+                  "correta": true,
+                  "explicacao": "Muda a conta silenciosa que cada pessoa faz sobre o custo de falar."
+                },
+                {
+                  "texto": "Evitar críticas para não magoar ninguém.",
+                  "correta": false,
+                  "explicacao": "Isso leva à zona de conforto, não à segurança com padrão alto."
+                },
+                {
+                  "texto": "Fazer todas as reuniões com câmera ligada.",
+                  "correta": false,
+                  "explicacao": "Não tem relação direta, e pode até gerar desconforto."
+                }
+              ]
+            },
+            {
+              "id": "m6-q4",
+              "enunciado": "Num postmortem, qual pergunta é a mais útil?",
+              "alternativas": [
+                {
+                  "texto": "\"Quem aprovou esse PR?\"",
+                  "correta": false,
+                  "explicacao": "Procura uma pessoa, e não um caminho."
+                },
+                {
+                  "texto": "\"Como a gente garante que todo mundo vai ter mais cuidado?\"",
+                  "correta": false,
+                  "explicacao": "\"Mais cuidado\" não muda nada no sistema."
+                },
+                {
+                  "texto": "\"O que no processo permitiu que isso chegasse em produção?\"",
+                  "correta": true,
+                  "explicacao": "Pergunta sistêmica, que leva a ações concretas e não expõe ninguém."
+                },
+                {
+                  "texto": "\"Por que ninguém percebeu antes?\"",
+                  "correta": false,
+                  "explicacao": "O \"por que ninguém\" já carrega um julgamento."
+                }
+              ]
+            },
+            {
+              "id": "m6-q5",
+              "enunciado": "Um time novo, formado há três semanas, concorda com tudo e espera o líder decidir. Segundo Tuckman, o que o líder deve fazer?",
+              "alternativas": [
+                {
+                  "texto": "Delegar tudo, para forçar a autonomia.",
+                  "correta": false,
+                  "explicacao": "Num time em formação, delegar tudo cedo demais gera insegurança."
+                },
+                {
+                  "texto": "Deixar claros objetivo, papéis e combinados.",
+                  "correta": true,
+                  "explicacao": "É a necessidade da fase de formação. O conflito, e depois a autonomia, vêm a seguir."
+                },
+                {
+                  "texto": "Provocar conflitos para acelerar as fases.",
+                  "correta": false,
+                  "explicacao": "O conflito vem naturalmente. Provocar artificialmente costuma machucar."
+                },
+                {
+                  "texto": "Nada, o time vai se ajustar sozinho.",
+                  "correta": false,
+                  "explicacao": "Times se ajustam melhor com o líder presente nessa fase."
+                }
+              ]
+            },
+            {
+              "id": "m6-q6",
+              "enunciado": "Para Lencioni, qual é a disfunção que está na base de todas as outras?",
+              "alternativas": [
+                {
+                  "texto": "Medo de conflito.",
+                  "correta": false,
+                  "explicacao": "É a segunda. Ela vem da ausência de confiança."
+                },
+                {
+                  "texto": "Ausência de confiança.",
+                  "correta": true,
+                  "explicacao": "Sem confiança, ninguém admite fraqueza, e as outras disfunções vêm em cascata."
+                },
+                {
+                  "texto": "Desatenção aos resultados.",
+                  "correta": false,
+                  "explicacao": "É o topo da pirâmide, a consequência final."
+                },
+                {
+                  "texto": "Falta de comprometimento.",
+                  "correta": false,
+                  "explicacao": "É a terceira, e vem da falta de debate real."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m6-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 6",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Qual foi a última má notícia que alguém trouxe para você? Como foi a sua reação, de verdade?",
+            "Que erro seu o time não sabe? O que você teme que aconteça se souber?",
+            "Em que zona da matriz de Edmondson o seu time está hoje? O que te faz pensar isso?",
+            "Lembre de um time em que você se sentia seguro para errar. O que o líder fazia?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m6-missao",
+      "numero": "Missão",
+      "titulo": "O termômetro do time",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "O termômetro do time",
+          "contexto": "Meça a segurança psicológica do seu time e faça um primeiro movimento a partir do resultado.",
+          "passos": [
+            "Monte um formulário anônimo com as 7 perguntas de Edmondson (estão no Kit do líder).",
+            "Explique ao time por que você quer medir, e que o resultado vai ser compartilhado.",
+            "Compartilhe o resultado com o time, inclusive o que não foi bom.",
+            "Conte um erro seu ao time (o da Lição 6.3, ou outro).",
+            "Escolham juntos uma ação para as próximas 4 semanas."
+          ],
+          "pergunta": "Em até 3 linhas: o que o resultado mostrou, como o time reagiu e qual ação vocês escolheram.",
+          "conquista": {
+            "titulo": "Primeiro termômetro do time",
+            "mensagem": "Medir é admitir que você não sabe tudo sobre o seu time. Esse já é um sinal de segurança."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Amy Edmondson, *A organização sem medo* (2018) e \"Psychological Safety and Learning Behavior in Work Teams\", *Administrative Science Quarterly* (1999).",
+    "Google re:Work, \"Guide: Understand team effectiveness\" (Projeto Aristóteles), rework.withgoogle.com.",
+    "John Allspaw, \"Blameless PostMortems and a Just Culture\" (2012), blog de engenharia da Etsy.",
+    "Betsy Beyer et al., *Site Reliability Engineering* (2016), cap. 15, \"Postmortem Culture: Learning from Failure\".",
+    "Bruce Tuckman, \"Developmental sequence in small groups\", *Psychological Bulletin* (1965).",
+    "Patrick Lencioni, *Os 5 desafios das equipes* (2002).",
+    "Sidney Dekker, *The Field Guide to Understanding 'Human Error'* (2006). Por que \"erro humano\" é o começo da análise, e não o fim."
+  ]
+}

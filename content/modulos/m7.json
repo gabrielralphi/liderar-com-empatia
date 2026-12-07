@@ -1,0 +1,590 @@
+{
+  "moduloId": "m7",
+  "licoes": [
+    {
+      "id": "m7-l1",
+      "numero": "7.1",
+      "titulo": "Delegar não é largar",
+      "ideia": "Delegar bem é passar a decisão junto com o contexto, e continuar responsável pelo resultado.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "Há duas semanas, você passou para a Letícia o projeto de observabilidade do time. Disse: \"É seu. Confio em você.\"\n\nHoje, você abre o documento dela pela primeira vez. Ela escolheu uma ferramenta paga, que o Paulo já tinha vetado no trimestre passado por custo. Ela não sabia. Já são duas semanas de trabalho.",
+          "pergunta": "O que deu errado?",
+          "opcoes": [
+            "A Letícia deveria ter perguntado antes.",
+            "Eu não passei o contexto que ela precisava.",
+            "Eu deveria ter acompanhado mais de perto.",
+            "Nada. Faz parte do aprendizado."
+          ],
+          "devolutiva": "\"É seu, confio em você\" parece autonomia, mas foi uma delegação sem contexto. Ela decidiu bem com a informação que tinha. A informação é que estava incompleta, e era você quem a tinha.\n\nDelegar não é só passar a tarefa. É passar o que você sabe sobre ela: o objetivo, os limites e o que já foi tentado."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Entre microgerenciar e abdicar",
+          "corpo": "Há dois jeitos de errar na delegação:\n\n- **Microgerenciar:** você passa a tarefa e continua decidindo cada detalhe. A pessoa vira executora e para de pensar.\n- **Abdicar:** você passa a tarefa e some. A pessoa fica sozinha, sem contexto e sem apoio. Quando algo dá errado, a culpa parece ser dela.\n\nO caminho do meio: a pessoa decide o **como**, você garante que ela tem o **porquê** e os **limites**, e vocês combinam **quando** vão se falar."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "A intenção do líder",
+          "corpo": "A ideia vem dos militares (*Commander's Intent*): as ordens mudam quando a situação muda, mas a intenção continua valendo. Ao delegar, deixe claro:\n\n1. **Propósito:** por que isso importa. \"Hoje a gente descobre incidentes pelos clientes.\"\n2. **Resultado esperado:** como é o sucesso. \"Saber de um erro no checkout em menos de 2 minutos.\"\n3. **Limites:** o que não pode. \"Sem ferramenta paga; o Paulo vetou por custo.\"\n4. **Acompanhamento:** quando vocês se falam. \"Me mostra a proposta na quinta, antes de começar a implementar.\"\n\nCom isso, a pessoa consegue decidir sozinha mesmo quando surgir algo que você não previu."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "Passando a observabilidade",
+          "versoes": [
+            {
+              "rotulo": "Versão A: \"É seu\"",
+              "tom": "ruim",
+              "texto": "\"Letícia, quero que você toque a observabilidade do time. É seu, confio em você.\"",
+              "consequencia": "Duas semanas de trabalho numa ferramenta vetada. A Letícia se sente exposta, e você se sente obrigado a intervir. Na próxima delegação, ela vai perguntar tudo antes."
+            },
+            {
+              "rotulo": "Versão B: com intenção",
+              "tom": "bom",
+              "texto": "\"Letícia, quero que você toque a observabilidade. Hoje a gente descobre incidentes pelos clientes, e o objetivo é saber de um erro no checkout em menos de 2 minutos. Uma restrição: nada de ferramenta paga, o Paulo vetou no trimestre passado. A escolha de como fazer é sua. Me mostra a proposta na quinta?\"",
+              "consequencia": "Ela escolhe uma solução com o Prometheus que vocês já têm. Na quinta, vocês ajustam um detalhe. Ela entrega em três semanas, e se sente dona do projeto."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Na próxima tarefa que você passar adiante, use os quatro itens da intenção: propósito, resultado, limites e acompanhamento."
+        }
+      ]
+    },
+    {
+      "id": "m7-l2",
+      "numero": "7.2",
+      "titulo": "Sete níveis de delegação",
+      "ideia": "Delegar não é tudo ou nada. Há sete jeitos de dividir uma decisão.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Os sete níveis",
+          "corpo": "Jurgen Appelo, no **Management 3.0**, descreve sete níveis de delegação para uma decisão:\n\n1. **Dizer:** eu decido e comunico.\n2. **Vender:** eu decido e explico por quê, para convencer.\n3. **Consultar:** eu ouço vocês, depois decido.\n4. **Concordar:** decidimos juntos, em consenso.\n5. **Aconselhar:** vocês decidem, depois de me ouvir.\n6. **Perguntar:** vocês decidem e depois me contam.\n7. **Delegar:** vocês decidem, e eu nem preciso saber.\n\nNenhum nível é melhor que os outros. O nível certo depende da decisão, do risco e da experiência do time."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Delegation Poker",
+          "corpo": "O **Delegation Poker** é um jogo para combinar esses níveis com o time:\n\n1. Escolha uma decisão real. \"Qual biblioteca de HTTP usar no novo serviço.\"\n2. Cada pessoa, incluindo você, escolhe em segredo um nível de 1 a 7.\n3. Todos mostram ao mesmo tempo.\n4. Quem escolheu os extremos explica por quê. O time conversa e chega a um nível.\n5. Anotem o resultado num quadro de delegação, visível para todos.\n\nO valor não está no número final. Está na conversa: muitas vezes o líder descobre que o time quer mais autonomia do que ele imaginava, ou menos."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Que nível para cada decisão?",
+          "instrucao": "Para um time maduro, como o de Pagamentos, que nível faz sentido para cada decisão?",
+          "categorias": [
+            "1-2: eu decido",
+            "3: consulto",
+            "4: juntos",
+            "5-6: vocês decidem",
+            "7: delegado"
+          ],
+          "itens": [
+            {
+              "id": "lib",
+              "texto": "Qual biblioteca de testes usar num serviço novo.",
+              "correta": 4,
+              "porque": "Baixo risco, reversível, e o time sabe mais do que você. Nem precisa te contar."
+            },
+            {
+              "id": "backlog",
+              "texto": "A ordem das tarefas da próxima sprint, dentro das prioridades da Fernanda.",
+              "correta": 3,
+              "porque": "O time conhece o trabalho melhor. Você pode aconselhar ou só ser informado."
+            },
+            {
+              "id": "contratacao",
+              "texto": "Contratar ou não um candidato para o time.",
+              "correta": 2,
+              "porque": "Afeta todo mundo por anos. Vale uma decisão em conjunto, com o time participando de verdade."
+            },
+            {
+              "id": "arquitetura",
+              "texto": "Trocar o banco de dados do serviço de pagamentos.",
+              "correta": 1,
+              "porque": "Alto impacto e risco. Ouça o time com atenção, mas a responsabilidade final, e muitas vezes a conversa com a liderança, são suas."
+            },
+            {
+              "id": "layoff",
+              "texto": "Comunicar uma redução de time decidida pela diretoria.",
+              "correta": 0,
+              "porque": "Não há o que decidir em conjunto. O seu trabalho é comunicar com clareza e cuidado (nível 2: explicar o porquê)."
+            },
+            {
+              "id": "horario",
+              "texto": "O horário da daily.",
+              "correta": 4,
+              "porque": "O time decide e você se adapta. Um ótimo primeiro passo para mostrar que a delegação é para valer."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Liste cinco decisões recorrentes do seu time e escreva, só para você, em que nível você acha que cada uma está hoje. Na missão, você vai comparar com o que o time acha."
+        }
+      ]
+    },
+    {
+      "id": "m7-l3",
+      "numero": "7.3",
+      "titulo": "Autonomia, maestria e propósito",
+      "ideia": "Para trabalho criativo, dinheiro e controle motivam menos do que parece.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O que move gente que pensa",
+          "corpo": "Daniel Pink, em *Motivação 3.0* (*Drive*), resume décadas de pesquisa sobre motivação, a partir do trabalho de Edward Deci e Richard Ryan:\n\n- Para tarefas mecânicas, recompensas externas (bônus, metas) funcionam.\n- Para tarefas que exigem criatividade e julgamento, como quase tudo em engenharia, elas ajudam pouco, e às vezes atrapalham.\n\nO que move essas pessoas são três coisas:\n\n- **Autonomia:** escolher como, quando e com quem.\n- **Maestria:** ficar melhor em algo que importa.\n- **Propósito:** saber para que serve o trabalho."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Na prática, para um líder técnico",
+          "corpo": "**Autonomia:** delegue o \"como\". Deixe o time escolher ferramentas, abordagem e ordem, dentro de limites claros.\n\n**Maestria:** dê trabalho um pouco acima da capacidade atual de cada pessoa, com apoio. Tarefas fáceis demais entediam; difíceis demais paralisam.\n\n**Propósito:** conecte o ticket ao cliente. \"Esse retry evita que um lojista seja cobrado duas vezes\" motiva mais do que \"implementar retry no webhook\".\n\nE lembre: salário e condições justas não motivam, mas a falta deles desmotiva. As três coisas só funcionam com o básico resolvido."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "O que está faltando?",
+          "instrucao": "Cada frase foi dita por alguém num 1:1. O que parece estar faltando?",
+          "categorias": [
+            "Autonomia",
+            "Maestria",
+            "Propósito"
+          ],
+          "itens": [
+            {
+              "id": "mesma",
+              "texto": "\"Faz seis meses que eu faço o mesmo tipo de tela de relatório.\"",
+              "correta": 1,
+              "porque": "Sem desafio novo, não há crescimento. Pense numa tarefa um pouco acima do que ela faz hoje."
+            },
+            {
+              "id": "porque",
+              "texto": "\"Não sei para que serve esse projeto de conciliação. Alguém usa?\"",
+              "correta": 2,
+              "porque": "Falta a ligação com o cliente. Às vezes, uma conversa com quem usa resolve."
+            },
+            {
+              "id": "aprovacao",
+              "texto": "\"Tudo o que eu faço precisa passar pela sua aprovação antes.\"",
+              "correta": 0,
+              "porque": "Falta espaço para decidir. Que decisões dela podem subir de nível?"
+            },
+            {
+              "id": "lib",
+              "texto": "\"Eu sugeri uma lib melhor, mas a resposta foi 'aqui a gente usa a de sempre'.\"",
+              "correta": 0,
+              "porque": "A escolha do como foi tirada dele, sem conversa."
+            },
+            {
+              "id": "aprender",
+              "texto": "\"Queria aprender Kubernetes, mas nunca tem tarefa disso para mim.\"",
+              "correta": 1,
+              "porque": "Vontade de crescer sem oportunidade. Dá para combinar uma tarefa com par?"
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Um motivador por pessoa",
+          "instrucao": "Para duas pessoas do time, qual dos três parece pesar mais, e o que você pode mudar?",
+          "campos": [
+            {
+              "id": "p1",
+              "rotulo": "Primeira pessoa (inicial), motivador e uma mudança possível",
+              "exemplo": "C.: maestria. Passar para ele a parte de filas da migração, com o Bruno como par."
+            },
+            {
+              "id": "p2",
+              "rotulo": "Segunda pessoa (inicial), motivador e uma mudança possível"
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "No próximo 1:1 com cada uma dessas pessoas, confira o seu palpite: \"O que te daria mais energia no trabalho nos próximos meses?\""
+        }
+      ]
+    },
+    {
+      "id": "m7-l4",
+      "numero": "7.4",
+      "titulo": "Discordar e se comprometer",
+      "ideia": "Depois de decidido, apoie como se a decisão fosse sua. Porque, para o time, ela é.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O resultado é seu",
+          "corpo": "Jocko Willink e Leif Babin, ex-oficiais da Marinha americana, chamam de **Extreme Ownership** a atitude de assumir tudo o que acontece com o seu time, incluindo o que deu errado por causa de outra pessoa.\n\nNão é se culpar por tudo. É parar de explicar o fracasso pelos outros (\"o time não levantou os riscos\", \"a Fernanda mudou o escopo\") e perguntar: **o que eu poderia ter feito diferente?**\n\nNa delegação, isso quer dizer: você passou a decisão, mas o resultado continua sendo seu. Se deu errado, a primeira pergunta é sobre o contexto e o apoio que você deu."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Disagree and commit",
+          "corpo": "A expressão vem da Intel e ficou famosa na Amazon. A ideia:\n\n1. **Antes da decisão:** discorde abertamente, com argumentos. É a sua obrigação.\n2. **Depois da decisão:** comprometa-se de verdade, mesmo tendo discordado. Sem \"eu avisei\", sem fazer pela metade.\n\nVale para você com o Paulo, e para o time com você.\n\nO que não é: comprometer-se com algo antiético, ilegal ou inseguro. Nesses casos, discordar continua sendo a obrigação depois da decisão também."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "Comunicando uma decisão de que você discordou",
+          "versoes": [
+            {
+              "rotulo": "Versão A: o mensageiro relutante",
+              "tom": "ruim",
+              "texto": "\"Pessoal, o Paulo decidiu que vamos congelar features por um mês para estabilizar a plataforma. Eu, particularmente, acho exagero, mas fazer o quê.\"",
+              "consequencia": "O time ouviu que nem o líder acredita no plano. O congelamento é cumprido pela metade, e alguém sempre lembra que \"nem o líder concordava\"."
+            },
+            {
+              "rotulo": "Versão B: discordar e se comprometer",
+              "tom": "bom",
+              "texto": "\"Vamos congelar features por um mês para estabilizar a plataforma. Eu levei ao Paulo a preocupação com o lançamento do Pix parcelado, e a decisão foi manter o congelamento: os três incidentes do mês estão custando mais do que o atraso. Estou dentro. Vamos escolher juntos onde atacar primeiro?\"",
+              "consequencia": "O time sabe que você discordou, e sabe que foi ouvido. E vê que, depois de decidido, você está dentro. Dá permissão ao time para fazer o mesmo."
+            }
+          ]
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "Na prática",
+          "questoes": [
+            {
+              "id": "m7-l4-q1",
+              "enunciado": "Você decidiu, depois de ouvir o time, usar Kafka no novo serviço. O Bruno defendeu RabbitMQ e perdeu. Uma semana depois, ele está implementando com pouca vontade e comenta: \"quando der problema, vocês vão lembrar\". O que fazer?",
+              "alternativas": [
+                {
+                  "texto": "Ignorar. Ele vai se acostumar.",
+                  "correta": false,
+                  "explicacao": "\"Vocês vão lembrar\" é um sinal de que ele não se comprometeu. Ignorar deixa isso crescer."
+                },
+                {
+                  "texto": "Conversar em particular: reconhecer o argumento dele, explicar o que pesou na decisão e pedir que ele se comprometa, ou traga um dado novo que mude a decisão.",
+                  "correta": true,
+                  "explicacao": "Disagree and commit funciona nos dois sentidos: ele pode reabrir com um fato novo, mas não fazer pela metade."
+                },
+                {
+                  "texto": "Passar a tarefa para outra pessoa.",
+                  "correta": false,
+                  "explicacao": "Resolve o sintoma e passa a mensagem de que discordar custa caro."
+                },
+                {
+                  "texto": "Rever a decisão para evitar o atrito.",
+                  "correta": false,
+                  "explicacao": "Sem um dado novo, mudar a decisão ensina ao time que quem resiste mais ganha."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Na próxima decisão de que você discordar, seja de cima ou do time, diga a sua discordância antes, e depois diga em voz alta: \"Estou dentro.\""
+        }
+      ]
+    },
+    {
+      "id": "m7-l5",
+      "numero": "7.5",
+      "titulo": "Delegar para desenvolver",
+      "ideia": "As melhores delegações são escolhidas pelo que a pessoa vai aprender, não só pelo que você quer tirar da sua mesa.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Delegar o que você gosta de fazer",
+          "corpo": "A tentação é delegar o que você não gosta: relatórios, reuniões chatas, tarefas repetitivas. Isso tira trabalho da sua mesa, mas raramente desenvolve alguém.\n\nAs delegações que mais desenvolvem costumam ser as que você **gosta** de fazer e faz bem: a decisão de arquitetura, a call com o cliente, o design de uma solução difícil.\n\nUma pergunta útil: **o que eu faço hoje que alguém do time faria por 70% da minha qualidade, e aprenderia muito fazendo?** Aqueles 30% de diferença são o custo do desenvolvimento. Costuma valer a pena."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Acompanhar sem pegar de volta",
+          "corpo": "- **Combine os checkpoints no início.** \"Me mostra o desenho antes de implementar, e a gente se fala de novo antes do deploy.\" Fora disso, não olhe.\n- **Pergunte em vez de corrigir.** \"O que acontece se a fila encher?\" ensina mais do que \"coloca um limite na fila\".\n- **Deixe errar o que é reversível.** Se o erro é barato e dá para consertar, ele vai ensinar mais do que o seu conselho.\n- **Intervenha no que é irreversível.** Dado de cliente, segurança, dinheiro. Aqui, intervir é responsabilidade, não microgerenciamento.\n\nE, quando a vontade de \"dar só uma olhadinha\" vier, lembre do Módulo 1: ela fala mais da sua ansiedade do que do trabalho da pessoa."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Seu mapa de delegação",
+          "instrucao": "Escolha uma coisa que você faz bem e gosta de fazer, e que poderia passar adiante.",
+          "campos": [
+            {
+              "id": "tarefa",
+              "rotulo": "A tarefa",
+              "exemplo": "Conduzir a call técnica mensal com o maior cliente."
+            },
+            {
+              "id": "quem",
+              "rotulo": "Para quem (inicial), e o que ela vai aprender",
+              "exemplo": "L.: falar com cliente, negociar escopo, explicar trade-offs para quem não é técnico."
+            },
+            {
+              "id": "nivel",
+              "rotulo": "Em que nível de delegação começa, e quando sobe",
+              "exemplo": "Nível 3 na primeira (eu conduzo, ela participa e opina), nível 5 na segunda, nível 6 na terceira."
+            },
+            {
+              "id": "checkpoints",
+              "rotulo": "Checkpoints combinados",
+              "exemplo": "Preparamos juntos a pauta na véspera. Conversa de 15 minutos depois de cada call."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Proponha essa delegação à pessoa nesta semana, com o plano de níveis. Pergunte se ela quer, e o que ela precisaria."
+        }
+      ]
+    },
+    {
+      "id": "m7-simulado",
+      "numero": "Simulado",
+      "titulo": "A migração da Letícia",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m7-cenario-migracao-leticia"
+        }
+      ]
+    },
+    {
+      "id": "m7-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m7-q1",
+              "enunciado": "Qual é a diferença entre delegar e abdicar?",
+              "alternativas": [
+                {
+                  "texto": "Delegar é para tarefas pequenas; abdicar, para tarefas grandes.",
+                  "correta": false,
+                  "explicacao": "O tamanho não define. O que define é o que você passa junto e se continua responsável."
+                },
+                {
+                  "texto": "Ao delegar, você passa contexto e limites e continua responsável pelo resultado; ao abdicar, você passa a tarefa e some.",
+                  "correta": true,
+                  "explicacao": "É o centro da lição. Abdicar parece confiança, mas deixa a pessoa sozinha."
+                },
+                {
+                  "texto": "Delegar é dar ordens; abdicar é dar autonomia.",
+                  "correta": false,
+                  "explicacao": "Delegar bem é dar autonomia sobre o como, com contexto."
+                },
+                {
+                  "texto": "Não há diferença na prática.",
+                  "correta": false,
+                  "explicacao": "Há, e a pessoa que recebe a tarefa sente a diferença rapidamente."
+                }
+              ]
+            },
+            {
+              "id": "m7-q2",
+              "enunciado": "No modelo de 7 níveis, o que é o nível 5 (Aconselhar)?",
+              "alternativas": [
+                {
+                  "texto": "O líder decide depois de ouvir o time.",
+                  "correta": false,
+                  "explicacao": "Esse é o nível 3, Consultar."
+                },
+                {
+                  "texto": "O time decide depois de ouvir o líder.",
+                  "correta": true,
+                  "explicacao": "O time é dono da decisão, mas ouve o líder antes. É um bom nível para decisões de médio risco num time maduro."
+                },
+                {
+                  "texto": "O time decide e o líder nem precisa saber.",
+                  "correta": false,
+                  "explicacao": "Esse é o nível 7, Delegar."
+                },
+                {
+                  "texto": "Decidem juntos, por consenso.",
+                  "correta": false,
+                  "explicacao": "Esse é o nível 4, Concordar."
+                }
+              ]
+            },
+            {
+              "id": "m7-q3",
+              "enunciado": "Para que serve o Delegation Poker?",
+              "alternativas": [
+                {
+                  "texto": "Para o líder descobrir quem é mais confiável.",
+                  "correta": false,
+                  "explicacao": "Não é uma avaliação de pessoas."
+                },
+                {
+                  "texto": "Para combinar com o time, de forma explícita, o nível de delegação de cada decisão.",
+                  "correta": true,
+                  "explicacao": "O valor está na conversa: líder e time descobrem expectativas diferentes e chegam a um acordo visível."
+                },
+                {
+                  "texto": "Para decidir por votação qualquer assunto.",
+                  "correta": false,
+                  "explicacao": "Não decide o assunto, só quem decide e como."
+                },
+                {
+                  "texto": "Para distribuir tarefas da sprint.",
+                  "correta": false,
+                  "explicacao": "É sobre decisões, não sobre tarefas."
+                }
+              ]
+            },
+            {
+              "id": "m7-q4",
+              "enunciado": "Segundo Daniel Pink, o que mais motiva pessoas em trabalho criativo, com o básico resolvido?",
+              "alternativas": [
+                {
+                  "texto": "Bônus por desempenho.",
+                  "correta": false,
+                  "explicacao": "Para trabalho criativo, recompensas externas ajudam pouco, e às vezes atrapalham."
+                },
+                {
+                  "texto": "Autonomia, maestria e propósito.",
+                  "correta": true,
+                  "explicacao": "Escolher como fazer, ficar melhor em algo que importa e saber para que serve."
+                },
+                {
+                  "texto": "Metas agressivas.",
+                  "correta": false,
+                  "explicacao": "Metas têm seu papel, mas não são o principal motivador para esse tipo de trabalho."
+                },
+                {
+                  "texto": "Competição entre colegas.",
+                  "correta": false,
+                  "explicacao": "Costuma prejudicar a colaboração, que é essencial em engenharia."
+                }
+              ]
+            },
+            {
+              "id": "m7-q5",
+              "enunciado": "Você discordou da decisão do Paulo de congelar features, foi ouvido, e a decisão se manteve. Como comunicar ao time?",
+              "alternativas": [
+                {
+                  "texto": "\"O Paulo decidiu, eu acho exagero, mas fazer o quê.\"",
+                  "correta": false,
+                  "explicacao": "Você contou ao time que nem você acredita no plano. Vai ser cumprido pela metade."
+                },
+                {
+                  "texto": "Explicar a decisão e o que pesou nela, contar que levou a sua preocupação e dizer que está dentro.",
+                  "correta": true,
+                  "explicacao": "Disagree and commit: o time vê que discordar é permitido, e que depois de decidido todos se comprometem."
+                },
+                {
+                  "texto": "Não contar que você discordou, para não gerar dúvidas.",
+                  "correta": false,
+                  "explicacao": "Pode funcionar, mas perde a chance de mostrar ao time como discordar e se comprometer."
+                },
+                {
+                  "texto": "Deixar o Paulo comunicar diretamente.",
+                  "correta": false,
+                  "explicacao": "Comunicar decisões ao seu time é parte do seu papel, inclusive as difíceis."
+                }
+              ]
+            },
+            {
+              "id": "m7-q6",
+              "enunciado": "Você delegou um serviço novo ao Caio. Ele escolheu um formato de log que você acha pior, mas que funciona e é fácil de trocar. O que fazer?",
+              "alternativas": [
+                {
+                  "texto": "Pedir que ele troque pelo formato que você prefere.",
+                  "correta": false,
+                  "explicacao": "Você retoma a decisão por uma diferença de gosto. Ele aprende que a delegação é só de fachada."
+                },
+                {
+                  "texto": "Deixar seguir e, no checkpoint, perguntar o que ele considerou na escolha.",
+                  "correta": true,
+                  "explicacao": "É reversível e barato. A pergunta pode ensinar mais do que a correção, e talvez você descubra um bom motivo."
+                },
+                {
+                  "texto": "Trocar você mesmo, depois, sem comentar.",
+                  "correta": false,
+                  "explicacao": "É o pior dos dois mundos: retoma a decisão e esconde que retomou."
+                },
+                {
+                  "texto": "Escalar para o Bruno revisar.",
+                  "correta": false,
+                  "explicacao": "Coloca mais uma pessoa numa decisão pequena e reversível."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m7-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 7",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Que decisão você ainda segura porque \"é mais rápido\" ou \"é mais seguro\"? O que aconteceria de pior se você passasse adiante?",
+            "Lembre de uma vez em que alguém te delegou algo muito bem. O que essa pessoa fez?",
+            "Quando foi a última vez que você retomou uma tarefa que tinha delegado? O que você sentiu logo antes?",
+            "Qual decisão recente de cima você ainda não apoiou de verdade? O que está faltando para você se comprometer, ou para discordar de novo?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m7-missao",
+      "numero": "Missão",
+      "titulo": "Delegation Poker com o time",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "Delegation Poker com o time",
+          "contexto": "Jogue o Delegation Poker com o time e delegue, de verdade, uma decisão que hoje é sua.",
+          "passos": [
+            "Escolha 5 decisões recorrentes do time (as da Lição 7.2 são um bom começo).",
+            "Jogue o Delegation Poker: cada pessoa escolhe um nível em segredo, todos revelam juntos, os extremos explicam.",
+            "Registre os níveis combinados num quadro visível para todos.",
+            "Escolha uma decisão que ficou no nível 5 ou acima e passe adiante com a intenção completa (propósito, resultado, limites, acompanhamento).",
+            "Não intervenha fora dos checkpoints combinados, mesmo que dê vontade."
+          ],
+          "pergunta": "Em até 3 linhas: o que te surpreendeu nos níveis que o time escolheu, e como foi não intervir.",
+          "conquista": {
+            "titulo": "Primeira decisão de verdade delegada",
+            "mensagem": "Passar uma decisão, e não só uma tarefa, é o momento em que o time começa a funcionar sem você."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Jurgen Appelo, *Management 3.0* (2010) e o Delegation Poker, management30.com.",
+    "Daniel Pink, *Motivação 3.0* (*Drive*, 2009).",
+    "Edward Deci e Richard Ryan, teoria da autodeterminação; ver *Why We Do What We Do* (1995).",
+    "Jocko Willink e Leif Babin, *Extreme Ownership* (2015).",
+    "Andy Grove, *High Output Management* (1983). Disagree and commit, antes de a Amazon popularizar a expressão.",
+    "L. David Marquet, *Turn the Ship Around!* (2012). Passar decisões junto com a intenção.",
+    "Will Larson, *An Elegant Puzzle* (2019). Delegação e sistemas de decisão em times de engenharia."
+  ]
+}
