@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { LiderProvider } from "@/components/app/lider-provider";
+import { validarConteudo } from "@/lib/content/validar";
+
+// Valida todo o conteúdo no servidor (no build e ao subir). Um JSON inválido quebra o build com uma mensagem clara.
+validarConteudo();
 
 export const metadata: Metadata = {
   title: { default: "Liderar com Empatia", template: "%s · Liderar com Empatia" },

@@ -41,7 +41,7 @@ export function ModuloView({ moduloId }: { moduloId: string }) {
       {!c ? (
         <EmBreve fase={m.numero === 5 ? 2 : 3} titulo="Este módulo ainda está sendo escrito" texto="Enquanto isso, comece pelo Módulo 1: ele é a base de todos os outros." />
       ) : (
-        <TravaFinal moduloId={moduloId}>
+        <TravaFinal moduloId={moduloId} estrutura={conteudos}>
           <Card>
             <div className="flex items-center gap-3">
               <Progresso valor={fracao * 100} rotulo={`Módulo ${Math.round(fracao * 100)}% concluído`} />

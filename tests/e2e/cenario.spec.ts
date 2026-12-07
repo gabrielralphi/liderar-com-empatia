@@ -54,9 +54,23 @@ test("escolhas tentadoras levam a outro final, e a tentativa fica registrada", a
   expect(ruim.finalId).not.toBe(bom.finalId);
 
   // A tentativa conta para as conquistas e sobrevive ao recarregar.
+  // Espera a gravação no IndexedDB terminar antes de sair da página.
+  await expect.poll(() => page.evaluate(contarTentativas)).toBeGreaterThan(0);
   await page.goto("/progresso");
   await expect(page.locator("main")).toContainText("Técnicas praticadas");
   await expect(page.getByRole("link", { name: "SBI (e SBII)" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("link", { name: "SBI (e SBII)" })).toBeVisible();
 });
+
+function contarTentativas() {
+  return new Promise<number>((ok) => {
+    const req = indexedDB.open("liderar-com-empatia");
+    req.onsuccess = () => {
+      const c = req.result.transaction("tentativas").objectStore("tentativas").count();
+      c.onsuccess = () => ok(c.result);
+      c.onerror = () => ok(0);
+    };
+    req.onerror = () => ok(0);
+  });
+}

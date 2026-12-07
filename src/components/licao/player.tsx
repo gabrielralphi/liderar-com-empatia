@@ -6,8 +6,7 @@ import { novoId, useLider } from "@/components/app/lider-provider";
 import { CenarioPlayer } from "@/components/cenario/player";
 import { Button } from "@/components/ui/button";
 import { Progresso } from "@/components/ui/progress";
-import { cenarios, licaoPorId } from "@/lib/content";
-import type { Tela } from "@/lib/content/schema";
+import type { Cenario, Licao, Tela } from "@/lib/content/schema";
 import type { Caminho } from "@/lib/cenario";
 import type { ProgressoLicao } from "@/lib/storage";
 import { Missao } from "./missao";
@@ -38,16 +37,27 @@ function telaPronta(tela: Tela, e: unknown): boolean {
   }
 }
 
-export function PlayerLicao({ licaoId }: { licaoId: string }) {
+type Props = {
+  licao: Licao;
+  moduloId: string;
+  proxima: Pick<Licao, "id" | "numero" | "titulo" | "etapa"> | null;
+  /** O cenário ramificado da lição, quando ela tem um. */
+  cenario?: Cenario;
+};
+
+/**
+ * Recebe só a lição aberta (e o cenário dela) da página do servidor,
+ * para o navegador não baixar o texto do curso inteiro.
+ */
+export function PlayerLicao({ licao, moduloId, proxima, cenario }: Props) {
   const lider = useLider();
-  const achado = licaoPorId(licaoId)!;
-  const { licao, conteudo, indice } = achado;
+  const licaoId = licao.id;
+  const conteudo = { moduloId };
   const salvo = lider.progresso.find((p) => p.licaoId === licaoId);
   const [tela, setTela] = useState(() => (salvo && !salvo.concluidaEm ? Math.min(salvo.telaAtual, licao.telas.length - 1) : 0));
   const [estado, setEstado] = useState<Estado>(salvo?.estado ?? {});
   const [concluida, setConcluida] = useState(false);
   const topo = useRef<HTMLDivElement>(null);
-  const proxima = conteudo.licoes[indice + 1];
   const t = licao.telas[tela];
 
   const [iniciadaEm] = useState(() => salvo?.iniciadaEm ?? new Date().toISOString());
@@ -133,7 +143,7 @@ export function PlayerLicao({ licaoId }: { licaoId: string }) {
           {proxima && (
             <Button asChild tamanho="grande">
               <Link href={`/trilha/${conteudo.moduloId}/${proxima.id}`}>
-                Próxima: {proxima.etapa === "licao" ? proxima.numero : proxima.numero} · {proxima.titulo} <ArrowRight aria-hidden />
+                Próxima: {proxima.numero} · {proxima.titulo} <ArrowRight aria-hidden />
               </Link>
             </Button>
           )}
@@ -182,7 +192,7 @@ export function PlayerLicao({ licaoId }: { licaoId: string }) {
         {t.tipo === "reescrita" && <T.TelaReescrita tela={t} estado={estado[tela] as never} onEstado={alterarEstado} />}
         {t.tipo === "acao" && <T.TelaAcao tela={t} estado={undefined} onEstado={() => {}} />}
         {t.tipo === "reflexao" && <T.TelaReflexao tela={t} estado={estado[tela] as never} onEstado={alterarEstado} />}
-        {t.tipo === "cenario" && <CenarioPlayer cenario={cenarios[t.cenarioId]} onConcluir={concluirCenario} />}
+        {t.tipo === "cenario" && <CenarioPlayer cenario={cenario!} onConcluir={concluirCenario} />}
       </div>
       <div className="mt-10 flex items-center justify-between gap-3 border-t border-borda pt-5">
         <Button variant="fantasma" className="-ml-3" disabled={tela === 0} onClick={() => irPara(tela - 1)}>

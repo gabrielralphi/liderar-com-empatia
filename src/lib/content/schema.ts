@@ -1,6 +1,7 @@
 import { z } from "zod";
 
-export const competenciaIds = ["escuta", "feedback", "delegacao", "conflito", "seguranca", "energia"] as const;
+import { competenciaIds } from "./ids";
+export { competenciaIds };
 export const CompetenciaId = z.enum(competenciaIds);
 export type CompetenciaId = z.infer<typeof CompetenciaId>;
 
