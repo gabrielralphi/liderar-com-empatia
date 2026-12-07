@@ -1,0 +1,573 @@
+{
+  "moduloId": "m8",
+  "licoes": [
+    {
+      "id": "m8-l1",
+      "numero": "8.1",
+      "titulo": "Quando a conversa fica crucial",
+      "ideia": "Opiniões diferentes, emoções fortes e muito em jogo: é aí que a gente mais erra.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Para você",
+          "narrativa": "Pense na conversa de trabalho que você mais está adiando agora. Aquela que, só de lembrar, dá um aperto.",
+          "pergunta": "O que mais segura você?",
+          "opcoes": [
+            "Medo de a pessoa ficar magoada ou com raiva.",
+            "Medo de perder a relação.",
+            "Não sei como começar.",
+            "Acho que pode se resolver sozinho."
+          ],
+          "devolutiva": "Todas são razões reais, e quase todo mundo tem uma conversa assim. O problema é que conversas adiadas não ficam paradas: elas crescem. Este módulo é um método para ter essa conversa, e não um empurrão para ter coragem."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Três sinais",
+          "corpo": "Kerry Patterson, Joseph Grenny e colegas, em *Conversas Cruciais*, definem uma conversa crucial por três sinais ao mesmo tempo:\n\n1. **Opiniões diferentes.** Vocês não veem a situação do mesmo jeito.\n2. **Emoções fortes.** Raiva, medo, mágoa, vergonha.\n3. **Muito em jogo.** Uma carreira, um projeto, uma relação.\n\nQuando os três aparecem, o cérebro entra em modo de ameaça (o mesmo do SCARF, Módulo 2), e as pessoas costumam fazer o pior: fugir da conversa ou atacar."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Silêncio ou violência",
+          "corpo": "Os autores dizem que, sob pressão, a gente escorrega para um de dois lados:\n\n**Silêncio:** evitar o assunto, mudar de tema, usar ironia, concordar sem concordar. \"Tá bom, faz como achar melhor.\"\n\n**Violência** (verbal): controlar, rotular, atacar. \"Você sempre faz isso.\" \"Isso é coisa de júnior.\"\n\nRepare para que lado você costuma ir. Quem foge tende a adiar até explodir. Quem ataca tende a ganhar a discussão e perder a pessoa.\n\nO caminho do meio é manter o **diálogo**: as duas partes continuam colocando informação na mesa."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Silêncio, violência ou diálogo?",
+          "instrucao": "Classifique cada reação do líder.",
+          "categorias": [
+            "Silêncio",
+            "Violência",
+            "Diálogo"
+          ],
+          "itens": [
+            {
+              "id": "faz-como",
+              "texto": "\"Tá, faz como você achar melhor.\" (sem concordar)",
+              "correta": 0,
+              "porque": "Encerra a conversa sem que a sua opinião entre. O assunto volta depois, maior."
+            },
+            {
+              "id": "sempre",
+              "texto": "\"Você sempre atrasa as entregas.\"",
+              "correta": 1,
+              "porque": "\"Sempre\" é um rótulo. A pessoa vai se defender do rótulo, e não olhar para o atraso."
+            },
+            {
+              "id": "fato",
+              "texto": "\"As três últimas entregas atrasaram. Quero entender o que está acontecendo.\"",
+              "correta": 2,
+              "porque": "Fato e curiosidade. As duas partes continuam colocando informação na mesa."
+            },
+            {
+              "id": "ironia",
+              "texto": "\"Ótimo, mais uma ideia brilhante.\"",
+              "correta": 0,
+              "porque": "Ironia é silêncio disfarçado: a crítica está lá, mas sem a responsabilidade de dizê-la."
+            },
+            {
+              "id": "chefe",
+              "texto": "\"Quem decide aqui sou eu.\"",
+              "correta": 1,
+              "porque": "Controla em vez de convencer. Pode encerrar a discussão, mas não a discordância."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Nesta semana, repare em uma conversa tensa: você foi para o silêncio ou para a violência? Anote no diário o que disparou isso."
+        }
+      ]
+    },
+    {
+      "id": "m8-l2",
+      "numero": "8.2",
+      "titulo": "Cinco jeitos de lidar com conflito",
+      "ideia": "Não existe um jeito certo. Existe o jeito certo para cada situação.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O modelo Thomas-Kilmann",
+          "corpo": "Kenneth Thomas e Ralph Kilmann cruzam dois eixos: quanto você busca **o que você quer** (assertividade) e quanto busca **o que o outro quer** (cooperação). Daí saem cinco modos:\n\n- **Competir:** eu ganho, você perde.\n- **Acomodar:** você ganha, eu cedo.\n- **Evitar:** ninguém trata do assunto agora.\n- **Ceder** (negociar): cada um abre mão de uma parte.\n- **Colaborar:** buscamos uma solução que atenda os dois.\n\nCada pessoa tem um modo preferido. O problema é usar o mesmo modo em tudo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Quando cada um serve",
+          "corpo": "- **Competir:** emergências, segurança, ética. Um incidente não é hora de consenso.\n- **Acomodar:** quando o assunto importa muito mais para o outro, ou quando você percebe que estava errado.\n- **Evitar:** quando o assunto é trivial, ou quando as emoções estão altas demais e vale esperar algumas horas.\n- **Ceder:** quando há pressa e os dois lados têm argumentos de força parecida.\n- **Colaborar:** quando o assunto é importante para os dois e há tempo. É o mais caro, e o que gera mais compromisso.\n\nUm líder novo costuma exagerar em **evitar** (com o time) ou em **competir** (com assuntos técnicos que domina)."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Que modo faz sentido?",
+          "instrucao": "Para cada situação, qual modo costuma funcionar melhor?",
+          "categorias": [
+            "Competir",
+            "Acomodar",
+            "Evitar",
+            "Ceder",
+            "Colaborar"
+          ],
+          "itens": [
+            {
+              "id": "vazamento",
+              "texto": "Um dev quer subir uma correção que expõe dados de cartão nos logs, porque \"é só por um dia\".",
+              "correta": 0,
+              "porque": "Segurança e conformidade não se negociam. Diga não, explique, e ajude a achar outro caminho."
+            },
+            {
+              "id": "nome",
+              "texto": "O time quer chamar o novo serviço de \"Pagatron\". Você acha o nome bobo.",
+              "correta": 1,
+              "porque": "Importa muito mais para eles do que para você. Ceder aqui custa pouco e gera boa vontade."
+            },
+            {
+              "id": "arquitetura",
+              "texto": "Bruno e Letícia defendem desenhos diferentes para a nova API de reembolso, que vai durar anos.",
+              "correta": 4,
+              "porque": "Importante para os dois, com tempo para decidir. Vale buscar critérios comuns e uma solução que use o melhor de cada proposta."
+            },
+            {
+              "id": "quente",
+              "texto": "Numa reunião, a discussão sobre prazo esquentou e alguém levantou a voz.",
+              "correta": 2,
+              "porque": "Evitar por algumas horas não é fugir. \"Vamos retomar amanhã às 10h\" deixa as emoções baixarem, desde que a retomada aconteça."
+            },
+            {
+              "id": "sprint",
+              "texto": "A Fernanda quer três features na sprint; o time diz que cabem duas. A release é em duas semanas.",
+              "correta": 3,
+              "porque": "Pressa e dois lados com bons argumentos. Duas features completas e uma versão mínima da terceira pode ser o acordo."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Qual é o seu modo preferido? Nos próximos conflitos desta semana, antes de reagir, pergunte: \"este é o modo certo para esta situação, ou só o meu de sempre?\""
+        }
+      ]
+    },
+    {
+      "id": "m8-l3",
+      "numero": "8.3",
+      "titulo": "STATE: falar sem atacar",
+      "ideia": "Comece pelos fatos, conte a sua história como uma hipótese e convide a do outro.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Primeiro, segurança",
+          "corpo": "Antes do conteúdo, *Conversas Cruciais* pede que você crie segurança. A pessoa precisa acreditar em duas coisas:\n\n- **Propósito comum:** você quer algo que também é bom para ela. \"Quero que você consiga a promoção, e acho que tem uma coisa no caminho.\"\n- **Respeito:** você não a vê como incompetente ou mal-intencionada.\n\nSe a pessoa ficar na defensiva no meio da conversa, pare o conteúdo e volte à segurança: \"Não quero dizer que você não se esforça. Quero dizer que...\""
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O método STATE",
+          "corpo": "- **S**hare: compartilhe os **fatos**. \"Nas últimas três sprints, os testes de regressão foram entregues depois do prazo.\"\n- **T**ell: conte a **sua história**, a conclusão a que você está chegando. \"Estou começando a achar que você está sobrecarregada.\"\n- **A**sk: pergunte a **história do outro**. \"Como você está vendo isso?\"\n- **T**alk tentatively: fale como **hipótese**. \"Estou começando a achar\", e não \"está claro que\".\n- **E**ncourage: **incentive** a pessoa a discordar. \"Se eu estiver errado, me diz.\"\n\nOs fatos vêm primeiro porque são a parte menos discutível. A sua história vem depois, e com dúvida."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "As entregas atrasadas",
+          "versoes": [
+            {
+              "rotulo": "Versão A: a conclusão primeiro",
+              "tom": "ruim",
+              "texto": "\"Renata, eu sinto que você não está mais comprometida com o time. Os testes estão sempre atrasados.\"",
+              "consequencia": "\"Não comprometida\" e \"sempre\" chegam antes dos fatos. A Renata se defende do rótulo e lista tudo o que fez nas últimas semanas. A conversa vira uma disputa sobre caráter."
+            },
+            {
+              "rotulo": "Versão B: STATE",
+              "tom": "bom",
+              "texto": "\"Renata, nas últimas três sprints os testes de regressão chegaram dois ou três dias depois do combinado. Fiquei pensando se você está com coisa demais, ou se tem algo diferente acontecendo. Posso estar errado. Como você está vendo isso?\"",
+              "consequencia": "Ela respira e conta que está cuidando da mãe, que teve um AVC há um mês. Nada disso apareceria se a conversa tivesse começado com um rótulo."
+            }
+          ]
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva com STATE",
+          "contexto": "O Bruno tem chegado 20 a 30 minutos atrasado às plannings nas últimas quatro semanas. Na última, a Fernanda teve que repetir todo o contexto para ele.",
+          "original": "\"Bruno, você não respeita o tempo dos outros.\"",
+          "instrucao": "Reescreva a abertura da conversa usando o STATE.",
+          "referencia": "\"Bruno, nas últimas quatro plannings você chegou entre 20 e 30 minutos depois do início, e na última a Fernanda repetiu o contexto só para você. Estou começando a achar que o horário não funciona para você, ou que a planning não está te parecendo útil. Posso estar errado. O que está acontecendo?\"",
+          "checklist": [
+            "Começa pelos fatos, e não pelo rótulo?",
+            "A sua conclusão aparece como hipótese (\"estou começando a achar\")?",
+            "Pergunta a versão dele?",
+            "Deixa claro que ele pode discordar?"
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escreva a abertura da conversa que você está adiando (Lição 8.1) usando o STATE. Você vai usar na missão."
+        }
+      ]
+    },
+    {
+      "id": "m8-l4",
+      "numero": "8.4",
+      "titulo": "Ideias em conflito, pessoas em paz",
+      "ideia": "Conflito sobre o trabalho pode ser bom. Conflito sobre as pessoas quase nunca é.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Dois tipos de conflito",
+          "corpo": "Karen Jehn, pesquisadora da Wharton, separou dois tipos de conflito em times:\n\n- **De tarefa:** sobre o trabalho. Qual arquitetura, qual prioridade, qual abordagem. Em doses moderadas, melhora as decisões.\n- **De relacionamento:** sobre as pessoas. Irritação, desconfiança, antipatia. Quase sempre piora o desempenho.\n\nO perigo é que o primeiro vira o segundo com facilidade. \"Seu desenho tem um problema de concorrência\" vira \"você sempre complica tudo\" depois de três discussões no code review.\n\nO trabalho do líder é manter o conflito no trabalho, e não nas pessoas."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Mediando entre duas pessoas",
+          "corpo": "1. **Ouça cada um em separado.** O que aconteceu, o que cada um quer, o que incomoda. Sem tomar partido.\n2. **Junte os dois, com regras.** Cada um fala sem ser interrompido; o outro repete o que entendeu antes de responder.\n3. **Separe a posição do interesse.** \"Quero RabbitMQ\" é posição. \"Quero algo que o time consiga operar às 3h\" é interesse. Interesses costumam ser compatíveis.\n4. **Critérios antes de opções.** Combinem como vão decidir (custo, operação, prazo) antes de discutir qual opção vence.\n5. **Acordo escrito**, com o que cada um faz e quando vocês voltam a conversar.\n\nSe o conflito for de relacionamento e não melhorar, não force convivência: ajuste o trabalho e envolva o RH se for preciso."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Tarefa ou relacionamento?",
+          "instrucao": "Classifique cada frase ouvida no time.",
+          "categorias": [
+            "Conflito de tarefa",
+            "Conflito de relacionamento"
+          ],
+          "itens": [
+            {
+              "id": "lock",
+              "texto": "\"Esse lock otimista não vai segurar dois webhooks ao mesmo tempo.\"",
+              "correta": 0,
+              "porque": "Sobre o código. Discussão útil, se ficar aí."
+            },
+            {
+              "id": "complica",
+              "texto": "\"Você complica tudo só para parecer inteligente.\"",
+              "correta": 1,
+              "porque": "Atribui uma intenção à pessoa. A partir daqui, nenhum argumento técnico vai ser ouvido."
+            },
+            {
+              "id": "prioridade",
+              "texto": "\"Acho que o fiscal deveria vir antes da observabilidade.\"",
+              "correta": 0,
+              "porque": "Discordância sobre prioridade. Ótima para uma conversa com critérios."
+            },
+            {
+              "id": "review",
+              "texto": "\"Não vou mais pedir review para ele.\"",
+              "correta": 1,
+              "porque": "Já não é sobre o código. É um sinal de que o conflito migrou para a relação."
+            },
+            {
+              "id": "teste",
+              "texto": "\"Prefiro testes de integração a mocks nesse serviço.\"",
+              "correta": 0,
+              "porque": "Preferência técnica, discutível com argumentos."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Se existe um conflito entre duas pessoas do seu time, marque nesta semana as conversas em separado. Só ouça."
+        }
+      ]
+    },
+    {
+      "id": "m8-l5",
+      "numero": "8.5",
+      "titulo": "Baixa performance com empatia",
+      "ideia": "Antes de cobrar, descubra a causa. Depois de descobrir, seja claro.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Quatro causas possíveis",
+          "corpo": "Quando alguém entrega abaixo do esperado, a causa costuma estar em um de quatro lugares:\n\n1. **Clareza:** a pessoa não sabe o que se espera dela. (Você já disse, com exemplos?)\n2. **Capacidade:** ela não sabe fazer, ou não tem as ferramentas.\n3. **Motivação:** ela sabe e consegue, mas não quer, ou perdeu o porquê.\n4. **Contexto:** algo fora do trabalho, ou no time, está pesando. Saúde, família, um conflito.\n\nCada causa pede uma resposta diferente: explicar, ensinar, conversar sobre propósito ou ajustar o trabalho por um tempo. Cobrar resultado sem saber a causa é tratar todo mundo como se fosse motivação."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Um plano justo",
+          "corpo": "Quando a conversa não resolve e a entrega continua abaixo, um plano de melhoria precisa ter:\n\n- **Metas claras e observáveis.** \"Testes de regressão entregues até a quarta da segunda semana de cada sprint\", e não \"mais comprometimento\".\n- **Prazo** razoável, em geral de 30 a 60 dias.\n- **Apoio concreto.** O que você e a empresa vão oferecer.\n- **Checkpoints** semanais, com registro do que foi conversado.\n- **Consequências** ditas com honestidade.\n\nDocumentar não é preparar uma demissão. É garantir que vocês dois estão falando da mesma coisa, e que a pessoa teve uma chance real. E nunca deve ser a primeira vez que ela ouve que há um problema."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "E quando a causa é pessoal?",
+          "corpo": "Doença, luto, separação, um filho recém-nascido. Aqui, dois erros são comuns:\n\n- **Dureza:** \"isso não pode afetar o trabalho\". Afeta, e a pessoa vai lembrar dessa frase por anos.\n- **Empatia sem clareza:** \"tire o tempo que precisar, não se preocupe\". Parece cuidado, mas deixa a pessoa sem saber o que se espera dela, e a cobrança vem depois, de surpresa.\n\nO caminho é **cuidado com clareza**: um ajuste temporário e concreto (escopo, horário, prazos), uma data para revisarem juntos, e os recursos que a empresa oferece (programa de apoio, licença, RH). Sem pedir detalhes que a pessoa não quer dar."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Diagnóstico de um caso",
+          "instrucao": "Pense em alguém, hoje ou no passado, cuja entrega ficou abaixo do esperado.",
+          "campos": [
+            {
+              "id": "fatos",
+              "rotulo": "Os fatos (o que uma câmera veria)",
+              "exemplo": "As últimas 4 tarefas levaram o dobro da estimativa, e 2 voltaram do QA."
+            },
+            {
+              "id": "causa",
+              "rotulo": "Qual das quatro causas você acha que é? Com que evidência?",
+              "exemplo": "Capacidade: são as primeiras tarefas dele com o módulo de filas, que é novo."
+            },
+            {
+              "id": "pergunta",
+              "rotulo": "Que pergunta você faria para confirmar?",
+              "exemplo": "\"Como está sendo trabalhar com as filas? O que está mais difícil?\""
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Se você tem um caso assim agora, faça a pergunta de diagnóstico nesta semana, antes de qualquer cobrança."
+        }
+      ]
+    },
+    {
+      "id": "m8-simulado",
+      "numero": "Simulado",
+      "titulo": "Três sprints abaixo",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m8-cenario-tres-sprints"
+        }
+      ]
+    },
+    {
+      "id": "m8-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m8-q1",
+              "enunciado": "Segundo *Conversas Cruciais*, o que caracteriza uma conversa crucial?",
+              "alternativas": [
+                {
+                  "texto": "Ser com alguém de cargo mais alto.",
+                  "correta": false,
+                  "explicacao": "Pode ser com qualquer pessoa."
+                },
+                {
+                  "texto": "Opiniões diferentes, emoções fortes e muito em jogo, ao mesmo tempo.",
+                  "correta": true,
+                  "explicacao": "São os três sinais. Quando aparecem juntos, a tendência é fugir ou atacar."
+                },
+                {
+                  "texto": "Durar mais de uma hora.",
+                  "correta": false,
+                  "explicacao": "Duração não é critério."
+                },
+                {
+                  "texto": "Envolver demissão.",
+                  "correta": false,
+                  "explicacao": "Pode envolver, mas a maioria das conversas cruciais é sobre coisas bem menores."
+                }
+              ]
+            },
+            {
+              "id": "m8-q2",
+              "enunciado": "Um dev quer subir um código que grava dados de cartão nos logs \"só por um dia\". Que modo de conflito usar?",
+              "alternativas": [
+                {
+                  "texto": "Colaborar, para chegar num consenso.",
+                  "correta": false,
+                  "explicacao": "Consenso não se aplica a segurança e conformidade."
+                },
+                {
+                  "texto": "Competir: dizer não, explicar o porquê e ajudar a achar outra solução.",
+                  "correta": true,
+                  "explicacao": "Questões de segurança e ética pedem firmeza. Você ainda pode ser respeitoso e ajudar com a alternativa."
+                },
+                {
+                  "texto": "Ceder: um dia só, depois remove.",
+                  "correta": false,
+                  "explicacao": "Um dia de dados de cartão em log é um incidente de segurança."
+                },
+                {
+                  "texto": "Evitar e deixar o time decidir.",
+                  "correta": false,
+                  "explicacao": "Aqui, evitar é abrir mão de uma responsabilidade sua."
+                }
+              ]
+            },
+            {
+              "id": "m8-q3",
+              "enunciado": "No STATE, por que começar pelos fatos?",
+              "alternativas": [
+                {
+                  "texto": "Porque são a parte menos discutível da conversa.",
+                  "correta": true,
+                  "explicacao": "Fatos criam uma base comum. A sua interpretação vem depois, como hipótese."
+                },
+                {
+                  "texto": "Porque mostram que você tem razão.",
+                  "correta": false,
+                  "explicacao": "O objetivo não é ganhar. É abrir o diálogo."
+                },
+                {
+                  "texto": "Porque emoções não importam.",
+                  "correta": false,
+                  "explicacao": "Importam, e muito. Por isso a sua história vem com dúvida, e a do outro é convidada."
+                },
+                {
+                  "texto": "Para encurtar a conversa.",
+                  "correta": false,
+                  "explicacao": "Não é sobre tempo."
+                }
+              ]
+            },
+            {
+              "id": "m8-q4",
+              "enunciado": "Qual destas frases indica que um conflito de tarefa virou conflito de relacionamento?",
+              "alternativas": [
+                {
+                  "texto": "\"Prefiro testes de integração a mocks.\"",
+                  "correta": false,
+                  "explicacao": "Preferência técnica."
+                },
+                {
+                  "texto": "\"Acho que o fiscal deveria vir antes.\"",
+                  "correta": false,
+                  "explicacao": "Discordância de prioridade."
+                },
+                {
+                  "texto": "\"Não vou mais pedir review para ele.\"",
+                  "correta": true,
+                  "explicacao": "Não é mais sobre o código, e sim sobre a pessoa. É hora de mediar."
+                },
+                {
+                  "texto": "\"Esse lock não vai segurar a concorrência.\"",
+                  "correta": false,
+                  "explicacao": "Discussão técnica legítima."
+                }
+              ]
+            },
+            {
+              "id": "m8-q5",
+              "enunciado": "Antes de um plano de melhoria, qual é o primeiro passo?",
+              "alternativas": [
+                {
+                  "texto": "Avisar o RH.",
+                  "correta": false,
+                  "explicacao": "Pode ser necessário depois. O primeiro passo é entender a causa."
+                },
+                {
+                  "texto": "Investigar a causa: clareza, capacidade, motivação ou contexto.",
+                  "correta": true,
+                  "explicacao": "Cada causa pede uma resposta diferente. Sem saber qual é, o plano pode tratar o problema errado."
+                },
+                {
+                  "texto": "Documentar tudo em segredo.",
+                  "correta": false,
+                  "explicacao": "Documentação escondida destrói a confiança. A pessoa precisa saber do problema."
+                },
+                {
+                  "texto": "Dar mais tarefas para testar a pessoa.",
+                  "correta": false,
+                  "explicacao": "Sem entender a causa, isso só aumenta a pressão."
+                }
+              ]
+            },
+            {
+              "id": "m8-q6",
+              "enunciado": "Uma pessoa do time conta que o pai está muito doente, e as entregas dela caíram. Qual a melhor resposta?",
+              "alternativas": [
+                {
+                  "texto": "\"Tire o tempo que precisar, não se preocupe com nada.\"",
+                  "correta": false,
+                  "explicacao": "Parece cuidado, mas deixa tudo indefinido. A cobrança pode vir depois, de surpresa."
+                },
+                {
+                  "texto": "\"Sinto muito. Isso não pode afetar o trabalho, tá?\"",
+                  "correta": false,
+                  "explicacao": "Ignora a realidade e machuca a relação por muito tempo."
+                },
+                {
+                  "texto": "Acolher, combinar um ajuste concreto e temporário, apresentar os recursos da empresa e marcar uma data para revisar juntos.",
+                  "correta": true,
+                  "explicacao": "Cuidado com clareza: a pessoa sabe o que se espera, por quanto tempo, e com que apoio."
+                },
+                {
+                  "texto": "Passar o caso para o RH e não tocar mais no assunto.",
+                  "correta": false,
+                  "explicacao": "O RH pode ajudar, mas a relação com a pessoa continua sendo sua."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m8-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 8",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Sob pressão, você vai mais para o silêncio ou para a violência? Como isso aparece no seu trabalho?",
+            "Qual é o seu modo preferido de lidar com conflito? Em que situação ele já te atrapalhou?",
+            "Que conversa você está adiando? O que você teme que aconteça se ela acontecer, e o que já está acontecendo porque ela não acontece?",
+            "Lembre de alguém que teve uma conversa difícil com você e fez isso bem. O que essa pessoa fez?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m8-missao",
+      "numero": "Missão",
+      "titulo": "A conversa que você está adiando",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "A conversa que você está adiando",
+          "contexto": "Tenha, nos próximos 7 dias, a conversa difícil que você identificou na Lição 8.1.",
+          "passos": [
+            "Use a abertura que você escreveu com o STATE na Lição 8.3.",
+            "Comece criando segurança: diga o que vocês dois querem em comum.",
+            "Se a pessoa ficar na defensiva, pare o conteúdo e volte à segurança.",
+            "Pergunte a versão dela e escute até o fim antes de responder.",
+            "Termine com um combinado concreto e uma data para voltar ao assunto."
+          ],
+          "pergunta": "Em até 3 linhas: como você abriu, o que descobriu e como vocês terminaram.",
+          "conquista": {
+            "titulo": "A conversa que estava esperando",
+            "mensagem": "A conversa adiada foi a que aconteceu. Quase sempre ela é menos difícil do que a espera."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Kerry Patterson, Joseph Grenny, Ron McMillan e Al Switzler, *Conversas Cruciais* (2002). Segurança, silêncio e violência, método STATE.",
+    "Kenneth Thomas e Ralph Kilmann, *Thomas-Kilmann Conflict Mode Instrument* (1974).",
+    "Karen Jehn, \"A Multimethod Examination of the Benefits and Detriments of Intragroup Conflict\", *Administrative Science Quarterly* (1995).",
+    "Roger Fisher e William Ury, *Como chegar ao sim* (1981). Posições x interesses e critérios objetivos.",
+    "Douglas Stone, Bruce Patton e Sheila Heen, *Conversas difíceis* (1999).",
+    "Kim Scott, *Radical Candor* (2017). Conversas de desempenho com cuidado e franqueza."
+  ]
+}

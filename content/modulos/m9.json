@@ -1,0 +1,582 @@
+{
+  "moduloId": "m9",
+  "licoes": [
+    {
+      "id": "m9-l1",
+      "numero": "9.1",
+      "titulo": "Carreira é conversa, não formulário",
+      "ideia": "Você não consegue ajudar alguém a chegar onde quer se não sabe onde ela quer chegar.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Para você",
+          "narrativa": "Pense em cada pessoa do seu time.",
+          "pergunta": "De quantas você sabe dizer, com segurança, o que ela quer estar fazendo daqui a três anos?",
+          "opcoes": [
+            "De todas.",
+            "De mais da metade.",
+            "De uma ou duas.",
+            "De nenhuma, sendo sincero."
+          ],
+          "devolutiva": "A maioria dos líderes novos marca a terceira ou a quarta. Não por desinteresse: a pergunta simplesmente não aparece no dia a dia, e o ciclo de avaliação traz um formulário, e não uma conversa.\n\nSem essa informação, você distribui projetos às cegas, e descobre o que a pessoa queria quando ela pede demissão para fazer exatamente isso em outro lugar."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Três conversas",
+          "corpo": "Russ Laraway, que trabalhou com Kim Scott, propõe três conversas de carreira, com algumas semanas entre elas:\n\n1. **História de vida.** \"Me conta a sua história, da escola até aqui. Por que você fez cada escolha?\" Você descobre os valores da pessoa pelas mudanças que ela fez.\n2. **Sonhos.** \"Como seria o auge da sua carreira? E fora do trabalho?\" Sem filtro de realismo.\n3. **Plano de 18 meses.** \"O que você precisa aprender nos próximos 18 meses para se aproximar disso? Como o trabalho aqui pode ajudar?\"\n\nA primeira parece não ter nada a ver com trabalho, e é a que mais constrói confiança."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A conversa de carreira do Caio",
+          "versoes": [
+            {
+              "rotulo": "Versão A: o formulário",
+              "tom": "ruim",
+              "texto": "\"Caio, o RH pediu para preencher o campo de objetivos de carreira. O que eu coloco? Quer ser pleno, né?\"",
+              "consequencia": "O Caio responde \"isso, pleno\". O campo é preenchido. Nada se aprende sobre ele."
+            },
+            {
+              "rotulo": "Versão B: a conversa",
+              "tom": "bom",
+              "texto": "\"Caio, quero entender melhor a sua história. Como você chegou na programação?\" (Ele conta que começou consertando computadores na loja do pai.) \"E o que você mais gostava ali?\" \"De ver a cara do cliente quando funcionava.\"",
+              "consequencia": "Você descobre que o Caio gosta de contato com quem usa o produto. Isso muda o próximo projeto que você vai oferecer a ele: a integração com o suporte ao lojista."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Marque, com uma pessoa do time, a primeira das três conversas: a história de vida. Avise antes do que se trata. 45 minutos, sem pauta de trabalho."
+        }
+      ]
+    },
+    {
+      "id": "m9-l2",
+      "numero": "9.2",
+      "titulo": "70-20-10 e o PDI",
+      "ideia": "Gente cresce principalmente fazendo, e não fazendo curso.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O modelo 70-20-10",
+          "corpo": "Morgan McCall, Michael Lombardo e Robert Eichinger, do Center for Creative Leadership, observaram de onde vinha o desenvolvimento de executivos bem-sucedidos:\n\n- **70%** de experiências desafiadoras no trabalho: projetos novos, responsabilidades maiores, problemas difíceis.\n- **20%** de relacionamentos: mentoria, pares, feedback, observar alguém fazendo.\n- **10%** de educação formal: cursos, livros, certificações.\n\nOs números não são exatos. A mensagem é: se o plano de desenvolvimento de alguém é só \"fazer um curso\", ele cobre a menor parte."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Um PDI que funciona",
+          "corpo": "Um **Plano de Desenvolvimento Individual** curto e útil:\n\n1. **Objetivo** ligado ao que a pessoa quer (as conversas da Lição 9.1). \"Liderar tecnicamente um projeto de ponta a ponta.\"\n2. **Ações nos três tipos:**\n   - 70: \"Liderar o desenho da API de reembolso.\"\n   - 20: \"Revisões quinzenais com o Bruno sobre decisões de arquitetura.\"\n   - 10: \"Ler *Designing Data-Intensive Applications*, capítulos 5 a 9.\"\n3. **Evidência:** como vocês vão saber que aconteceu. \"ADR escrito e aprovado; apresentação na reunião de arquitetura.\"\n4. **Data** de revisão, a cada 2 ou 3 meses.\n\nO PDI é da pessoa. Você ajuda a montar e, principalmente, abre as portas do 70."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "O PDI da Letícia",
+          "versoes": [
+            {
+              "rotulo": "Versão A: a lista de cursos",
+              "tom": "ruim",
+              "texto": "Objetivo: crescer tecnicamente.\nAções: fazer a certificação AWS; fazer um curso de arquitetura.",
+              "consequencia": "Ela faz os dois cursos, nas noites e fins de semana. Seis meses depois, continua com o mesmo tipo de tarefa. Na avaliação, \"crescer tecnicamente\" não tem como ser medido."
+            },
+            {
+              "rotulo": "Versão B: 70-20-10",
+              "tom": "bom",
+              "texto": "Objetivo: ser promovida a sênior em 12 meses, com foco em arquitetura.\n70: liderar a migração do Postgres. 20: par semanal com o Bruno nas decisões; apresentar o desenho na reunião de arquitetura. 10: capítulos 5 a 9 do DDIA. Evidência: migração em produção, ADR publicado. Revisão: 15 de março.",
+              "consequencia": "O plano cabe no trabalho dela, tem prova de que aconteceu, e você sabe exatamente qual porta precisa abrir: a migração."
+            }
+          ]
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "70, 20 ou 10?",
+          "instrucao": "Classifique cada ação de desenvolvimento.",
+          "categorias": [
+            "70: experiência",
+            "20: relacionamento",
+            "10: educação formal"
+          ],
+          "itens": [
+            {
+              "id": "oncall",
+              "texto": "Ser o primeiro responsável no on-call de um serviço novo.",
+              "correta": 0,
+              "porque": "Experiência desafiadora no trabalho real."
+            },
+            {
+              "id": "mentor",
+              "texto": "Conversas quinzenais com uma staff engineer de outro time.",
+              "correta": 1,
+              "porque": "Mentoria."
+            },
+            {
+              "id": "curso",
+              "texto": "Curso online de Kubernetes.",
+              "correta": 2,
+              "porque": "Educação formal. Útil, e rende mais se vier junto de uma tarefa real com Kubernetes."
+            },
+            {
+              "id": "conduzir",
+              "texto": "Conduzir a retro do time no próximo mês.",
+              "correta": 0,
+              "porque": "Experiência nova, de facilitação."
+            },
+            {
+              "id": "shadow",
+              "texto": "Acompanhar você em duas calls com o cliente, só observando.",
+              "correta": 1,
+              "porque": "Aprender observando alguém fazer."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Rascunho de um PDI",
+          "instrucao": "Escolha uma pessoa do time e rascunhe um PDI. Depois, você monta a versão final junto com ela.",
+          "campos": [
+            {
+              "id": "objetivo",
+              "rotulo": "Objetivo (ligado ao que ela quer)",
+              "exemplo": "Ser referência do time em observabilidade em 9 meses."
+            },
+            {
+              "id": "setenta",
+              "rotulo": "Uma ação 70 (experiência)",
+              "exemplo": "Liderar a implantação de alertas no checkout."
+            },
+            {
+              "id": "vinte",
+              "rotulo": "Uma ação 20 (relacionamento)",
+              "exemplo": "Par com o Thiago na revisão dos alertas."
+            },
+            {
+              "id": "dez",
+              "rotulo": "Uma ação 10 (estudo)",
+              "exemplo": "Ler os capítulos de monitoramento do livro de SRE do Google."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Leve o rascunho para a pessoa como ponto de partida, e não como plano pronto. O PDI final precisa ser dela."
+        }
+      ]
+    },
+    {
+      "id": "m9-l3",
+      "numero": "9.3",
+      "titulo": "Duas trilhas",
+      "ideia": "Crescer não precisa significar virar gestor.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "A carreira em Y",
+          "corpo": "Muitas empresas de tecnologia têm duas trilhas a partir do nível sênior:\n\n- **Técnica:** staff, principal. Influência por meio de arquitetura, padrões, mentoria técnica e decisões que atravessam times.\n- **Gestão:** engineering manager, head. Influência por meio de pessoas, processos e organização.\n\nNenhuma é \"mais alta\". Em empresas maduras, um staff e um manager do mesmo nível ganham parecido e têm o mesmo peso nas decisões.\n\nWill Larson, em *Staff Engineer*, descreve quatro arquétipos técnicos: o líder técnico de um time, o arquiteto, o resolvedor de problemas difíceis e o braço direito de um executivo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Como conversar sobre isso",
+          "corpo": "- **Não suponha.** Muita gente diz que quer \"ser líder\" porque acha que é o único jeito de crescer.\n- **Descreva o dia a dia de cada trilha.** \"Na gestão, a maior parte da sua semana vai ser 1:1, contratação e alinhamento. Você vai codar pouco.\" Muita gente muda de ideia aqui, para os dois lados.\n- **Ofereça um teste.** Para quem pensa em gestão: conduzir o onboarding de alguém, ou ser par de 1:1 de um júnior. Para quem pensa em staff: escrever um RFC que atravesse dois times.\n- **Seja honesto sobre o que a empresa oferece.** Se não existe trilha técnica acima de sênior, diga. É melhor do que prometer algo que não existe."
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "Na prática",
+          "questoes": [
+            {
+              "id": "m9-l3-q1",
+              "enunciado": "O Bruno, sênior, diz que quer \"crescer\" e que talvez isso signifique virar gestor. O que você faz primeiro?",
+              "alternativas": [
+                {
+                  "texto": "Indica o Bruno para a próxima vaga de gestão.",
+                  "correta": false,
+                  "explicacao": "Pode ser cedo. Você ainda não sabe se ele quer gestão ou se só não conhece outro caminho para crescer."
+                },
+                {
+                  "texto": "Pergunta o que \"crescer\" significa para ele e descreve como é o dia a dia de cada trilha.",
+                  "correta": true,
+                  "explicacao": "Muita gente escolhe gestão por falta de alternativa. Entender o que ele busca vem antes de escolher o caminho."
+                },
+                {
+                  "texto": "Diz que ele é técnico demais para gestão.",
+                  "correta": false,
+                  "explicacao": "É uma suposição sua, e fecha uma porta sem conversa."
+                },
+                {
+                  "texto": "Diz que não há vagas de gestão no momento.",
+                  "correta": false,
+                  "explicacao": "Pode ser verdade, mas pula a parte mais importante: entender o que ele quer."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Descubra se a sua empresa tem uma trilha técnica acima de sênior e o que é esperado em cada nível. Se não houver nada escrito, pergunte ao seu gestor."
+        }
+      ]
+    },
+    {
+      "id": "m9-l4",
+      "numero": "9.4",
+      "titulo": "Burnout: sinais e limites",
+      "ideia": "Burnout não é falta de resiliência. É o efeito de um trabalho que esgota mais do que recupera.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "As três dimensões",
+          "corpo": "Christina Maslach, psicóloga de Berkeley que estuda o tema desde os anos 1970, descreve o burnout em três dimensões:\n\n1. **Exaustão:** cansaço que não passa com uma noite de sono ou um fim de semana.\n2. **Cinismo** (distanciamento): \"tanto faz\", \"pra quê, se vai quebrar de novo\". A pessoa se protege deixando de se importar.\n3. **Eficácia reduzida:** a sensação de não estar entregando nada que valha, mesmo trabalhando muito.\n\nA OMS classifica o burnout como um fenômeno ocupacional: ele vem do trabalho, e não da fraqueza de quem o sente."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O que o líder pode fazer",
+          "corpo": "Maslach e Michael Leiter apontam seis áreas do trabalho ligadas ao burnout. Quase todas estão, em parte, nas suas mãos:\n\n- **Carga:** volume e on-call. Você decide o que entra na sprint.\n- **Controle:** autonomia sobre como trabalhar (Módulo 7).\n- **Reconhecimento:** o esforço é visto?\n- **Comunidade:** o time se apoia?\n- **Justiça:** as decisões parecem justas?\n- **Valores:** o trabalho faz sentido para a pessoa?\n\nE o que **não** é seu papel: diagnosticar ou fazer terapia. Se os sinais forem fortes ou persistentes, ou se a pessoa falar em desespero, encaminhe: programa de apoio da empresa, RH, um profissional de saúde. Encaminhar é cuidar, e não se livrar do problema."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Que dimensão?",
+          "instrucao": "Classifique cada sinal pela dimensão do burnout de Maslach.",
+          "categorias": [
+            "Exaustão",
+            "Cinismo",
+            "Eficácia reduzida"
+          ],
+          "itens": [
+            {
+              "id": "pra-que",
+              "texto": "\"Pra que eu vou escrever o postmortem, se ninguém lê?\"",
+              "correta": 1,
+              "porque": "Distanciamento: deixar de se importar como forma de proteção."
+            },
+            {
+              "id": "fim-semana",
+              "texto": "Volta de um feriado prolongado tão cansado quanto saiu.",
+              "correta": 0,
+              "porque": "Cansaço que o descanso não recupera."
+            },
+            {
+              "id": "nada",
+              "texto": "\"Trabalhei 12 horas e parece que não fiz nada.\"",
+              "correta": 2,
+              "porque": "A sensação de que o esforço não vira resultado."
+            },
+            {
+              "id": "piada",
+              "texto": "Faz piadas amargas sobre a empresa em todas as reuniões.",
+              "correta": 1,
+              "porque": "Cinismo que aparece como humor."
+            },
+            {
+              "id": "erro",
+              "texto": "Começa a errar em coisas que sempre fez de olhos fechados.",
+              "correta": 0,
+              "porque": "Exaustão afeta atenção e memória. (Pode aparecer junto da eficácia reduzida.)"
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Descubra quais recursos de apoio a sua empresa oferece (programa de assistência, plano de saúde mental, licenças) e anote onde encontrá-los. Você vai precisar disso na hora certa."
+        }
+      ]
+    },
+    {
+      "id": "m9-l5",
+      "numero": "9.5",
+      "titulo": "Quem está indo embora, e quem está sendo visto",
+      "ideia": "Reconhecimento consistente e atenção aos sinais evitam a maior parte das saídas-surpresa.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Sinais de risco de saída",
+          "corpo": "Alguns sinais costumam aparecer meses antes de um pedido de demissão:\n\n- Para de propor ideias e de discordar. Faz só o pedido.\n- Deixa de falar do futuro (\"no ano que vem a gente podia...\").\n- Perdeu algo recentemente: uma promoção, um projeto, um colega próximo que saiu.\n- Muda o padrão de participação, como na Lição 3.5.\n\nO que **não** fazer: vigiar perfil em rede social, horário de login ou buscas por vagas. Além de invasivo, destrói a confiança se a pessoa descobrir. O caminho é o mesmo de sempre: perguntar. A stay interview do Módulo 4 é a ferramenta certa."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Reconhecimento e celebração",
+          "corpo": "Rituais leves e consistentes funcionam melhor do que grandes prêmios ocasionais:\n\n- **Na retro:** um momento curto de \"quem me ajudou nesta sprint\". Cada pessoa agradece alguém, por algo específico.\n- **Marcos:** primeiro deploy de alguém novo, um ano de casa, uma migração concluída. Uma mensagem no canal do time, com o comportamento (Módulo 5), já basta.\n- **Para cima:** conte ao seu gestor, por escrito, o que alguém do time fez. Muitas vezes é isso que pesa numa promoção.\n\nE cuidado com o desequilíbrio: repare se você reconhece sempre as mesmas pessoas. Quem trabalha em silêncio costuma ser quem menos aparece."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Mapa de reconhecimento",
+          "instrucao": "Olhe para as últimas 4 semanas.",
+          "campos": [
+            {
+              "id": "mais",
+              "rotulo": "Quem você mais reconheceu (iniciais)?",
+              "exemplo": "B. e L."
+            },
+            {
+              "id": "menos",
+              "rotulo": "Quem você menos reconheceu, e o que essa pessoa fez que merecia ser visto?",
+              "exemplo": "R.: montou a matriz de testes do fiscal sem ninguém pedir."
+            },
+            {
+              "id": "ritual",
+              "rotulo": "Um ritual leve que você vai começar",
+              "exemplo": "Dois minutos de \"quem me ajudou\" no fim de cada retro."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Mande, nesta semana, um reconhecimento específico para a pessoa que você menos reconheceu, e um e-mail ao seu gestor contando o que ela fez."
+        }
+      ]
+    },
+    {
+      "id": "m9-simulado",
+      "numero": "Simulado",
+      "titulo": "O Thiago no limite",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m9-cenario-thiago-limite"
+        }
+      ]
+    },
+    {
+      "id": "m9-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m9-q1",
+              "enunciado": "Segundo o modelo 70-20-10, de onde vem a maior parte do desenvolvimento profissional?",
+              "alternativas": [
+                {
+                  "texto": "De cursos e certificações.",
+                  "correta": false,
+                  "explicacao": "Educação formal é cerca de 10%. Útil, mas a menor parte."
+                },
+                {
+                  "texto": "De experiências desafiadoras no trabalho.",
+                  "correta": true,
+                  "explicacao": "Projetos novos, responsabilidades maiores, problemas difíceis. Por isso abrir portas é o principal papel do líder no desenvolvimento."
+                },
+                {
+                  "texto": "De mentoria.",
+                  "correta": false,
+                  "explicacao": "Relacionamentos são cerca de 20%. Importantes, mas não a maior parte."
+                },
+                {
+                  "texto": "De avaliações de desempenho.",
+                  "correta": false,
+                  "explicacao": "Avaliações podem orientar, mas não são onde o desenvolvimento acontece."
+                }
+              ]
+            },
+            {
+              "id": "m9-q2",
+              "enunciado": "Qual destes é o melhor objetivo para um PDI?",
+              "alternativas": [
+                {
+                  "texto": "\"Crescer tecnicamente.\"",
+                  "correta": false,
+                  "explicacao": "Vago demais. Não dá para saber se aconteceu."
+                },
+                {
+                  "texto": "\"Fazer a certificação AWS.\"",
+                  "correta": false,
+                  "explicacao": "É uma ação 10, não um objetivo."
+                },
+                {
+                  "texto": "\"Liderar tecnicamente um projeto de ponta a ponta nos próximos 9 meses.\"",
+                  "correta": true,
+                  "explicacao": "Concreto, ligado a uma experiência real e com prazo."
+                },
+                {
+                  "texto": "\"Ser promovido.\"",
+                  "correta": false,
+                  "explicacao": "É um resultado que não depende só da pessoa. Melhor um objetivo de desenvolvimento que leve até lá."
+                }
+              ]
+            },
+            {
+              "id": "m9-q3",
+              "enunciado": "Uma pessoa diz que quer ser gestora porque \"é o único jeito de crescer aqui\". O que você faz?",
+              "alternativas": [
+                {
+                  "texto": "Começa a preparar a pessoa para gestão.",
+                  "correta": false,
+                  "explicacao": "Ela pode estar escolhendo gestão por falta de opção, e não por vontade."
+                },
+                {
+                  "texto": "Explica as duas trilhas, descreve o dia a dia de cada uma e oferece um teste pequeno.",
+                  "correta": true,
+                  "explicacao": "Ajuda a pessoa a escolher com informação. E, se não houver trilha técnica na empresa, você é honesto sobre isso."
+                },
+                {
+                  "texto": "Diz que ela não tem perfil de gestora.",
+                  "correta": false,
+                  "explicacao": "Uma suposição que fecha uma porta sem conversa."
+                },
+                {
+                  "texto": "Diz que gestão é ruim e que ela deveria seguir técnica.",
+                  "correta": false,
+                  "explicacao": "É a sua experiência, não a dela."
+                }
+              ]
+            },
+            {
+              "id": "m9-q4",
+              "enunciado": "\"Pra que escrever o postmortem, se ninguém lê?\" é sinal de qual dimensão do burnout?",
+              "alternativas": [
+                {
+                  "texto": "Exaustão.",
+                  "correta": false,
+                  "explicacao": "Exaustão é o cansaço que não passa."
+                },
+                {
+                  "texto": "Cinismo.",
+                  "correta": true,
+                  "explicacao": "Distanciamento como proteção: deixar de se importar."
+                },
+                {
+                  "texto": "Eficácia reduzida.",
+                  "correta": false,
+                  "explicacao": "Seria a sensação de que o esforço não gera resultado."
+                },
+                {
+                  "texto": "Nenhuma. É só uma reclamação.",
+                  "correta": false,
+                  "explicacao": "Uma vez, talvez. Como padrão, é um sinal."
+                }
+              ]
+            },
+            {
+              "id": "m9-q5",
+              "enunciado": "Alguém do time diz que não consegue mais dormir e que \"não vê saída\". O que fazer?",
+              "alternativas": [
+                {
+                  "texto": "Dar uns dias de folga e não tocar mais no assunto.",
+                  "correta": false,
+                  "explicacao": "A folga pode ajudar, mas esse sinal pede mais do que descanso."
+                },
+                {
+                  "texto": "Tentar resolver você mesmo, conversando todos os dias.",
+                  "correta": false,
+                  "explicacao": "Cuidado é importante, mas você não é terapeuta, e pode atrasar a ajuda certa."
+                },
+                {
+                  "texto": "Acolher, levar a sério, ajudar a pessoa a chegar ao apoio profissional (programa da empresa, profissional de saúde, CVV pelo 188) e ajustar o trabalho.",
+                  "correta": true,
+                  "explicacao": "Encaminhar é cuidar. Você ajusta o que é seu (o trabalho) e conecta a pessoa a quem pode ajudar no resto."
+                },
+                {
+                  "texto": "Avisar o time para todos ficarem de olho.",
+                  "correta": false,
+                  "explicacao": "Expõe a pessoa sem o consentimento dela."
+                }
+              ]
+            },
+            {
+              "id": "m9-q6",
+              "enunciado": "Qual é a forma mais adequada de perceber se alguém está pensando em sair?",
+              "alternativas": [
+                {
+                  "texto": "Monitorar o LinkedIn da pessoa.",
+                  "correta": false,
+                  "explicacao": "Invasivo, pouco confiável, e destrói a confiança se ela descobrir."
+                },
+                {
+                  "texto": "Prestar atenção a mudanças de participação e perguntar diretamente, como numa stay interview.",
+                  "correta": true,
+                  "explicacao": "Observar sinais e perguntar com cuidado é eficaz e respeitoso."
+                },
+                {
+                  "texto": "Olhar os horários de login.",
+                  "correta": false,
+                  "explicacao": "Vigilância não é liderança."
+                },
+                {
+                  "texto": "Esperar o ciclo de avaliação.",
+                  "correta": false,
+                  "explicacao": "Quase sempre é tarde demais."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m9-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 9",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "O que você sabe sobre os sonhos de cada pessoa do seu time? De quem você não sabe nada?",
+            "Qual foi a experiência que mais te fez crescer na carreira? Alguém abriu essa porta para você?",
+            "Quem do seu time está mais perto do esgotamento agora? Que sinais você vê?",
+            "Que parte do trabalho do seu time depende de alguém que, se saísse amanhã, seria uma surpresa?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m9-missao",
+      "numero": "Missão",
+      "titulo": "Uma conversa de carreira de verdade",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "Uma conversa de carreira de verdade",
+          "contexto": "Faça a primeira conversa de carreira (história de vida) com uma pessoa do time e comece um PDI com ela.",
+          "passos": [
+            "Avise a pessoa antes do que se trata e reserve 45 minutos sem pauta de trabalho.",
+            "Peça a história dela: da escola até aqui, e o porquê de cada escolha.",
+            "Pergunte o que ela mais gostou e o que menos gostou em cada fase.",
+            "Combinem a data da segunda conversa (sonhos).",
+            "Depois da segunda, montem juntos um PDI com ações 70, 20 e 10."
+          ],
+          "pergunta": "Em até 3 linhas: o que você descobriu sobre essa pessoa que não sabia, e o que isso muda no que você vai oferecer a ela.",
+          "conquista": {
+            "titulo": "Primeira conversa de carreira",
+            "mensagem": "Você trocou o formulário pela pergunta. Para quem estava do outro lado, foi a primeira vez que alguém quis saber."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Morgan McCall, Michael Lombardo e Ann Morrison, *The Lessons of Experience* (1988); e Lombardo e Eichinger, *The Career Architect Development Planner* (1996). Origem do 70-20-10.",
+    "Kim Scott, *Radical Candor* (2017), cap. 6. As três conversas de carreira de Russ Laraway.",
+    "Christina Maslach e Michael Leiter, *The Burnout Challenge* (2022).",
+    "Organização Mundial da Saúde, CID-11, QD85 \"Burnout\" (2019). Fenômeno ocupacional.",
+    "Will Larson, *Staff Engineer* (2021). Os arquétipos da trilha técnica.",
+    "Tanya Reilly, *The Staff Engineer's Path* (2022).",
+    "CVV, Centro de Valorização da Vida: 188 ou cvv.org.br. Apoio emocional gratuito, 24 horas."
+  ]
+}

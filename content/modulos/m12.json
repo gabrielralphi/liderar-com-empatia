@@ -1,0 +1,540 @@
+{
+  "moduloId": "m12",
+  "licoes": [
+    {
+      "id": "m12-l1",
+      "numero": "12.1",
+      "titulo": "Os primeiros 30 dias: ouvir",
+      "ideia": "Antes de mudar qualquer coisa, entenda por que ela é como é.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "O Paulo te conta que o time de Antifraude, com cinco pessoas, vai passar para a sua liderança no mês que vem, junto com Pagamentos.\n\nVocê já ouviu que o processo de deploy deles é lento, que os testes são frágeis e que a Marina, a sênior, \"manda em tudo\".",
+          "pergunta": "Qual o seu primeiro movimento?",
+          "opcoes": [
+            "Montar um plano de melhorias para apresentar na primeira semana.",
+            "Conversar com cada pessoa antes de propor qualquer coisa.",
+            "Observar em silêncio por um mês."
+          ],
+          "devolutiva": "O que você ouviu é a versão de quem está de fora. Um plano de melhorias na primeira semana diz ao time: \"já decidi o que há de errado com vocês\". Observar em silêncio, por outro lado, deixa as pessoas ansiosas. O caminho do meio é ouvir ativamente, e dizer que é isso que você está fazendo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O listening tour",
+          "corpo": "Michael Watkins, em *Os primeiros 90 dias*, recomenda começar com um ciclo de conversas estruturadas, o **listening tour**. Com cada pessoa do time e com os principais stakeholders, faça as mesmas perguntas:\n\n1. O que está funcionando bem e não devemos mudar?\n2. Qual o maior desafio do time hoje?\n3. Que oportunidade ninguém está aproveitando?\n4. Se você fosse eu, no que focaria primeiro?\n5. O que eu deveria saber e ainda não perguntei?\n\nAs mesmas perguntas para todos permitem comparar as respostas. Onde todos concordam, há um consenso. Onde discordam, há algo a entender.\n\nE feche o ciclo: em 3 ou 4 semanas, conte ao time o que você ouviu e o que vai fazer com isso."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Primeiros 30 dias: faz ou espera?",
+          "instrucao": "Classifique cada ação para o primeiro mês num time novo.",
+          "categorias": [
+            "Fazer agora",
+            "Esperar ter contexto"
+          ],
+          "itens": [
+            {
+              "id": "1-1",
+              "texto": "Marcar uma 1:1 com cada pessoa do time.",
+              "correta": 0,
+              "porque": "É a base do listening tour. Comece na primeira semana."
+            },
+            {
+              "id": "processo",
+              "texto": "Trocar o processo de deploy, que parece lento.",
+              "correta": 1,
+              "porque": "Ele pode ser lento por um motivo que você ainda não conhece, como uma exigência regulatória."
+            },
+            {
+              "id": "stakeholders",
+              "texto": "Conversar com quem depende do time: PM, suporte, times vizinhos.",
+              "correta": 0,
+              "porque": "Eles mostram o que o time entrega e o que falta, do lado de fora."
+            },
+            {
+              "id": "reorg",
+              "texto": "Redistribuir as responsabilidades entre as pessoas.",
+              "correta": 1,
+              "porque": "Mexer em papéis sem conhecer as pessoas costuma gerar perdas que você não previu."
+            },
+            {
+              "id": "quickwin",
+              "texto": "Resolver um incômodo pequeno que todos citaram nas conversas.",
+              "correta": 0,
+              "porque": "Uma vitória rápida, escolhida a partir do que o time disse, mostra que ouvir leva a ação."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escreva as cinco perguntas do listening tour num documento. Mesmo no seu time atual, faça-as a duas pessoas nesta semana: as respostas podem te surpreender."
+        }
+      ]
+    },
+    {
+      "id": "m12-l2",
+      "numero": "12.2",
+      "titulo": "O plano 30-60-90",
+      "ideia": "Aprender, contribuir, liderar. Nessa ordem.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Três fases",
+          "corpo": "Um plano 30-60-90 divide os primeiros meses (num cargo novo, num time novo, ou num novo ciclo) em três fases:\n\n- **Dias 1 a 30, aprender:** listening tour, entender o sistema, o produto, as pessoas e os stakeholders. Entrega: um diagnóstico escrito.\n- **Dias 31 a 60, contribuir:** uma ou duas vitórias rápidas, escolhidas a partir do diagnóstico. Rituais funcionando: 1:1s, retros, acordos.\n- **Dias 61 a 90, liderar:** as mudanças maiores, combinadas com o time e com o seu gestor. Metas para o próximo trimestre.\n\nCada fase tem **poucos objetivos** (dois ou três) e um **sinal de sucesso** observável. \"Melhorar a comunicação\" não é um sinal. \"O time sabe, sem perguntar, qual é a prioridade da semana\" é."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "Os objetivos dos primeiros 30 dias",
+          "versoes": [
+            {
+              "rotulo": "Versão A: a lista de desejos",
+              "tom": "ruim",
+              "texto": "\"Melhorar a qualidade do código. Aumentar a velocidade. Implementar OKRs. Reduzir incidentes. Fortalecer a cultura do time.\"",
+              "consequencia": "Cinco objetivos, nenhum mensurável, todos para o mês 1. Em 30 dias, você não sabe se avançou."
+            },
+            {
+              "rotulo": "Versão B: poucos e observáveis",
+              "tom": "bom",
+              "texto": "\"1. Ter feito 1:1 com as 5 pessoas e com 4 stakeholders, com as mesmas 5 perguntas. 2. Publicar, no dia 30, um diagnóstico de uma página, revisado pelo time. Sinal de sucesso: o time diz que o diagnóstico é justo.\"",
+              "consequencia": "Dois objetivos, factíveis e verificáveis. O diagnóstico vira a base do mês 2."
+            }
+          ]
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Rascunhe o seu plano",
+          "instrucao": "Pense no seu time hoje (ou num time que você vai assumir). Escreva um objetivo e um sinal de sucesso para cada fase.",
+          "campos": [
+            {
+              "id": "d30",
+              "rotulo": "Dias 1 a 30: aprender",
+              "exemplo": "Listening tour com o time e 4 stakeholders. Sinal: diagnóstico de uma página publicado e revisado pelo time."
+            },
+            {
+              "id": "d60",
+              "rotulo": "Dias 31 a 60: contribuir",
+              "exemplo": "Reduzir o tempo de deploy de 2 horas para 30 minutos. Sinal: três deploys seguidos dentro do novo tempo."
+            },
+            {
+              "id": "d90",
+              "rotulo": "Dias 61 a 90: liderar",
+              "exemplo": "Acordos de trabalho escritos pelo time e OKRs do próximo trimestre. Sinal: o time apresenta os OKRs, e não eu."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Mostre o seu rascunho ao seu gestor e pergunte: \"Isso está alinhado com o que você espera de mim nos próximos três meses?\""
+        }
+      ]
+    },
+    {
+      "id": "m12-l3",
+      "numero": "12.3",
+      "titulo": "Hábitos que sustentam",
+      "ideia": "O que você aprendeu neste curso só vira liderança se virar rotina.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "A semana do líder",
+          "corpo": "Quase tudo que você viu neste curso cabe numa rotina semanal:\n\n- **1:1s toda semana** (Módulo 4), com a pauta da pessoa.\n- **Um feedback específico por dia**, reconhecimento incluído (Módulo 5).\n- **Um bloco de foco protegido** para o seu trabalho e para pensar (Módulo 1).\n- **Uma revisão semanal de 30 minutos, na sexta:** o que delegou e como foi, quem você não ouviu, qual conversa difícil está adiando, como está a sua energia (Módulos 2, 7, 8).\n- **Uma retro a cada duas semanas**, com ações e donos (Módulos 6 e 11).\n\nBJ Fogg, em *Hábitos mínimos*, recomenda começar pequeno e ancorar o hábito novo num que já existe: \"depois do café de sexta, faço a revisão semanal\"."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "A sua revisão semanal",
+          "instrucao": "Monte as perguntas da sua revisão de sexta. Comece com estas, e adapte.",
+          "campos": [
+            {
+              "id": "ouvi",
+              "rotulo": "Quem eu não ouvi esta semana?",
+              "exemplo": "O Caio. Ele estava quieto na retro, e eu não perguntei."
+            },
+            {
+              "id": "adiando",
+              "rotulo": "Que conversa estou adiando?",
+              "exemplo": "Falar com o Bruno sobre o tom dos code reviews."
+            },
+            {
+              "id": "delegar",
+              "rotulo": "O que eu fiz que outra pessoa poderia ter feito?",
+              "exemplo": "A revisão do pipeline. A Letícia teria feito, e aprendido."
+            },
+            {
+              "id": "energia",
+              "rotulo": "Como está a minha energia, de 1 a 5? Por quê?",
+              "exemplo": "3. Muitas reuniões na quarta, nenhum tempo de foco."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Marque na agenda, toda sexta, 30 minutos chamados \"Revisão semanal\". Faça a primeira nesta sexta."
+        }
+      ]
+    },
+    {
+      "id": "m12-l4",
+      "numero": "12.4",
+      "titulo": "O seu manual de usuário",
+      "ideia": "Dizer ao time como você funciona poupa meses de adivinhação.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O README do líder",
+          "corpo": "Muitos líderes de tecnologia escrevem um **manual de usuário** (ou *README*): uma página que conta ao time como você trabalha. Ele costuma ter:\n\n- **Como eu trabalho:** horários, como prefiro receber informação, quando respondo mensagens.\n- **O que eu valorizo:** o que espero do time, e o que o time pode esperar de mim.\n- **Meus pontos cegos:** o que costumo fazer sem perceber, e como me avisar.\n- **Como me dar feedback:** e um pedido explícito para que deem.\n\nO cuidado: o manual é um começo de conversa, e não um contrato que o time precisa seguir. E ele envelhece: revise a cada seis meses, com a ajuda do time."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Rascunhe o seu manual",
+          "instrucao": "Escreva uma versão curta. Seja honesto, principalmente nos pontos cegos.",
+          "campos": [
+            {
+              "id": "como",
+              "rotulo": "Como eu trabalho",
+              "exemplo": "Penso melhor por escrito. Se for complexo, me mande um texto antes da reunião. Respondo mensagens em até 4 horas úteis."
+            },
+            {
+              "id": "valores",
+              "rotulo": "O que eu valorizo",
+              "exemplo": "Ouvir \"não sei\" cedo vale mais que ouvir \"está tudo certo\" tarde."
+            },
+            {
+              "id": "pontos-cegos",
+              "rotulo": "Meus pontos cegos",
+              "exemplo": "Quando estou ansioso com prazo, entro no código em vez de perguntar como posso ajudar. Se eu fizer isso, me avise."
+            },
+            {
+              "id": "feedback",
+              "rotulo": "Como me dar feedback",
+              "exemplo": "Na 1:1, a qualquer momento. Prefiro saber na hora a descobrir na avaliação."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Compartilhe o manual com o time e peça, na próxima retro: \"O que está errado aqui? O que falta?\""
+        }
+      ]
+    },
+    {
+      "id": "m12-l5",
+      "numero": "12.5",
+      "titulo": "Feedback sobre a sua liderança",
+      "ideia": "O líder é a pessoa do time que menos recebe feedback honesto. A não ser que peça.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Pedir de um jeito que dá para responder",
+          "corpo": "\"Algum feedback para mim?\" quase sempre recebe \"não, tudo ótimo\". A diferença de poder faz parecer arriscado criticar o líder.\n\nTrês jeitos de facilitar:\n\n- **Pergunte algo específico:** \"O que eu poderia ter feito diferente na reunião com a Fernanda?\" (Kim Scott sugere: \"O que eu posso fazer, ou parar de fazer, que tornaria mais fácil trabalhar comigo?\")\n- **Aguente o silêncio:** conte até seis antes de falar de novo.\n- **Reaja bem à primeira crítica:** agradeça, não se justifique, e mostre o que mudou. É o que decide se haverá uma segunda.\n\nE, a cada trimestre, uma **pesquisa anônima** curta (há uma de 7 perguntas no Kit do líder) mostra tendências que as conversas não mostram."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A primeira crítica",
+          "versoes": [
+            {
+              "rotulo": "Versão A: a justificativa",
+              "tom": "ruim",
+              "texto": "Letícia: \"Às vezes você muda a prioridade no meio da sprint sem explicar.\"\nLíder: \"Mas isso vem de cima, não é escolha minha. E eu sempre explico no canal.\"",
+              "consequencia": "A Letícia diz \"tá, entendi\". Foi a última vez que ela deu um feedback."
+            },
+            {
+              "rotulo": "Versão B: o agradecimento",
+              "tom": "bom",
+              "texto": "Líder: \"Obrigado por falar. Você tem um exemplo recente?\" (Ela dá.) \"Faz sentido. Daqui para frente, toda mudança de prioridade vem com o porquê, por escrito. Se eu esquecer, me cobra.\"",
+              "consequencia": "Duas semanas depois, a Letícia comenta que as mudanças estão mais claras. E traz outro ponto, sem você pedir."
+            }
+          ]
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "Na prática",
+          "questoes": [
+            {
+              "id": "m12-l5-q1",
+              "enunciado": "A pesquisa anônima do trimestre mostra que 3 de 6 pessoas não se sentem à vontade para discordar de você. Qual o melhor próximo passo?",
+              "alternativas": [
+                {
+                  "texto": "Perguntar, nas 1:1s, quem respondeu isso.",
+                  "correta": false,
+                  "explicacao": "Destrói o anonimato, e confirma exatamente o medo das pessoas."
+                },
+                {
+                  "texto": "Compartilhar o resultado com o time, agradecer e pedir ajuda para entender: \"O que eu faço que deixa difícil discordar?\"",
+                  "correta": true,
+                  "explicacao": "Mostra que você leu, que não vai punir, e que quer mudar."
+                },
+                {
+                  "texto": "Esperar a próxima pesquisa para ver se foi um ponto fora da curva.",
+                  "correta": false,
+                  "explicacao": "Três de seis é metade do time. Esperar sinaliza que a pesquisa não muda nada."
+                },
+                {
+                  "texto": "Explicar ao time que você sempre está aberto a opiniões.",
+                  "correta": false,
+                  "explicacao": "O dado diz que o time não sente isso. Afirmar o contrário não muda a experiência deles."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Na próxima 1:1 com cada pessoa, pergunte: \"O que eu posso fazer, ou parar de fazer, que tornaria mais fácil trabalhar comigo?\" E aguente o silêncio."
+        }
+      ]
+    },
+    {
+      "id": "m12-simulado",
+      "numero": "Simulado",
+      "titulo": "O time novo",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m12-cenario-time-novo"
+        }
+      ]
+    },
+    {
+      "id": "m12-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m12-q1",
+              "enunciado": "Qual o objetivo principal dos primeiros 30 dias num time novo?",
+              "alternativas": [
+                {
+                  "texto": "Mostrar resultados rápidos para o gestor.",
+                  "correta": false,
+                  "explicacao": "Resultados vêm depois. Sem contexto, eles podem ser os errados."
+                },
+                {
+                  "texto": "Aprender: entender pessoas, sistema, produto e stakeholders.",
+                  "correta": true,
+                  "explicacao": "É a fase de aprender. Feche com um diagnóstico escrito."
+                },
+                {
+                  "texto": "Implementar os processos que funcionaram no time anterior.",
+                  "correta": false,
+                  "explicacao": "O que funcionou lá pode não fazer sentido aqui."
+                },
+                {
+                  "texto": "Identificar quem tem baixa performance.",
+                  "correta": false,
+                  "explicacao": "Julgar pessoas antes de entender o contexto é um erro clássico."
+                }
+              ]
+            },
+            {
+              "id": "m12-q2",
+              "enunciado": "Por que fazer as mesmas perguntas para todos no listening tour?",
+              "alternativas": [
+                {
+                  "texto": "Para economizar tempo.",
+                  "correta": false,
+                  "explicacao": "Ajuda, mas não é o principal."
+                },
+                {
+                  "texto": "Para poder comparar as respostas e ver onde há consenso e onde há divergência.",
+                  "correta": true,
+                  "explicacao": "Onde todos concordam, há algo claro. Onde discordam, há algo a investigar."
+                },
+                {
+                  "texto": "Para ninguém se sentir tratado de forma diferente.",
+                  "correta": false,
+                  "explicacao": "Pode ajudar, mas não é o principal motivo."
+                },
+                {
+                  "texto": "Porque é o que o livro manda.",
+                  "correta": false,
+                  "explicacao": "Há uma razão prática: comparar."
+                }
+              ]
+            },
+            {
+              "id": "m12-q3",
+              "enunciado": "Qual destes é um bom sinal de sucesso para os dias 31 a 60?",
+              "alternativas": [
+                {
+                  "texto": "\"Melhorar a comunicação do time.\"",
+                  "correta": false,
+                  "explicacao": "Vago. Como você saberia que aconteceu?"
+                },
+                {
+                  "texto": "\"Três deploys seguidos em menos de 30 minutos.\"",
+                  "correta": true,
+                  "explicacao": "Observável, verificável e ligado a um problema real."
+                },
+                {
+                  "texto": "\"Ser respeitado pelo time.\"",
+                  "correta": false,
+                  "explicacao": "Importante, mas não verificável assim."
+                },
+                {
+                  "texto": "\"Trabalhar mais horas que no mês anterior.\"",
+                  "correta": false,
+                  "explicacao": "Horas não são resultado, e não são sustentáveis."
+                }
+              ]
+            },
+            {
+              "id": "m12-q4",
+              "enunciado": "Qual o maior risco de um manual de usuário do líder?",
+              "alternativas": [
+                {
+                  "texto": "Ser longo demais.",
+                  "correta": false,
+                  "explicacao": "Pode acontecer, mas não é o maior risco."
+                },
+                {
+                  "texto": "Virar um contrato que o time precisa seguir, em vez de começo de conversa.",
+                  "correta": true,
+                  "explicacao": "O manual é uma oferta de transparência, e não uma lista de exigências."
+                },
+                {
+                  "texto": "Expor pontos fracos do líder.",
+                  "correta": false,
+                  "explicacao": "Expor pontos cegos é justamente o valor do manual."
+                },
+                {
+                  "texto": "O time não ler.",
+                  "correta": false,
+                  "explicacao": "Pode acontecer, por isso vale conversar sobre ele numa retro."
+                }
+              ]
+            },
+            {
+              "id": "m12-q5",
+              "enunciado": "Você pede feedback e a Letícia faz uma crítica. Qual a melhor reação?",
+              "alternativas": [
+                {
+                  "texto": "Explicar o contexto, para ela entender por que você agiu assim.",
+                  "correta": false,
+                  "explicacao": "Soa como defesa, e ensina que criticar não adianta."
+                },
+                {
+                  "texto": "Agradecer, pedir um exemplo e dizer o que vai mudar.",
+                  "correta": true,
+                  "explicacao": "A reação à primeira crítica decide se haverá uma segunda."
+                },
+                {
+                  "texto": "Agradecer e mudar de assunto.",
+                  "correta": false,
+                  "explicacao": "Melhor que se defender, mas sem mostrar que algo vai mudar."
+                },
+                {
+                  "texto": "Pedir que ela traga a crítica por escrito.",
+                  "correta": false,
+                  "explicacao": "Formaliza demais, e desestimula."
+                }
+              ]
+            },
+            {
+              "id": "m12-q6",
+              "enunciado": "Segundo BJ Fogg, qual a melhor forma de criar um hábito novo de liderança?",
+              "alternativas": [
+                {
+                  "texto": "Força de vontade e disciplina.",
+                  "correta": false,
+                  "explicacao": "Força de vontade acaba. Fogg propõe o contrário."
+                },
+                {
+                  "texto": "Começar pequeno e ancorar num hábito que já existe.",
+                  "correta": true,
+                  "explicacao": "\"Depois do café de sexta, faço a revisão semanal.\" Pequeno e ancorado."
+                },
+                {
+                  "texto": "Mudar vários hábitos ao mesmo tempo, para ganhar ritmo.",
+                  "correta": false,
+                  "explicacao": "Mudar muito de uma vez costuma não durar."
+                },
+                {
+                  "texto": "Esperar a motivação certa.",
+                  "correta": false,
+                  "explicacao": "A motivação oscila. O hábito precisa funcionar sem ela."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 12",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Olhando para os 12 módulos, qual foi a ideia que mais mudou a forma como você lidera?",
+            "Que hábito você começou durante o curso e quer manter? O que pode fazer você abandoná-lo?",
+            "Se o seu time escrevesse o seu manual de usuário, o que estaria diferente do que você escreveu?",
+            "Daqui a 90 dias, como você vai saber que está liderando melhor?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12-missao",
+      "numero": "Missão",
+      "titulo": "O seu plano 30-60-90",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "O seu plano 30-60-90",
+          "contexto": "Monte o seu plano para os próximos 90 dias e combine-o com o seu gestor.",
+          "passos": [
+            "Faça o listening tour: as cinco perguntas, com pelo menos três pessoas do time e dois stakeholders.",
+            "Escreva um diagnóstico de uma página: o que funciona, os maiores desafios, as oportunidades.",
+            "Defina dois ou três objetivos por fase (aprender, contribuir, liderar), cada um com um sinal de sucesso observável.",
+            "Mostre o plano ao seu gestor e ajuste o que for preciso.",
+            "Marque, na agenda, as revisões dos dias 30, 60 e 90."
+          ],
+          "pergunta": "Em até 3 linhas: qual o objetivo mais importante do seu plano, e qual o maior risco de não cumpri-lo?",
+          "conquista": {
+            "titulo": "Plano 30-60-90 feito",
+            "mensagem": "Você terminou o curso com um plano, e não só com anotações. Agora é a parte mais difícil, e a mais importante: os próximos 90 dias."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Michael D. Watkins, *Os primeiros 90 dias* (*The First 90 Days*, edição revista de 2013).",
+    "Camille Fournier, *The Manager's Path* (2017). Capítulos sobre assumir um time.",
+    "BJ Fogg, *Hábitos mínimos* (*Tiny Habits*, 2019).",
+    "Kim Scott, *Empatia assertiva* (*Radical Candor*, 2017). Como pedir feedback.",
+    "Lara Hogan, *Resilient Management* (2019). Manual de usuário do líder.",
+    "Julie Zhuo, *The Making of a Manager* (2019)."
+  ]
+}

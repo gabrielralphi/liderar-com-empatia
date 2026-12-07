@@ -6,7 +6,7 @@ import { Card, Rotulo } from "@/components/ui/card";
 import { RadarLideranca } from "@/components/ui/radar";
 import { Button } from "@/components/ui/button";
 import { conteudos, modulos } from "@/lib/content";
-import { progressoModulo, proximaLicao } from "@/lib/progresso";
+import { MODULOS_PARA_RADAR_DO_MEIO, moduloFinalLiberado, modulosConcluidos, progressoModulo, proximaLicao } from "@/lib/progresso";
 import { dataReaberturaCarta } from "@/lib/onboarding";
 import { sequenciaAtual } from "@/lib/sequencia";
 
@@ -19,11 +19,16 @@ export default function Hoje() {
   const lider = useLider();
   // Primeiro módulo da trilha que já tem conteúdo e ainda não foi concluído.
   const ordem = lider.perfil?.trilha?.map((t) => t.moduloId) ?? modulos.map((m) => m.id);
-  const proximoId = ordem.find((id) => conteudos[id] && progressoModulo(conteudos[id], lider.progresso, lider.missoes) < 1);
+  const finalLiberado = moduloFinalLiberado(conteudos, lider.progresso, lider.missoes);
+  const proximoId = ordem.find(
+    (id) => conteudos[id] && (id !== "m12" || finalLiberado) && progressoModulo(conteudos[id], lider.progresso, lider.missoes) < 1,
+  );
   const proximo = modulos.find((m) => m.id === proximoId);
   const licao = proximo ? proximaLicao(conteudos[proximo.id], lider.progresso, lider.missoes) : null;
   const missaoAberta = lider.missoes.find((m) => m.status !== "feita");
   const inicio = lider.diagnosticos.find((d) => d.momento === "inicio");
+  const meio = lider.diagnosticos.find((d) => d.momento === "meio");
+  const pedeRadarDoMeio = !meio && modulosConcluidos(conteudos, lider.progresso, lider.missoes).length >= MODULOS_PARA_RADAR_DO_MEIO;
   const seq = sequenciaAtual(lider.diasAtivos);
   const reabre = dataReaberturaCarta(lider.perfil!.iniciadoEm).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
 
@@ -33,6 +38,20 @@ export default function Hoje() {
         <h1 className="text-3xl">{saudacao()}.</h1>
         <p className="mt-2 text-texto-suave">Uma coisa por dia já muda a semana do seu time.</p>
       </div>
+
+      {pedeRadarDoMeio && (
+        <Card className="border-2 border-primaria">
+          <Rotulo>Meio do caminho</Rotulo>
+          <p className="mt-2 font-serif text-2xl font-semibold">Hora do radar do meio</p>
+          <p className="mt-1 text-texto-suave">
+            Você concluiu {MODULOS_PARA_RADAR_DO_MEIO} módulos. Refaça o diagnóstico (3 minutos) e veja o seu radar de hoje sobre o do
+            primeiro dia.
+          </p>
+          <Button asChild className="mt-4">
+            <Link href="/diagnostico/meio">Refazer o diagnóstico</Link>
+          </Button>
+        </Card>
+      )}
 
       <Card>
         <Rotulo>Próximo passo</Rotulo>
@@ -48,11 +67,11 @@ export default function Hoje() {
           </>
         ) : (
           <p className="mt-2 text-texto-suave">
-            Você fez tudo o que já está disponível. Os próximos módulos chegam em breve; veja a{" "}
-            <Link href="/trilha" className="font-medium text-primaria underline underline-offset-4">
-              Trilha
+            Você concluiu tudo o que está disponível agora. Que tal refazer um simulado buscando outro final, ou rever uma técnica na{" "}
+            <Link href="/biblioteca" className="font-medium text-primaria underline underline-offset-4">
+              Biblioteca
             </Link>
-            .
+            ?
           </p>
         )}
       </Card>
@@ -95,7 +114,10 @@ export default function Hoje() {
       {inicio && (
         <Card>
           <Rotulo>Seu radar de liderança</Rotulo>
-          <RadarLideranca series={[{ nome: "Início", notas: inicio.notas }]} altura={260} />
+          <RadarLideranca
+            series={[{ nome: "Início", notas: inicio.notas }, ...(meio ? [{ nome: "Meio", notas: meio.notas }] : [])]}
+            altura={260}
+          />
           <Link href="/progresso" className="text-sm font-medium text-primaria underline underline-offset-4">
             Ver progresso
           </Link>

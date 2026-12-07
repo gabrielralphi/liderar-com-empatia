@@ -1,0 +1,562 @@
+{
+  "moduloId": "m10",
+  "licoes": [
+    {
+      "id": "m10-l1",
+      "numero": "10.1",
+      "titulo": "A conclusão primeiro",
+      "ideia": "Para quem decide, o contexto vem depois da conclusão.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "O Paulo pede, no canal: \"Como está a migração do Postgres? Preciso levar para a diretoria em 10 minutos.\"\n\nVocê responde com quatro parágrafos: a replicação lógica, o problema de sincronização das tabelas grandes, a escolha entre dois tipos de índice, a janela de testes. No último parágrafo: vai atrasar uma semana, mas o risco é baixo.\n\nO Paulo responde: \"Tá, mas atrasa ou não?\"",
+          "pergunta": "O que deu errado?",
+          "opcoes": [
+            "Nada. Ele que não leu direito.",
+            "A resposta que ele precisava estava no fim.",
+            "Faltou detalhe técnico."
+          ],
+          "devolutiva": "Ele tinha 10 minutos e uma pergunta: atrasa ou não? A resposta estava no último parágrafo. Para quem decide, informação na ordem errada é quase o mesmo que informação nenhuma."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "BLUF e a Pirâmide de Minto",
+          "corpo": "**BLUF** (*Bottom Line Up Front*), dos militares americanos: a conclusão vem na primeira linha.\n\nBarbara Minto, consultora da McKinsey, deu estrutura a isso com a **Pirâmide de Minto**:\n\n1. **Topo:** a resposta, ou a recomendação.\n2. **Meio:** três (ou poucos) argumentos que sustentam a resposta.\n3. **Base:** os dados e detalhes de cada argumento, para quem quiser ir fundo.\n\nEngenheiros costumam escrever de baixo para cima, na ordem em que pensaram: dados, análise, conclusão. Para quem decide, inverta."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "O update da migração",
+          "versoes": [
+            {
+              "rotulo": "Versão A: na ordem em que pensamos",
+              "tom": "ruim",
+              "texto": "\"A replicação lógica está rodando, mas as tabelas de transações têm 800 milhões de linhas e a sincronização inicial está mais lenta que o previsto. Avaliamos dois índices... Então a previsão passa a ser dia 25.\"",
+              "consequencia": "O Paulo precisa ler tudo para achar a data, e não sabe se precisa fazer algo."
+            },
+            {
+              "rotulo": "Versão B: BLUF",
+              "tom": "bom",
+              "texto": "\"A migração vai atrasar uma semana: nova data, dia 25. Risco para os clientes: baixo. Não precisa de decisão sua. Motivo: as tabelas de transações sincronizam mais devagar que o previsto. Detalhes no doc, se precisar.\"",
+              "consequencia": "Em 15 segundos, ele tem a data, o risco, se precisa agir e o motivo. O resto está a um clique."
+            }
+          ]
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Reescreva com BLUF",
+          "contexto": "Você precisa avisar a Fernanda (PM) sobre o relatório fiscal. Esta é a mensagem que você escreveu:",
+          "original": "\"Oi, Fernanda. Então, a gente começou o fiscal, mas a API da Receita mudou o formato do XML na semana passada, e a biblioteca que usamos ainda não suporta. O Bruno achou um fork que funciona, mas não é mantido. Dá para usar o fork agora e trocar depois, ou esperar a versão oficial, que deve sair em duas semanas. Acho que o fork é ok.\"",
+          "instrucao": "Reescreva com a conclusão e a decisão necessária no começo.",
+          "referencia": "\"Fernanda, preciso de uma decisão sua até amanhã: entregar o fiscal no prazo usando uma biblioteca alternativa (com um pequeno risco de manutenção), ou atrasar duas semanas e usar a oficial. Recomendo a alternativa: o risco é baixo e trocamos depois. Contexto: a Receita mudou o formato do XML e a biblioteca oficial ainda não suporta.\"",
+          "checklist": [
+            "A primeira frase diz o que você precisa da pessoa?",
+            "A sua recomendação aparece logo?",
+            "O contexto técnico vem depois, e curto?",
+            "Dá para decidir lendo só as duas primeiras linhas?"
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Nesta semana, em toda mensagem para o seu gestor ou para alguém de negócio, escreva primeiro a última frase. Depois, corte metade do resto."
+        }
+      ]
+    },
+    {
+      "id": "m10-l2",
+      "numero": "10.2",
+      "titulo": "Mapa de stakeholders e managing up",
+      "ideia": "Nem todo mundo precisa da mesma informação, na mesma frequência.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Poder e interesse",
+          "corpo": "A **matriz de stakeholders** cruza dois eixos: o poder que a pessoa tem sobre o seu trabalho e o interesse que ela tem nele.\n\n- **Poder alto, interesse alto:** gerencie de perto. Envolva cedo, converse com frequência. *(O Paulo, a Fernanda.)*\n- **Poder alto, interesse baixo:** mantenha satisfeito. Updates curtos, sem surpresa. *(A diretoria.)*\n- **Poder baixo, interesse alto:** mantenha informado. *(O time de suporte, que recebe as reclamações.)*\n- **Poder baixo, interesse baixo:** monitore. Um update de vez em quando.\n\nO erro mais comum: tratar todo mundo igual, com o mesmo relatório longo para todos."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Managing up: problema com opções",
+          "corpo": "Gerenciar para cima não é bajular. É fazer o seu gestor ter sucesso, e ajudá-lo a ajudar você.\n\nA regra mais útil: **nunca leve um problema sozinho. Leve com opções e uma recomendação.**\n\n> \"Paulo, a integração com o novo gateway vai estourar o prazo em duas semanas. Vejo três opções: (1) cortar o parcelamento da primeira versão; (2) pedir um dev emprestado de Antifraude por um mês; (3) aceitar o atraso. Recomendo a 1. Preciso da sua decisão até quinta.\"\n\nE avise cedo. Um risco contado com três semanas de antecedência é uma conversa. Contado na véspera, é uma crise."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Como tratar cada stakeholder?",
+          "instrucao": "Para cada pessoa, qual a estratégia mais adequada?",
+          "categorias": [
+            "Gerenciar de perto",
+            "Manter satisfeito",
+            "Manter informado",
+            "Monitorar"
+          ],
+          "itens": [
+            {
+              "id": "fernanda",
+              "texto": "A Fernanda, PM do time, que define as prioridades com você.",
+              "correta": 0,
+              "porque": "Poder e interesse altos. Conversas frequentes, decisões juntos."
+            },
+            {
+              "id": "cfo",
+              "texto": "A diretora financeira, que aprova o orçamento de infraestrutura uma vez por ano.",
+              "correta": 1,
+              "porque": "Poder alto, interesse baixo no dia a dia. Atualizações curtas e nenhuma surpresa no orçamento."
+            },
+            {
+              "id": "suporte",
+              "texto": "A líder do suporte, que recebe as reclamações de lojistas quando o checkout falha.",
+              "correta": 2,
+              "porque": "Interesse alto, pouco poder sobre o seu trabalho. Avise sobre incidentes e mudanças que afetam os lojistas."
+            },
+            {
+              "id": "marketing",
+              "texto": "O time de marketing de outra unidade, que raramente usa algo do seu time.",
+              "correta": 3,
+              "porque": "Pouco poder e pouco interesse. Um olho de vez em quando basta."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Desenhe a sua matriz com os 6 a 8 stakeholders mais importantes do time. Escolha um que você está tratando de forma errada e ajuste nesta semana."
+        }
+      ]
+    },
+    {
+      "id": "m10-l3",
+      "numero": "10.3",
+      "titulo": "Dizer não com alternativas",
+      "ideia": "Um não sem alternativa fecha a porta. Um não com alternativa abre uma negociação.",
+      "etapa": "licao",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "O triângulo",
+          "corpo": "Todo pedido mexe em três coisas: **escopo**, **prazo** e **qualidade** (ou capacidade). Quando alguém pede mais escopo no mesmo prazo, algo precisa ceder, e a pior escolha é deixar que seja a qualidade, em silêncio.\n\nEm vez de \"não\", use:\n\n- **\"Sim, se...\"**: \"Sim, entra na sprint, se a gente tirar a tela de relatórios.\"\n- **\"Não agora, mas...\"**: \"Não nesta sprint, mas consigo na próxima.\"\n- **\"Não assim, mas...\"**: \"Não a versão completa, mas uma versão sem parcelamento cabe.\"\n\nO objetivo é devolver a escolha a quem tem o direito de fazê-la, com os custos à vista."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A feature de última hora",
+          "versoes": [
+            {
+              "rotulo": "Versão A: sim para tudo",
+              "tom": "ruim",
+              "texto": "Fernanda: \"Dá para incluir o Pix parcelado na release de sexta?\"\nLíder: \"Dá, a gente se vira.\"",
+              "consequencia": "O time trabalha no fim de semana. A release sai com dois bugs de arredondamento. A Fernanda aprende que dá sempre para pedir mais."
+            },
+            {
+              "rotulo": "Versão B: sim, se",
+              "tom": "bom",
+              "texto": "Líder: \"Dá, se a gente tirar a tela de relatórios desta release; ela iria para a próxima, dia 14. A outra opção é manter tudo e o parcelamento ir dia 14. Qual faz mais sentido para o cliente?\"",
+              "consequencia": "A Fernanda escolhe na hora: relatórios podem esperar. Ninguém trabalha no fim de semana, e ela entende o custo do pedido."
+            }
+          ]
+        },
+        {
+          "tipo": "quiz",
+          "titulo": "Na prática",
+          "questoes": [
+            {
+              "id": "m10-l3-q1",
+              "enunciado": "O Paulo pede que o time assuma a manutenção de um sistema legado de outro time, \"sem afetar o roadmap\". Qual a melhor resposta?",
+              "alternativas": [
+                {
+                  "texto": "\"Sem problema, a gente encaixa.\"",
+                  "correta": false,
+                  "explicacao": "Não existe trabalho que não afete nada. O custo vai aparecer depois, provavelmente na qualidade ou nas pessoas."
+                },
+                {
+                  "texto": "\"Não dá. O time já está no limite.\"",
+                  "correta": false,
+                  "explicacao": "Pode ser verdade, mas um não seco te coloca contra o Paulo, e não ajuda a resolver o problema dele."
+                },
+                {
+                  "texto": "\"Consigo assumir. Para isso, uma de duas coisas: o fiscal passa para o próximo trimestre, ou recebemos uma pessoa a mais. Qual você prefere?\"",
+                  "correta": true,
+                  "explicacao": "Aceita o pedido, mostra o custo e devolve a escolha a quem tem o poder de fazê-la."
+                },
+                {
+                  "texto": "\"Vou ver com o time e te falo.\"",
+                  "correta": false,
+                  "explicacao": "Ganha tempo, mas não muda a conversa. Volte com as opções."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "No próximo pedido que não cabe, troque o \"sim\" automático ou o \"não\" seco por um \"sim, se...\" com duas opções."
+        }
+      ]
+    },
+    {
+      "id": "m10-l4",
+      "numero": "10.4",
+      "titulo": "Quem decide?",
+      "ideia": "Metade dos atritos entre áreas vem de não saber quem decide o quê.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "RACI e DACI",
+          "corpo": "**RACI** define papéis numa tarefa:\n- **R**esponsável: quem executa.\n- **A**provador (*accountable*): quem responde pelo resultado. Só um.\n- **C**onsultado: quem é ouvido antes.\n- **I**nformado: quem fica sabendo depois.\n\n**DACI** é uma variação para decisões:\n- **D**river: quem conduz o processo.\n- **A**pprover: quem decide. Só um.\n- **C**ontributors: quem contribui.\n- **I**nformed: quem é informado.\n\nNão precisa de planilha para tudo. Para decisões importantes entre áreas, uma linha num documento (\"Decide: Fernanda. Consultados: time, suporte.\") evita semanas de atrito."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "OKRs sem microgerenciamento",
+          "corpo": "**OKRs** (Objectives and Key Results), popularizados por Andy Grove na Intel e por John Doerr no Google, ligam o trabalho do time ao objetivo do negócio:\n\n- **Objetivo:** qualitativo e inspirador. \"Lojistas confiam no nosso checkout.\"\n- **Resultados-chave:** mensuráveis, de resultado e não de atividade. \"Taxa de erro no checkout abaixo de 0,1%.\" \"Tempo de detecção de incidentes abaixo de 2 minutos.\"\n\nO que não fazer:\n- Transformar a lista de tarefas em KR (\"lançar o novo dashboard\" é tarefa).\n- Usar OKR para cobrar indivíduos. Ele é do time.\n- Definir o \"como\". O time decide como chegar no KR."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Bom resultado-chave?",
+          "instrucao": "Para o objetivo \"Lojistas confiam no nosso checkout\", classifique cada candidato.",
+          "categorias": [
+            "Bom resultado-chave",
+            "É uma tarefa",
+            "Métrica de vaidade"
+          ],
+          "itens": [
+            {
+              "id": "erro",
+              "texto": "Taxa de erro no checkout abaixo de 0,1% por 8 semanas seguidas.",
+              "correta": 0,
+              "porque": "Mensurável e diz respeito ao resultado que o lojista sente."
+            },
+            {
+              "id": "dashboard",
+              "texto": "Lançar o novo dashboard de observabilidade.",
+              "correta": 1,
+              "porque": "É uma atividade. Pode ajudar a atingir um KR, mas não é um."
+            },
+            {
+              "id": "commits",
+              "texto": "Fazer 500 commits no serviço de checkout no trimestre.",
+              "correta": 2,
+              "porque": "Mede atividade, e incentiva o comportamento errado: commits pequenos e inúteis."
+            },
+            {
+              "id": "tickets",
+              "texto": "Reduzir em 50% os chamados de suporte sobre pagamentos recusados.",
+              "correta": 0,
+              "porque": "Ligado diretamente à confiança do lojista, e mensurável."
+            },
+            {
+              "id": "migrar",
+              "texto": "Migrar o banco para o Postgres 16.",
+              "correta": 1,
+              "porque": "Tarefa importante, mas é um meio, e não um resultado."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escolha a próxima decisão que envolve outra área e escreva, no início do documento, quem decide, quem é consultado e quem é informado."
+        }
+      ]
+    },
+    {
+      "id": "m10-l5",
+      "numero": "10.5",
+      "titulo": "Métricas e escrita",
+      "ideia": "Meça o sistema, nunca as pessoas. E escreva as decisões, para não precisar repeti-las.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "DORA e SPACE",
+          "corpo": "As **métricas DORA** (Nicole Forsgren, Jez Humble e Gene Kim, em *Accelerate*) medem a saúde do fluxo de entrega:\n\n1. Frequência de deploy.\n2. Tempo entre o commit e a produção.\n3. Taxa de falha de mudanças.\n4. Tempo para restaurar o serviço.\n\nO framework **SPACE** (Forsgren e outros, 2021) lembra que produtividade tem cinco dimensões: satisfação, desempenho, atividade, comunicação e eficiência. Nenhuma métrica sozinha basta.\n\nE a regra de ouro: **são métricas de time, nunca ranking individual**. Pela Lei de Goodhart, quando uma medida vira meta, ela deixa de ser uma boa medida. Ranqueie commits, e você terá commits, e não software."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Cultura de escrita",
+          "corpo": "Times que escrevem as decisões precisam de menos reuniões:\n\n- **RFC** (*Request for Comments*): uma proposta escrita antes de uma mudança grande, para que o time comente de forma assíncrona.\n- **ADR** (*Architecture Decision Record*), proposto por Michael Nygard: um registro curto de cada decisão de arquitetura. Contexto, decisão, consequências. Uma página.\n- **Comunicação assíncrona:** updates escritos, em vez de reuniões de status. Inclui quem está em outro fuso, ou quem pensa melhor por escrito.\n\nDaqui a um ano, quando alguém perguntar \"por que a gente usa Kafka?\", a resposta vai estar num ADR, e não na memória de quem já saiu."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Escreva um ADR",
+          "instrucao": "Escolha uma decisão técnica recente do seu time e escreva um ADR curto.",
+          "campos": [
+            {
+              "id": "titulo",
+              "rotulo": "Título",
+              "exemplo": "ADR 012: Replicação lógica na migração para o Postgres 16."
+            },
+            {
+              "id": "contexto",
+              "rotulo": "Contexto: o problema e as restrições",
+              "exemplo": "O banco de pagamentos não pode ficar mais de 5 minutos fora. O dump com janela levaria 30 minutos."
+            },
+            {
+              "id": "decisao",
+              "rotulo": "Decisão",
+              "exemplo": "Usar replicação lógica com escrita dupla por duas semanas, com verificação de contagem a cada hora."
+            },
+            {
+              "id": "consequencias",
+              "rotulo": "Consequências: o que ganhamos e o que pagamos",
+              "exemplo": "Downtime de cerca de 40 segundos. Em troca, mais complexidade e duas semanas de monitoramento extra."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Publique o ADR no repositório do time e proponha que toda decisão de arquitetura daqui para frente tenha um."
+        }
+      ]
+    },
+    {
+      "id": "m10-simulado",
+      "numero": "Simulado",
+      "titulo": "Commits por dev",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m10-cenario-commits-por-dev"
+        }
+      ]
+    },
+    {
+      "id": "m10-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m10-q1",
+              "enunciado": "O que é BLUF?",
+              "alternativas": [
+                {
+                  "texto": "Um formato de relatório técnico detalhado.",
+                  "correta": false,
+                  "explicacao": "É o oposto: a conclusão primeiro, os detalhes depois."
+                },
+                {
+                  "texto": "Começar pela conclusão, ou pelo que você precisa da pessoa.",
+                  "correta": true,
+                  "explicacao": "Bottom Line Up Front. Para quem decide, a ordem da informação importa tanto quanto o conteúdo."
+                },
+                {
+                  "texto": "Uma técnica de negociação.",
+                  "correta": false,
+                  "explicacao": "É uma técnica de comunicação."
+                },
+                {
+                  "texto": "Um tipo de métrica de entrega.",
+                  "correta": false,
+                  "explicacao": "Não tem relação com métricas."
+                }
+              ]
+            },
+            {
+              "id": "m10-q2",
+              "enunciado": "Você descobre que um projeto vai atrasar três semanas. Como levar ao seu gestor?",
+              "alternativas": [
+                {
+                  "texto": "Esperar ter certeza absoluta antes de falar.",
+                  "correta": false,
+                  "explicacao": "Quanto mais tarde, menos opções ele tem."
+                },
+                {
+                  "texto": "Avisar cedo, com o problema, duas ou três opções e a sua recomendação.",
+                  "correta": true,
+                  "explicacao": "Dá ao gestor tempo e escolhas. É a essência de managing up."
+                },
+                {
+                  "texto": "Avisar só que vai atrasar, e deixar ele decidir o que fazer.",
+                  "correta": false,
+                  "explicacao": "Um problema sem opções transfere o trabalho para ele."
+                },
+                {
+                  "texto": "Tentar recuperar o atraso com horas extras do time, sem avisar.",
+                  "correta": false,
+                  "explicacao": "Esconde o risco e paga com o cansaço do time."
+                }
+              ]
+            },
+            {
+              "id": "m10-q3",
+              "enunciado": "Num DACI, quantos aprovadores uma decisão deve ter?",
+              "alternativas": [
+                {
+                  "texto": "Todos os envolvidos.",
+                  "correta": false,
+                  "explicacao": "Assim ninguém decide. É o consenso disfarçado."
+                },
+                {
+                  "texto": "Um.",
+                  "correta": true,
+                  "explicacao": "Uma pessoa decide, depois de ouvir os contribuidores. Isso evita o empate eterno."
+                },
+                {
+                  "texto": "Dois, para ter equilíbrio.",
+                  "correta": false,
+                  "explicacao": "Dois aprovadores podem discordar, e a decisão trava."
+                },
+                {
+                  "texto": "Nenhum, o time decide por votação.",
+                  "correta": false,
+                  "explicacao": "Votação pode ser um processo, mas alguém precisa ser o dono da decisão."
+                }
+              ]
+            },
+            {
+              "id": "m10-q4",
+              "enunciado": "Qual destes é um bom resultado-chave para \"Lojistas confiam no nosso checkout\"?",
+              "alternativas": [
+                {
+                  "texto": "\"Lançar o novo dashboard.\"",
+                  "correta": false,
+                  "explicacao": "É uma tarefa, e não um resultado."
+                },
+                {
+                  "texto": "\"500 commits no trimestre.\"",
+                  "correta": false,
+                  "explicacao": "Métrica de atividade, que incentiva o comportamento errado."
+                },
+                {
+                  "texto": "\"Taxa de erro no checkout abaixo de 0,1% por 8 semanas.\"",
+                  "correta": true,
+                  "explicacao": "Mensurável e ligado ao que o lojista sente."
+                },
+                {
+                  "texto": "\"Todos os devs fazendo hora extra quando preciso.\"",
+                  "correta": false,
+                  "explicacao": "Não é resultado, e não é saudável."
+                }
+              ]
+            },
+            {
+              "id": "m10-q5",
+              "enunciado": "Por que não usar métricas DORA para ranquear pessoas?",
+              "alternativas": [
+                {
+                  "texto": "Porque são difíceis de calcular por pessoa.",
+                  "correta": false,
+                  "explicacao": "Até podem ser calculadas, mas o problema é outro."
+                },
+                {
+                  "texto": "Porque medem o sistema de entrega, e uma métrica que vira meta individual passa a ser manipulada (Lei de Goodhart).",
+                  "correta": true,
+                  "explicacao": "Ranqueie deploys e você terá deploys, e não melhoria. Além disso, destrói a colaboração."
+                },
+                {
+                  "texto": "Porque a diretoria não entende.",
+                  "correta": false,
+                  "explicacao": "Não é sobre a diretoria."
+                },
+                {
+                  "texto": "Porque só funcionam em empresas grandes.",
+                  "correta": false,
+                  "explicacao": "Funcionam em times de qualquer tamanho."
+                }
+              ]
+            },
+            {
+              "id": "m10-q6",
+              "enunciado": "O que é um ADR?",
+              "alternativas": [
+                {
+                  "texto": "Um relatório de incidente.",
+                  "correta": false,
+                  "explicacao": "Isso é um postmortem."
+                },
+                {
+                  "texto": "Um registro curto de uma decisão de arquitetura: contexto, decisão e consequências.",
+                  "correta": true,
+                  "explicacao": "Uma página por decisão. Daqui a um ano, explica o porquê para quem não estava lá."
+                },
+                {
+                  "texto": "Um tipo de reunião de arquitetura.",
+                  "correta": false,
+                  "explicacao": "É um documento, justamente para precisar de menos reuniões."
+                },
+                {
+                  "texto": "Uma ferramenta de monitoramento.",
+                  "correta": false,
+                  "explicacao": "Não tem relação com monitoramento."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 10",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Releia a última mensagem importante que você mandou para o seu gestor. A conclusão estava na primeira frase?",
+            "Qual stakeholder você tem tratado da forma errada? O que isso já custou?",
+            "Quando foi a última vez que você disse sim a algo que não cabia? Quem pagou o custo?",
+            "Que métrica você usa (ou te pedem para usar) que pode estar incentivando o comportamento errado no time?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10-missao",
+      "numero": "Missão",
+      "titulo": "Um problema, três opções",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "Um problema, três opções",
+          "contexto": "Leve ao seu gestor, nesta semana, um problema real do time no formato de managing up.",
+          "passos": [
+            "Escolha um risco ou problema que você ainda não levou (prazo, carga, dependência de outro time).",
+            "Escreva com BLUF: a primeira frase diz o que você precisa dele, e até quando.",
+            "Apresente duas ou três opções, com o custo de cada uma.",
+            "Diga qual você recomenda, e por quê.",
+            "Depois da decisão, comunique ao time e registre (num ADR, se for técnica)."
+          ],
+          "pergunta": "Em até 3 linhas: que problema você levou, como o seu gestor reagiu e o que você faria diferente.",
+          "conquista": {
+            "titulo": "Primeiro problema levado com opções",
+            "mensagem": "Você chegou com a solução pela metade, e não só com o problema. É assim que se ganha espaço nas decisões."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Barbara Minto, *The Pyramid Principle* (1987).",
+    "Nicole Forsgren, Jez Humble e Gene Kim, *Accelerate* (2018). As métricas DORA.",
+    "Nicole Forsgren et al., \"The SPACE of Developer Productivity\", *ACM Queue* (2021).",
+    "John Doerr, *Avalie o que importa* (*Measure What Matters*, 2018). OKRs.",
+    "Michael Nygard, \"Documenting Architecture Decisions\" (2011), cognitect.com. Os ADRs.",
+    "Lara Hogan, \"Managing up\" e outros textos em larahogan.me.",
+    "Will Larson, *An Elegant Puzzle* (2019). Comunicação com a liderança e métricas de engenharia."
+  ]
+}

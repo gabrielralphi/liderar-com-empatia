@@ -32,11 +32,21 @@ import m6Json from "@content/modulos/m6.json";
 import cenarioM6Json from "@content/cenarios/m6-cenario-incidente-sexta.json";
 import m7Json from "@content/modulos/m7.json";
 import cenarioM7Json from "@content/cenarios/m7-cenario-migracao-leticia.json";
+import m8Json from "@content/modulos/m8.json";
+import cenarioM8Json from "@content/cenarios/m8-cenario-tres-sprints.json";
+import m9Json from "@content/modulos/m9.json";
+import cenarioM9Json from "@content/cenarios/m9-cenario-thiago-limite.json";
+import m10Json from "@content/modulos/m10.json";
+import cenarioM10Json from "@content/cenarios/m10-cenario-commits-por-dev.json";
+import m11Json from "@content/modulos/m11.json";
+import cenarioM11Json from "@content/cenarios/m11-cenario-agentes.json";
+import m12Json from "@content/modulos/m12.json";
+import cenarioM12Json from "@content/cenarios/m12-cenario-time-novo.json";
 import { ConteudoModulo } from "./schema";
 
 // Para incluir um módulo novo: importe os dois JSON acima e acrescente nas listas abaixo.
-const cenariosJson = [cenarioM1Json, cenarioM2Json, cenarioM3Json, cenarioM5Json, cenarioM4Json, cenarioM6Json, cenarioM7Json];
-const conteudosJson = [m1Json, m2Json, m3Json, m5Json, m4Json, m6Json, m7Json];
+const cenariosJson = [cenarioM1Json, cenarioM2Json, cenarioM3Json, cenarioM5Json, cenarioM4Json, cenarioM6Json, cenarioM7Json, cenarioM8Json, cenarioM9Json, cenarioM10Json, cenarioM11Json, cenarioM12Json];
+const conteudosJson = [m1Json, m2Json, m3Json, m5Json, m4Json, m6Json, m7Json, m8Json, m9Json, m10Json, m11Json, m12Json];
 
 export const cenarios: Record<string, Cenario> = Object.fromEntries(
   [cenarioOnboarding, ...cenariosJson.map((c) => Cenario.parse(c))].map((c) => [c.id, c]),
@@ -60,3 +70,24 @@ export function licaoPorId(id: string) {
   }
   return null;
 }
+
+/* ---------- Biblioteca de Técnicas e Kit do líder ---------- */
+import bibliotecaJson from "@content/tecnicas.json";
+import kitJson from "@content/kit.json";
+import { Biblioteca, ItemKit } from "./schema";
+
+export const biblioteca = Biblioteca.parse(bibliotecaJson);
+export const kit = ItemKit.array().min(1).parse(kitJson);
+export const tecnicaPorId = Object.fromEntries(biblioteca.tecnicas.map((t) => [t.id, t]));
+
+// Toda técnica aponta para uma lição que existe, e toda técnica citada num cenário tem um card.
+for (const t of biblioteca.tecnicas) {
+  const achado = licaoPorId(t.licaoId);
+  if (!achado || achado.conteudo.moduloId !== t.moduloId)
+    throw new Error(`Técnica ${t.id} aponta para a lição inexistente ${t.moduloId}/${t.licaoId}`);
+}
+for (const c of Object.values(cenarios))
+  for (const id of c.techniques)
+    if (!tecnicaPorId[id]) throw new Error(`Cenário ${c.id} cita a técnica ${id}, que não está na Biblioteca`);
+for (const k of kit)
+  if (!conteudos[k.moduloId]) throw new Error(`Modelo ${k.id} aponta para o módulo inexistente ${k.moduloId}`);

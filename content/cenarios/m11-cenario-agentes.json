@@ -1,0 +1,343 @@
+{
+  "id": "m11-cenario-agentes",
+  "moduleId": "m11",
+  "kind": "branching-scenario",
+  "title": "Os agentes chegaram",
+  "subtitle": "IA no time, um sênior sobrecarregado e um júnior com medo de não servir para nada",
+  "estimatedMinutes": 7,
+  "competencies": [
+    "seguranca",
+    "escuta",
+    "energia"
+  ],
+  "techniques": [
+    "remoto-por-padrao",
+    "assincrono",
+    "acordos",
+    "carga-cognitiva",
+    "ia-no-time"
+  ],
+  "dimensions": [
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Segurança, autonomia e aprendizado das pessoas"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado",
+      "description": "Entrega, prazo e qualidade"
+    },
+    {
+      "id": "confianca",
+      "label": "Confiança",
+      "description": "Confiança do time e dos stakeholders em você"
+    }
+  ],
+  "cast": [
+    {
+      "id": "voce",
+      "name": "Você",
+      "role": "Tech lead do time de Pagamentos há alguns meses."
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "role": "Head de engenharia, seu gestor."
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "Dev sênior, 8 anos de experiência."
+    },
+    {
+      "id": "caio",
+      "name": "Caio",
+      "role": "Dev júnior, 6 meses de casa. Fala pouco nas cerimônias."
+    },
+    {
+      "id": "leticia",
+      "name": "Letícia",
+      "role": "Dev plena, 2 anos de casa."
+    },
+    {
+      "id": "renata",
+      "name": "Renata",
+      "role": "QA sênior do time."
+    }
+  ],
+  "startNodeId": "n1",
+  "endingRules": [
+    {
+      "ending": "fim-ranking-ia",
+      "when": {
+        "tagCountAtLeast": {
+          "tag": "medir-pessoas",
+          "count": 1
+        }
+      },
+      "why": "Você transformou o uso de IA em ranking individual."
+    },
+    {
+      "ending": "fim-humano",
+      "when": {
+        "all": [
+          {
+            "totalAtLeast": {
+              "time": 5
+            }
+          },
+          {
+            "totalAtLeast": {
+              "confianca": 5
+            }
+          }
+        ]
+      },
+      "why": "Você conversou antes de mudar, dividiu a carga da revisão e protegeu o aprendizado do Caio."
+    },
+    {
+      "ending": "fim-desgaste",
+      "when": "default",
+      "why": "Em algum momento a mudança foi imposta, ou a carga ficou com quem não reclamou."
+    }
+  ],
+  "nodes": {
+    "n1": {
+      "type": "decision",
+      "step": 1,
+      "when": "Segunda-feira",
+      "narrative": [
+        "A empresa liberou agentes de IA que abrem PRs sozinhos. O Paulo quer resultados: \"Outros times já estão usando. Quero ver o de Pagamentos usando também.\"",
+        "Na retro, o Bruno está animado. O Caio, quieto. A Letícia, de Recife, comenta no chat: \"Alguém vai explicar como vai ser?\""
+      ],
+      "prompt": "Como você apresenta a mudança ao time?",
+      "choices": [
+        {
+          "id": "n1-a",
+          "text": "Mandar um comunicado: \"Agentes cuidam de bugs simples e dependências a partir de segunda. O time foca em trabalho de maior valor.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Rápido, e frio",
+            "body": "O comunicado é claro, mas ninguém teve chance de perguntar. O Caio relê a mensagem três vezes, procurando onde ele entra."
+          },
+          "next": "n2",
+          "tags": [
+            "impor"
+          ]
+        },
+        {
+          "id": "n1-b",
+          "text": "Uma conversa com todos remotos: \"Vamos testar por um mês, em bugs simples e dependências. O que preocupa vocês?\" E anotar as respostas.",
+          "effects": {
+            "time": 2,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Mudança conversada",
+            "body": "O Caio pergunta se ainda vai ter tarefas para aprender. A Renata levanta um risco nos testes. A Letícia propõe medir, ao fim do mês, o tempo gasto em revisão."
+          },
+          "next": "n2"
+        },
+        {
+          "id": "n1-c",
+          "text": "Deixar cada um decidir se e como usar os agentes.",
+          "effects": {
+            "time": 0,
+            "resultado": -1,
+            "confianca": 0
+          },
+          "feedback": {
+            "title": "Autonomia sem direção",
+            "body": "O Bruno coloca os agentes em tudo. A Renata não usa. Em duas semanas, cada parte do código tem um padrão diferente."
+          },
+          "next": "n2"
+        }
+      ]
+    },
+    "n2": {
+      "type": "decision",
+      "step": 2,
+      "when": "Duas semanas depois",
+      "narrative": [
+        "O volume de PRs triplicou. O Bruno revisa a maioria dos PRs dos agentes, muitas vezes depois das 20h. Na 1:1, ele diz que está \"ótimo\", mas parece cansado.",
+        "O Paulo te mostra um painel: \"Seu time fez 3 vezes mais PRs. Dá para ver quem está usando mais IA? Quero mostrar como exemplo.\""
+      ],
+      "prompt": "O que você faz?",
+      "choices": [
+        {
+          "id": "n2-a",
+          "text": "Montar o ranking de uso de IA por pessoa para o Paulo, com o Bruno no topo.",
+          "effects": {
+            "time": -2,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "A nova contagem de commits",
+            "body": "O Bruno vira o exemplo da empresa. A Renata, que usa pouco porque testa a fundo, aparece em último. Ela pergunta, na 1:1, se está sendo avaliada por isso."
+          },
+          "next": "n3",
+          "tags": [
+            "medir-pessoas"
+          ]
+        },
+        {
+          "id": "n2-b",
+          "text": "Dizer ao Paulo que prefere mostrar resultados do time, como tempo de entrega e taxa de falhas. E dividir a revisão de PRs dos agentes entre todos, contando como trabalho na sprint.",
+          "effects": {
+            "time": 2,
+            "resultado": 1,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Medir o sistema e dividir a carga",
+            "body": "O Paulo aceita: \"Faz sentido, me manda os números do time.\" O Bruno para de revisar à noite. A Letícia descobre que gosta de revisar PRs de infraestrutura."
+          },
+          "next": "n3"
+        },
+        {
+          "id": "n2-c",
+          "text": "Mostrar o painel do time para o Paulo, sem ranking, mas não mexer na revisão: o Bruno disse que está ótimo.",
+          "effects": {
+            "time": 1,
+            "resultado": 0,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Metade do caminho",
+            "body": "O Paulo fica satisfeito. O Bruno continua revisando à noite, e em três semanas pede para tirar uma semana de folga."
+          },
+          "next": "n3",
+          "tags": [
+            "sobrecarga"
+          ]
+        }
+      ]
+    },
+    "n3": {
+      "type": "decision",
+      "step": 3,
+      "when": "Um mês depois",
+      "narrative": [
+        "Na avaliação do mês, os números do time são bons. Mas o Caio, na 1:1, conta que não pega uma tarefa difícil há quatro semanas. \"O agente faz o que eu faria. Estou só revisando coisas que não entendo direito.\""
+      ],
+      "prompt": "Qual a sua resposta?",
+      "choices": [
+        {
+          "id": "n3-a",
+          "text": "\"Isso é o futuro, Caio. Aprende a usar a IA melhor que todo mundo e você se destaca.\"",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -2
+          },
+          "feedback": {
+            "title": "Resposta para o problema errado",
+            "body": "O Caio sai da 1:1 com a sensação de que o problema é ele. Na próxima retro, não fala nada."
+          },
+          "next": null,
+          "tags": [
+            "impor"
+          ]
+        },
+        {
+          "id": "n3-b",
+          "text": "\"Obrigado por me contar. Você tem razão: estamos tirando o seu caminho de aprendizado. A partir da próxima sprint, você terá uma tarefa por sprint escolhida para aprender, sem agente, com par do Bruno ou da Letícia. E a gente revê em um mês.\"",
+          "effects": {
+            "time": 2,
+            "resultado": 0,
+            "confianca": 2
+          },
+          "feedback": {
+            "title": "Proteger o aprendizado",
+            "body": "O Caio escolhe a primeira tarefa: refatorar o cálculo de tarifas. Ele demora mais, faz perguntas, e entende o sistema como ninguém tinha entendido antes."
+          },
+          "next": null
+        },
+        {
+          "id": "n3-c",
+          "text": "Mudar o Caio para a revisão dos PRs dos agentes, \"para ele ver bastante código\".",
+          "effects": {
+            "time": -1,
+            "resultado": 1,
+            "confianca": -1
+          },
+          "feedback": {
+            "title": "Revisar sem saber",
+            "body": "O Caio aprova PRs que não entende, porque não quer parecer lento. Um deles causa um incidente na semana seguinte."
+          },
+          "next": null,
+          "tags": [
+            "sobrecarga"
+          ]
+        }
+      ]
+    },
+    "fim-humano": {
+      "type": "ending",
+      "tone": "bom",
+      "title": "Final: mais rápido e ainda um time",
+      "when": "Três meses depois",
+      "narrative": [
+        "O time entrega mais rápido e com menos falhas. A revisão dos PRs dos agentes roda entre todos e conta como trabalho.",
+        "O Caio apresentou a refatoração de tarifas para a área inteira. O Bruno voltou a sair às 18h. Outros líderes começam a pedir para conhecer os acordos do time."
+      ],
+      "lesson": "Você trouxe a IA como uma mudança conversada, mediu o sistema e não as pessoas, dividiu a carga invisível da revisão e protegeu o caminho de quem está aprendendo.",
+      "takeaways": [
+        "Mudança conversada é mudança do time.",
+        "Revisar é trabalho, e precisa ser dividido.",
+        "Proteja o aprendizado de quem está começando."
+      ],
+      "relatedLessons": [
+        "m11-l2",
+        "m11-l5"
+      ]
+    },
+    "fim-ranking-ia": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: o placar da IA",
+      "when": "Três meses depois",
+      "narrative": [
+        "O uso de IA por pessoa virou indicador da área. As pessoas passaram a usar os agentes em tudo, até onde não fazia sentido, para não ficar no fim da lista.",
+        "A Renata pediu transferência para outro time. \"Lá, ninguém conta quantas vezes eu uso uma ferramenta.\""
+      ],
+      "lesson": "Você transformou uma ferramenta em métrica individual, e ela fez o que métricas individuais fazem: mudou o comportamento para pior e afastou quem fazia o trabalho mais cuidadoso.",
+      "takeaways": [
+        "Medir uso de ferramenta por pessoa é a nova contagem de commits.",
+        "Métricas são do time e do sistema.",
+        "Quem trabalha com cuidado costuma ser o primeiro a sair quando a métrica errada manda."
+      ],
+      "relatedLessons": [
+        "m11-l5",
+        "m10-l5"
+      ]
+    },
+    "fim-desgaste": {
+      "type": "ending",
+      "tone": "ruim",
+      "title": "Final: rápido e cansado",
+      "when": "Três meses depois",
+      "narrative": [
+        "Os números são bons, mas o time está cansado. O Bruno tirou duas semanas de licença. O Caio pensa em sair: \"Não estou aprendendo nada aqui.\"",
+        "Ninguém reclamou abertamente. As pessoas só foram ficando mais quietas."
+      ],
+      "lesson": "A IA aumentou a velocidade, mas o custo humano da mudança (a revisão invisível, o aprendizado perdido, a falta de conversa) ficou com as pessoas.",
+      "takeaways": [
+        "\"Estou ótimo\" de alguém que trabalha à noite é um sinal, e não uma resposta.",
+        "Ganhos de velocidade podem esconder uma carga que ninguém vê.",
+        "Converse antes de mudar, e depois também."
+      ],
+      "relatedLessons": [
+        "m11-l1",
+        "m11-l3"
+      ]
+    }
+  }
+}

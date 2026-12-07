@@ -1,0 +1,533 @@
+{
+  "moduloId": "m11",
+  "licoes": [
+    {
+      "id": "m11-l1",
+      "numero": "11.1",
+      "titulo": "O time que você não vê",
+      "ideia": "No remoto, quem não fala some. O líder precisa criar o espaço que o corredor criava.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "O time está meio a meio: o Bruno, a Fernanda e você vão ao escritório três vezes por semana. A Letícia mora em Recife, o Caio e a Renata trabalham de casa.\n\nNa sexta, você percebe que três decisões da semana foram tomadas no café, no escritório. A Letícia soube de uma delas pelo commit.",
+          "pergunta": "Qual o maior risco aqui?",
+          "opcoes": [
+            "Nenhum. Decisões rápidas são boas.",
+            "Quem está remoto vira cidadão de segunda classe.",
+            "O escritório precisa ser obrigatório."
+          ],
+          "devolutiva": "Em times híbridos, o grupo presencial decide sem perceber, e quem está remoto passa a executar decisões das quais não participou. Com o tempo, essas pessoas param de opinar, ou vão embora."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Remoto por padrão",
+          "corpo": "A regra mais simples para times híbridos: **se uma pessoa está remota, todo mundo está remoto**.\n\n- Reunião com alguém de casa? Cada um entra do próprio computador, mesmo quem está no escritório.\n- Decisão no café? Vale só depois de escrita no canal do time.\n- O canal escrito é a fonte da verdade. O corredor não é.\n\nE preste atenção a quem fala pouco. Em chamadas, quem é mais introvertido, quem fala em segunda língua ou quem tem conexão ruim tende a sumir. Rodadas de fala, perguntas por escrito antes da reunião e um \"Renata, o que você acha?\" fazem diferença."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "A reunião de planejamento",
+          "versoes": [
+            {
+              "rotulo": "Versão A: sala de reunião + tela",
+              "tom": "ruim",
+              "texto": "Quatro pessoas na sala, em volta de uma mesa. A Letícia e o Caio aparecem numa TV no canto. O áudio da sala corta. Quando os dois tentam falar, alguém na sala já começou outra frase.",
+              "consequencia": "A Letícia desiste de falar na metade da reunião. O Caio não fala desde o começo."
+            },
+            {
+              "rotulo": "Versão B: todos remotos",
+              "tom": "bom",
+              "texto": "Cada um entra do próprio notebook, inclusive quem está no escritório. A pauta foi enviada no dia anterior, com espaço para comentários. A rodada de opinião segue a ordem de uma lista, e quem quiser pode escrever no chat.",
+              "consequencia": "A Letícia traz o ponto que muda o plano. O Caio comenta por escrito, e o comentário é lido em voz alta."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Na próxima reunião com alguém remoto, peça que todos entrem do próprio computador. Ao fim, pergunte a quem estava remoto se a experiência foi diferente."
+        }
+      ]
+    },
+    {
+      "id": "m11-l2",
+      "numero": "11.2",
+      "titulo": "Assíncrono de verdade",
+      "ideia": "Menos reuniões não é menos comunicação. É comunicação melhor escrita.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Síncrono para o que precisa",
+          "corpo": "Reuniões são caras: 6 pessoas por 1 hora são 6 horas de trabalho, e ainda quebram o tempo de foco de todos.\n\nUma divisão útil:\n\n- **Assíncrono (escrito):** status, updates, propostas, revisão de documentos, decisões simples.\n- **Síncrono (ao vivo):** conflito, conversas difíceis, criatividade em grupo, conexão e confiança.\n\nAssíncrono bem feito exige:\n- Mensagens completas, que dispensam ida e volta (contexto, pergunta, prazo).\n- Um prazo de resposta combinado (\"respondo em até 24h\").\n- Lugar fixo para cada coisa: decisões no doc, dúvidas no canal, urgências no telefone."
+        },
+        {
+          "tipo": "reescrita",
+          "titulo": "Uma mensagem que dispensa a reunião",
+          "contexto": "Você escreveu esta mensagem para o Thiago (SRE):",
+          "original": "\"Thiago, tem um minutinho? Queria falar sobre o alerta de ontem.\"",
+          "instrucao": "Reescreva para que o Thiago consiga responder sem uma ligação.",
+          "referencia": "\"Thiago, sobre o alerta de latência de ontem às 22h: ele disparou 14 vezes, e todas eram picos de menos de 1 minuto. Proposta: só alertar se durar 5 minutos. Você vê algum risco? Se não houver, eu mudo até quinta. Sem pressa, pode responder amanhã.\"",
+          "checklist": [
+            "O contexto está na mensagem?",
+            "Existe uma pergunta ou proposta clara?",
+            "Há um prazo, ou um sinal de urgência?",
+            "A pessoa consegue responder sem precisar perguntar nada?"
+          ]
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Síncrono ou assíncrono?",
+          "instrucao": "Qual o melhor formato para cada situação?",
+          "categorias": [
+            "Assíncrono (escrito)",
+            "Síncrono (ao vivo)"
+          ],
+          "itens": [
+            {
+              "id": "status",
+              "texto": "Status semanal de cada pessoa do time.",
+              "correta": 0,
+              "porque": "Ninguém precisa estar presente para ler um status. Um texto curto por pessoa basta."
+            },
+            {
+              "id": "conflito",
+              "texto": "O Bruno e a Letícia estão discordando de forma cada vez mais áspera nos comentários do PR.",
+              "correta": 1,
+              "porque": "Conflito escrito escala. Uma conversa ao vivo, com tom de voz, desarma."
+            },
+            {
+              "id": "rfc",
+              "texto": "Uma proposta de mudança na arquitetura de filas.",
+              "correta": 0,
+              "porque": "Um RFC escrito permite que cada um leia e comente no seu tempo. Se houver impasse, aí sim vale uma reunião."
+            },
+            {
+              "id": "feedback",
+              "texto": "Um feedback difícil para a Renata sobre a forma como ela fala com o time.",
+              "correta": 1,
+              "porque": "Feedback difícil por escrito perde o tom e fica registrado de um jeito frio. Ao vivo, e em 1:1."
+            },
+            {
+              "id": "brainstorm",
+              "texto": "Pensar juntos em ideias para o novo fluxo de onboarding de lojistas.",
+              "correta": 1,
+              "porque": "Criatividade em grupo se beneficia do ao vivo. Uma boa prática é pedir ideias por escrito antes, para que quem fala menos também contribua."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Escolha uma reunião recorrente do time que poderia ser um texto. Proponha trocá-la por um update escrito por quatro semanas, e avaliem juntos."
+        }
+      ]
+    },
+    {
+      "id": "m11-l3",
+      "numero": "11.3",
+      "titulo": "Combinados do time",
+      "ideia": "Um time que combina como trabalha briga menos sobre como trabalha.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Team Canvas e acordos de trabalho",
+          "corpo": "O **Team Canvas** (Alex Ivanov e Mitya Voloshchuk) é uma sessão de cerca de 90 minutos em que o time preenche, junto, um quadro com: objetivos, papéis, valores, regras, necessidades e expectativas de cada um.\n\nO resultado mais útil costuma ser os **acordos de trabalho**: regras explícitas que o próprio time escreve. Por exemplo:\n\n- \"Horário de foco: das 14h às 17h, sem reuniões.\"\n- \"PR com mais de 400 linhas precisa de conversa antes.\"\n- \"Respondemos mensagens no canal em até 4 horas úteis.\"\n- \"Câmera opcional, exceto em 1:1 e retros.\"\n\nO time escreve, o time revisa, a cada trimestre. Acordo imposto pelo líder é regra, e não acordo."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Retrospectivas que não cansam",
+          "corpo": "Retro sempre no mesmo formato vira ritual vazio. Alterne:\n\n- **Start / Stop / Continue:** o que começar, parar e manter. Simples e direto.\n- **4Ls** (*Liked, Learned, Lacked, Longed for*): o que gostamos, aprendemos, sentimos falta e desejamos. Bom depois de um projeto longo.\n- **Sailboat (veleiro):** o vento (o que nos impulsiona), a âncora (o que nos segura), as rochas (riscos à frente) e a ilha (o objetivo). Bom para times cansados, porque é visual e leve.\n\nE o mais importante: toda retro termina com **uma ou duas ações**, cada uma com um dono. E a próxima retro começa revendo essas ações."
+        },
+        {
+          "tipo": "escrita",
+          "titulo": "Rascunhe três acordos",
+          "instrucao": "Pense no maior atrito de rotina do seu time hoje. Escreva três acordos que o time poderia discutir.",
+          "campos": [
+            {
+              "id": "atrito",
+              "rotulo": "O atrito",
+              "exemplo": "Mensagens no fim da noite geram ansiedade em quem lê e se sente obrigado a responder."
+            },
+            {
+              "id": "acordo1",
+              "rotulo": "Acordo 1",
+              "exemplo": "Mensagens fora do horário são agendadas para as 9h do dia seguinte."
+            },
+            {
+              "id": "acordo2",
+              "rotulo": "Acordo 2",
+              "exemplo": "Urgência de verdade é por telefone, e nunca no canal."
+            },
+            {
+              "id": "acordo3",
+              "rotulo": "Acordo 3",
+              "exemplo": "Ninguém responde mensagem do time entre 19h e 8h, e isso não é falta de compromisso."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Leve os seus três rascunhos para a próxima retro como ponto de partida, e deixe o time reescrevê-los."
+        }
+      ]
+    },
+    {
+      "id": "m11-l4",
+      "numero": "11.4",
+      "titulo": "Carga cognitiva e topologias",
+      "ideia": "Um time que cuida de coisas demais não cuida bem de nenhuma.",
+      "etapa": "licao",
+      "duracaoMin": 8,
+      "telas": [
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Team Topologies",
+          "corpo": "Matthew Skelton e Manuel Pais, em *Team Topologies*, propõem quatro tipos de time:\n\n- **Alinhado ao fluxo** (*stream-aligned*): entrega valor de ponta a ponta para um domínio. *(O Time de Pagamentos.)*\n- **Plataforma:** oferece serviços internos que facilitam a vida dos times de fluxo.\n- **Habilitador** (*enabling*): ajuda outros times a adquirir uma capacidade nova, por um tempo.\n- **Subsistema complicado:** cuida de algo que exige especialização profunda.\n\nA ideia central é a **carga cognitiva**: cada time tem um limite do que consegue entender e manter bem. Quando o time cuida de sistemas demais, a qualidade cai, os incidentes sobem e as pessoas se cansam."
+        },
+        {
+          "tipo": "classificacao",
+          "titulo": "Sinais de sobrecarga cognitiva",
+          "instrucao": "O que é sinal de carga cognitiva alta, e o que é normal?",
+          "categorias": [
+            "Sinal de sobrecarga",
+            "Normal"
+          ],
+          "itens": [
+            {
+              "id": "ninguem",
+              "texto": "Para três dos sete serviços do time, só uma pessoa sabe fazer deploy.",
+              "correta": 0,
+              "porque": "Conhecimento concentrado é sintoma de um time que cuida de mais coisas do que consegue dominar."
+            },
+            {
+              "id": "onboarding",
+              "texto": "Uma pessoa nova leva 3 semanas para fazer o primeiro deploy.",
+              "correta": 1,
+              "porque": "É um tempo razoável. O sinal ruim seria levar meses."
+            },
+            {
+              "id": "contexto",
+              "texto": "O time troca de contexto entre quatro sistemas diferentes no mesmo dia.",
+              "correta": 0,
+              "porque": "Troca de contexto constante é carga cognitiva alta."
+            },
+            {
+              "id": "incidentes",
+              "texto": "A maioria dos incidentes acontece em sistemas que o time \"herdou\" e mal conhece.",
+              "correta": 0,
+              "porque": "Sistemas sem dono de verdade quebram mais, e são os mais difíceis de consertar."
+            },
+            {
+              "id": "debate",
+              "texto": "O time discute bastante antes de escolher a arquitetura de um serviço novo.",
+              "correta": 1,
+              "porque": "Discussão técnica saudável é sinal de engajamento, e não de sobrecarga."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Liste os sistemas pelos quais o seu time responde. Para cada um, quantas pessoas sabem mantê-lo? Se houver muitos com uma pessoa só, leve isso ao seu gestor."
+        }
+      ]
+    },
+    {
+      "id": "m11-l5",
+      "numero": "11.5",
+      "titulo": "IA no time sem desumanizar",
+      "ideia": "A IA muda o trabalho. O líder decide se muda para melhor.",
+      "etapa": "licao",
+      "duracaoMin": 9,
+      "telas": [
+        {
+          "tipo": "enquete",
+          "rotulo": "Cenário",
+          "narrativa": "O time adotou assistentes de código e agentes que abrem PRs sozinhos. O Bruno está animado: revisa 15 PRs de agentes por dia. O Caio, júnior, está quieto. Na 1:1, ele diz: \"Se o agente faz o que eu faço, para que eu sirvo?\"",
+          "pergunta": "Qual a sua primeira reação?",
+          "opcoes": [
+            "\"Relaxa, IA não substitui ninguém.\"",
+            "\"Entendo a preocupação. Me conta mais.\"",
+            "\"Usa a IA também, aí você fica mais produtivo.\""
+          ],
+          "devolutiva": "A preocupação do Caio é legítima, e um \"relaxa\" a descarta. Antes de responder, entenda: é medo de perder o emprego? De parar de aprender? De não saber usar? Cada um pede uma resposta diferente."
+        },
+        {
+          "tipo": "texto",
+          "rotulo": "Conceito",
+          "titulo": "Redistribuir sem desumanizar",
+          "corpo": "Quando a IA assume parte do trabalho, o líder decide o que fazer com o tempo liberado:\n\n- **Proteja o aprendizado dos juniores.** Se o agente faz todas as tarefas \"fáceis\", o júnior perde o caminho por onde se aprende. Reserve tarefas de aprendizado, com par e revisão.\n- **Revisão é trabalho.** Revisar 15 PRs de agente por dia é trabalho cognitivo pesado. Conte isso na capacidade do time, e divida.\n- **Responsabilidade é humana.** Código gerado por agente tem um dono humano, que responde por ele.\n- **Fale abertamente.** Medo não dito vira boato. Converse com o time sobre o que muda, o que não muda e o que vocês ainda não sabem.\n- **Não use IA para medir pessoas.** Contar \"quanto cada um usa\" é a nova contagem de commits."
+        },
+        {
+          "tipo": "bom-ruim",
+          "titulo": "Anunciando a mudança",
+          "versoes": [
+            {
+              "rotulo": "Versão A: o comunicado",
+              "tom": "ruim",
+              "texto": "\"A partir de segunda, os agentes vão cuidar das correções de bugs simples e das atualizações de dependências. Isso libera o time para trabalho de maior valor.\"",
+              "consequencia": "\"Maior valor\" soa vago. O Caio, que vivia dessas tarefas, entende que o espaço dele diminuiu."
+            },
+            {
+              "rotulo": "Versão B: a conversa",
+              "tom": "bom",
+              "texto": "\"Vamos testar os agentes em bugs simples e dependências por um mês. Três combinados: o Caio continua com uma tarefa de aprendizado por sprint, com par; a revisão dos PRs de agente roda entre todos, e conta como trabalho; e em um mês a gente avalia junto o que funcionou. O que preocupa vocês?\"",
+              "consequencia": "O Caio pergunta se vai poder escolher as tarefas de aprendizado. A Renata levanta um risco de testes. O time sente que a mudança é dele, e não para ele."
+            }
+          ]
+        },
+        {
+          "tipo": "acao",
+          "texto": "Pergunte, na próxima 1:1 com cada pessoa: \"Como a IA está mudando o seu trabalho? O que te anima e o que te preocupa?\" Anote as respostas."
+        }
+      ]
+    },
+    {
+      "id": "m11-simulado",
+      "numero": "Simulado",
+      "titulo": "Os agentes chegaram",
+      "etapa": "simulado",
+      "duracaoMin": 7,
+      "telas": [
+        {
+          "tipo": "cenario",
+          "cenarioId": "m11-cenario-agentes"
+        }
+      ]
+    },
+    {
+      "id": "m11-quiz",
+      "numero": "Quiz",
+      "titulo": "Quiz de conceitos",
+      "etapa": "quiz",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "quiz",
+          "titulo": "Quiz de conceitos",
+          "instrucao": "6 questões. Cada alternativa tem uma explicação, que aparece depois da resposta.",
+          "questoes": [
+            {
+              "id": "m11-q1",
+              "enunciado": "Numa reunião híbrida, qual a prática mais inclusiva?",
+              "alternativas": [
+                {
+                  "texto": "Quem está no escritório fica na sala; quem está remoto entra pela TV.",
+                  "correta": false,
+                  "explicacao": "Quem está na tela vira espectador."
+                },
+                {
+                  "texto": "Todos entram do próprio computador, mesmo quem está no escritório.",
+                  "correta": true,
+                  "explicacao": "Coloca todos na mesma condição de fala e escuta."
+                },
+                {
+                  "texto": "Só fazer reuniões quando todos estiverem no escritório.",
+                  "correta": false,
+                  "explicacao": "Exclui quem é remoto de vez."
+                },
+                {
+                  "texto": "Gravar a reunião para quem é remoto assistir depois.",
+                  "correta": false,
+                  "explicacao": "Gravação informa, mas não inclui na decisão."
+                }
+              ]
+            },
+            {
+              "id": "m11-q2",
+              "enunciado": "Qual destas situações pede uma conversa síncrona?",
+              "alternativas": [
+                {
+                  "texto": "O status semanal.",
+                  "correta": false,
+                  "explicacao": "Funciona muito bem por escrito."
+                },
+                {
+                  "texto": "Uma discordância que está ficando áspera nos comentários de um PR.",
+                  "correta": true,
+                  "explicacao": "Conflito por escrito escala. Ao vivo, o tom de voz ajuda a desarmar."
+                },
+                {
+                  "texto": "Uma proposta de arquitetura.",
+                  "correta": false,
+                  "explicacao": "Um RFC escrito, comentado no tempo de cada um, funciona melhor."
+                },
+                {
+                  "texto": "Avisar que o deploy foi feito.",
+                  "correta": false,
+                  "explicacao": "Uma mensagem no canal basta."
+                }
+              ]
+            },
+            {
+              "id": "m11-q3",
+              "enunciado": "O que torna um acordo de trabalho legítimo?",
+              "alternativas": [
+                {
+                  "texto": "Ser aprovado pelo gestor.",
+                  "correta": false,
+                  "explicacao": "Pode até precisar de aval, mas não é isso que o torna um acordo."
+                },
+                {
+                  "texto": "Ser escrito e revisado pelo próprio time.",
+                  "correta": true,
+                  "explicacao": "Acordo imposto é regra. Acordo construído pelo time é cumprido pelo time."
+                },
+                {
+                  "texto": "Estar no manual da empresa.",
+                  "correta": false,
+                  "explicacao": "Isso é política, e não acordo do time."
+                },
+                {
+                  "texto": "Ser seguido por todos sem exceção, para sempre.",
+                  "correta": false,
+                  "explicacao": "Bons acordos são revistos com o tempo."
+                }
+              ]
+            },
+            {
+              "id": "m11-q4",
+              "enunciado": "No formato Sailboat, o que representa a âncora?",
+              "alternativas": [
+                {
+                  "texto": "O objetivo do time.",
+                  "correta": false,
+                  "explicacao": "Esse é a ilha."
+                },
+                {
+                  "texto": "O que impulsiona o time.",
+                  "correta": false,
+                  "explicacao": "Esse é o vento."
+                },
+                {
+                  "texto": "O que está segurando o time.",
+                  "correta": true,
+                  "explicacao": "A âncora é o que atrasa: processos, dependências, dívidas."
+                },
+                {
+                  "texto": "Os riscos à frente.",
+                  "correta": false,
+                  "explicacao": "Esses são as rochas."
+                }
+              ]
+            },
+            {
+              "id": "m11-q5",
+              "enunciado": "Segundo Team Topologies, qual o principal problema de um time que cuida de sistemas demais?",
+              "alternativas": [
+                {
+                  "texto": "Precisa de mais reuniões.",
+                  "correta": false,
+                  "explicacao": "Pode acontecer, mas não é o centro do problema."
+                },
+                {
+                  "texto": "Excede a sua carga cognitiva, e a qualidade e o bem-estar caem.",
+                  "correta": true,
+                  "explicacao": "Cada time tem um limite do que consegue dominar. Passou dele, tudo piora."
+                },
+                {
+                  "texto": "Fica caro demais para a empresa.",
+                  "correta": false,
+                  "explicacao": "O custo financeiro não é o argumento central."
+                },
+                {
+                  "texto": "Fica sem tempo para documentação.",
+                  "correta": false,
+                  "explicacao": "É um sintoma, e não a causa."
+                }
+              ]
+            },
+            {
+              "id": "m11-q6",
+              "enunciado": "Os agentes de IA passaram a fazer as tarefas simples que o júnior fazia. O que o líder deve fazer?",
+              "alternativas": [
+                {
+                  "texto": "Nada. Ele vai aprender usando a IA.",
+                  "correta": false,
+                  "explicacao": "Sem tarefas de aprendizado e revisão, o júnior perde o caminho por onde se cresce."
+                },
+                {
+                  "texto": "Reservar tarefas de aprendizado para ele, com par e revisão.",
+                  "correta": true,
+                  "explicacao": "Protege o crescimento, e mostra que ele tem lugar no time."
+                },
+                {
+                  "texto": "Mover o júnior para revisar os PRs dos agentes.",
+                  "correta": false,
+                  "explicacao": "Revisar bem exige justamente a experiência que ele ainda está construindo."
+                },
+                {
+                  "texto": "Pedir que ele use IA o máximo possível e medir o uso.",
+                  "correta": false,
+                  "explicacao": "Medir uso de IA por pessoa é a nova contagem de commits."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-reflexao",
+      "numero": "Reflexão",
+      "titulo": "Diário do Módulo 11",
+      "etapa": "reflexao",
+      "duracaoMin": 4,
+      "telas": [
+        {
+          "tipo": "reflexao",
+          "minimo": 2,
+          "perguntas": [
+            "Quem no seu time fala menos nas reuniões? O que você já fez, ou pode fazer, para ouvir essa pessoa?",
+            "Qual reunião do seu time poderia ser um texto? Por que ela ainda existe?",
+            "Que acordo não escrito o seu time segue hoje? Ele ajuda ou atrapalha?",
+            "Como a IA está mudando o trabalho do seu time? O que você ainda não conversou com eles sobre isso?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11-missao",
+      "numero": "Missão",
+      "titulo": "Os combinados do time",
+      "etapa": "missao",
+      "duracaoMin": 5,
+      "telas": [
+        {
+          "tipo": "missao",
+          "titulo": "Os combinados do time",
+          "contexto": "Facilite uma sessão de acordos de trabalho com o seu time.",
+          "passos": [
+            "Reserve 60 a 90 minutos, com todos remotos ou todos presenciais.",
+            "Peça, antes, que cada pessoa escreva um atrito de rotina que gostaria de resolver.",
+            "Em grupo, transformem os atritos em três a cinco acordos, escritos pelo próprio time.",
+            "Inclua pelo menos um acordo sobre comunicação assíncrona ou uso de IA.",
+            "Publique os acordos e marque a revisão para daqui a três meses."
+          ],
+          "pergunta": "Em até 3 linhas: quais acordos saíram, e qual deles você acha que será mais difícil de manter?",
+          "conquista": {
+            "titulo": "Primeiros acordos do time",
+            "mensagem": "O time escreveu as próprias regras. Agora elas são dele, e não suas."
+          }
+        }
+      ]
+    }
+  ],
+  "referencias": [
+    "Matthew Skelton e Manuel Pais, *Team Topologies* (2019).",
+    "Darren Murph, *The Remote Work Handbook*, GitLab (atualizado continuamente), handbook.gitlab.com.",
+    "Alex Ivanov e Mitya Voloshchuk, *Team Canvas*, theteamcanvas.com.",
+    "Esther Derby e Diana Larsen, *Agile Retrospectives* (2006).",
+    "Ethan Mollick, *Co-Intelligence: Living and Working with AI* (2024).",
+    "Cal Newport, *A World Without Email* (2021). Comunicação assíncrona e trabalho profundo.",
+    "Nicole Forsgren et al., \"The SPACE of Developer Productivity\", *ACM Queue* (2021)."
+  ]
+}

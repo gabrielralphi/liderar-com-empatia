@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { PlayerLicao } from "@/components/licao/player";
+import { TravaFinal } from "@/components/app/trava-final";
 import { conteudos, licaoPorId } from "@/lib/content";
 
 export function generateStaticParams() {
@@ -10,5 +11,9 @@ export default async function Pagina({ params }: { params: Promise<{ modulo: str
   const { modulo, licao } = await params;
   const achado = licaoPorId(licao);
   if (!achado || achado.conteudo.moduloId !== modulo) notFound();
-  return <PlayerLicao key={licao} licaoId={licao} />;
+  return (
+    <TravaFinal moduloId={modulo}>
+      <PlayerLicao key={licao} licaoId={licao} />
+    </TravaFinal>
+  );
 }

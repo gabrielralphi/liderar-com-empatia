@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, Compass, LifeBuoy, NotebookPen, Settings, Sun, TrendingUp } from "lucide-react";
+import { BookOpen, Compass, LibraryBig, LifeBuoy, NotebookPen, Settings, Sun, TrendingUp, Wrench } from "lucide-react";
 import { useLider } from "@/components/app/lider-provider";
 import { passosOnboarding, proximoPasso } from "@/lib/onboarding";
 import { cn } from "@/lib/utils";
@@ -10,9 +10,14 @@ import { cn } from "@/lib/utils";
 const abas = [
   { href: "/hoje", rotulo: "Hoje", icone: Sun },
   { href: "/trilha", rotulo: "Trilha", icone: Compass },
-  { href: "/biblioteca", rotulo: "Biblioteca", icone: BookOpen },
+  { href: "/biblioteca", rotulo: "Biblioteca", icone: BookOpen, tambem: ["/kit", "/para-ir-alem"] },
   { href: "/diario", rotulo: "Diário", icone: NotebookPen },
   { href: "/progresso", rotulo: "Progresso", icone: TrendingUp },
+];
+
+const extras = [
+  { href: "/kit", rotulo: "Kit do líder", icone: Wrench },
+  { href: "/para-ir-alem", rotulo: "Para ir além", icone: LibraryBig },
 ];
 
 /** Área principal: barra lateral no desktop, barra inferior no celular. Só abre depois do onboarding. */
@@ -29,7 +34,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (!pronto) return <div className="min-h-dvh" aria-busy="true" />;
 
-  const ativa = (href: string) => rota === href || rota.startsWith(`${href}/`);
+  const casa = (href: string) => rota === href || rota.startsWith(`${href}/`);
+  const ativa = (href: string) => casa(href) || (abas.find((a) => a.href === href)?.tambem?.some(casa) ?? false);
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
@@ -47,6 +53,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               )}
             >
               <Icone aria-hidden className="size-5" />
+              {rotulo}
+            </Link>
+          ))}
+        </nav>
+        <nav aria-label="Recursos" className="mt-6 flex flex-col gap-1 border-t border-borda pt-4">
+          {extras.map(({ href, rotulo, icone: Icone }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={casa(href) ? "page" : undefined}
+              className={cn(
+                "flex min-h-11 items-center gap-3 rounded-sm px-3 text-sm transition-colors duration-150",
+                casa(href) ? "bg-primaria-suave font-semibold text-texto" : "text-texto-suave hover:bg-superficie-2 hover:text-texto",
+              )}
+            >
+              <Icone aria-hidden className="size-4" />
               {rotulo}
             </Link>
           ))}
