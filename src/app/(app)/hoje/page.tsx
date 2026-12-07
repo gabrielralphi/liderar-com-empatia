@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
-import { Flame, Lock } from "lucide-react";
+import { Flame, Lock, MailOpen } from "lucide-react";
 import { useLider } from "@/components/app/lider-provider";
 import { Card, Rotulo } from "@/components/ui/card";
 import { RadarLideranca } from "@/components/ui/radar";
 import { Button } from "@/components/ui/button";
-import { conteudos, modulos } from "@/lib/content";
+import { conteudos, modulos, simuladoFinal } from "@/lib/content";
+import { cartaAberta, certificadoLiberado, etapasEncerramento } from "@/lib/encerramento";
 import { MODULOS_PARA_RADAR_DO_MEIO, moduloFinalLiberado, modulosConcluidos, progressoModulo, proximaLicao } from "@/lib/progresso";
 import { dataReaberturaCarta } from "@/lib/onboarding";
 import { sequenciaAtual } from "@/lib/sequencia";
@@ -26,6 +27,9 @@ export default function Hoje() {
   const proximo = modulos.find((m) => m.id === proximoId);
   const licao = proximo ? proximaLicao(conteudos[proximo.id], lider.progresso, lider.missoes) : null;
   const missaoAberta = lider.missoes.find((m) => m.status !== "feita");
+  const etapas = etapasEncerramento(lider, conteudos, simuladoFinal.questoes);
+  const etapasFeitas = etapas.filter((e) => e.feita).length;
+  const certificado = certificadoLiberado(lider, conteudos, simuladoFinal.questoes);
   const inicio = lider.diagnosticos.find((d) => d.momento === "inicio");
   const meio = lider.diagnosticos.find((d) => d.momento === "meio");
   const pedeRadarDoMeio = !meio && modulosConcluidos(conteudos, lider.progresso, lider.missoes).length >= MODULOS_PARA_RADAR_DO_MEIO;
@@ -38,6 +42,28 @@ export default function Hoje() {
         <h1 className="text-3xl">{saudacao()}.</h1>
         <p className="mt-2 text-texto-suave">Uma coisa por dia já muda a semana do seu time.</p>
       </div>
+
+      {finalLiberado && (
+        <Card className="border-2 border-primaria">
+          <Rotulo>Encerramento</Rotulo>
+          {certificado ? (
+            <>
+              <p className="mt-2 font-serif text-2xl font-semibold">Você concluiu o curso.</p>
+              <p className="mt-1 text-texto-suave">O certificado, o seu plano 30-60-90 e o antes e depois estão no encerramento.</p>
+            </>
+          ) : (
+            <>
+              <p className="mt-2 font-serif text-2xl font-semibold">A reta final</p>
+              <p className="mt-1 text-texto-suave">
+                {etapasFeitas} de {etapas.length} etapas do encerramento feitas. Próxima: {etapas.find((e) => !e.feita)?.titulo.toLowerCase()}.
+              </p>
+            </>
+          )}
+          <Button asChild className="mt-4">
+            <Link href="/encerramento">{certificado ? "Ver o encerramento" : "Continuar o encerramento"}</Link>
+          </Button>
+        </Card>
+      )}
 
       {pedeRadarDoMeio && (
         <Card className="border-2 border-primaria">
@@ -87,11 +113,25 @@ export default function Hoje() {
         </Card>
         <Card>
           <Rotulo>Sua carta</Rotulo>
-          <p className="mt-2 flex items-center gap-2 font-serif text-2xl font-semibold">
-            <Lock aria-hidden className="size-5 text-apoio" />
-            Fechada até {reabre}
-          </p>
-          <p className="mt-1 text-sm text-texto-suave">Você relê no Módulo 12.</p>
+          {cartaAberta(lider.perfil, finalLiberado) ? (
+            <>
+              <p className="mt-2 flex items-center gap-2 font-serif text-2xl font-semibold">
+                <MailOpen aria-hidden className="size-5 text-apoio" />
+                Pronta para reler
+              </p>
+              <Link href="/encerramento/carta" className="mt-1 inline-block text-sm font-medium text-primaria underline underline-offset-4">
+                Abrir a carta
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="mt-2 flex items-center gap-2 font-serif text-2xl font-semibold">
+                <Lock aria-hidden className="size-5 text-apoio" />
+                Fechada até {reabre}
+              </p>
+              <p className="mt-1 text-sm text-texto-suave">Ou até você chegar ao encerramento do curso.</p>
+            </>
+          )}
         </Card>
       </div>
 

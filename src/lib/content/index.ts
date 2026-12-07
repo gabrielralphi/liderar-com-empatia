@@ -91,3 +91,11 @@ for (const c of Object.values(cenarios))
     if (!tecnicaPorId[id]) throw new Error(`Cenário ${c.id} cita a técnica ${id}, que não está na Biblioteca`);
 for (const k of kit)
   if (!conteudos[k.moduloId]) throw new Error(`Modelo ${k.id} aponta para o módulo inexistente ${k.moduloId}`);
+
+/* ---------- Simulado final ---------- */
+import simuladoFinalJson from "@content/simulado-final.json";
+import { SimuladoFinal } from "./schema";
+
+export const simuladoFinal = SimuladoFinal.parse(simuladoFinalJson);
+for (const q of simuladoFinal.questoes)
+  if (!conteudos[q.moduloId]) throw new Error(`Questão ${q.id} do simulado final aponta para o módulo inexistente ${q.moduloId}`);

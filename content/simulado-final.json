@@ -1,0 +1,716 @@
+{
+  "titulo": "Simulado final",
+  "instrucao": "24 questões, 4 por competência, misturando situações e conceitos dos 12 módulos. Depois de cada resposta, você vê a explicação. No fim, um relatório por competência.",
+  "questoes": [
+    {
+      "id": "sf-escuta-1",
+      "competencia": "escuta",
+      "moduloId": "m3",
+      "tipo": "cenario",
+      "enunciado": "O que você faz?",
+      "alternativas": [
+        {
+          "texto": "Explicar por que a prioridade mudou, para ela entender o contexto.",
+          "correta": false,
+          "explicacao": "Explicar logo é responder antes de entender. Ela ainda não terminou de falar, e você não sabe o que mais pesa."
+        },
+        {
+          "texto": "\"Parece que a mudança te pegou de surpresa e jogou fora duas semanas de trabalho. É isso?\" E esperar.",
+          "correta": true,
+          "explicacao": "Paráfrase com a emoção nomeada, e silêncio. Ela se sente ouvida, e você descobre se o problema é a mudança ou a forma como ela soube."
+        },
+        {
+          "texto": "Prometer que não vai acontecer de novo.",
+          "correta": false,
+          "explicacao": "Uma promessa que você não controla piora a confiança quando a prioridade mudar de novo."
+        },
+        {
+          "texto": "\"Entendo, mas isso acontece em toda empresa.\"",
+          "correta": false,
+          "explicacao": "Normalizar soa como descartar. O \"mas\" apaga o \"entendo\"."
+        }
+      ],
+      "contexto": "Na 1:1, a Letícia diz, com a voz mais baixa que o normal: \"Eu não sei mais para que serve planejar. Mudaram a prioridade de novo e o que eu fiz nas últimas duas semanas foi para a gaveta.\""
+    },
+    {
+      "id": "sf-escuta-2",
+      "competencia": "escuta",
+      "moduloId": "m3",
+      "tipo": "conceito",
+      "enunciado": "Na escuta em três níveis, o que caracteriza o nível 1?",
+      "alternativas": [
+        {
+          "texto": "Ouvir prestando atenção ao tom e ao que não é dito.",
+          "correta": false,
+          "explicacao": "Isso é o nível 3, a escuta global."
+        },
+        {
+          "texto": "Ouvir e anotar tudo o que a pessoa diz.",
+          "correta": false,
+          "explicacao": "Anotar pode até atrapalhar a escuta. O nível é sobre onde está a sua atenção."
+        },
+        {
+          "texto": "Ouvir pensando em você: na sua resposta, na sua experiência, no seu julgamento.",
+          "correta": true,
+          "explicacao": "É o nível em que a maioria de nós passa o dia. O líder precisa perceber quando está nele."
+        },
+        {
+          "texto": "Ouvir focado totalmente na pessoa.",
+          "correta": false,
+          "explicacao": "Isso é o nível 2."
+        }
+      ]
+    },
+    {
+      "id": "sf-escuta-3",
+      "competencia": "escuta",
+      "moduloId": "m4",
+      "tipo": "cenario",
+      "enunciado": "Qual a melhor forma de usar essa 1:1?",
+      "alternativas": [
+        {
+          "texto": "Dar a ele um feedback, para a conversa render.",
+          "correta": false,
+          "explicacao": "Encher o tempo com a sua pauta repete o problema: a 1:1 vira do líder."
+        },
+        {
+          "texto": "Cancelar: se ele não tem pauta, não precisa.",
+          "correta": false,
+          "explicacao": "Cancelar ensina que a 1:1 é descartável. Justo com quem fala pouco, ela é o canal mais importante."
+        },
+        {
+          "texto": "Fazer uma pergunta aberta, como \"o que te deu mais energia e o que te tirou energia nesta semana?\", e aguentar o silêncio.",
+          "correta": true,
+          "explicacao": "Uma pergunta específica e o silêncio dão espaço para quem precisa de tempo para falar."
+        },
+        {
+          "texto": "Usar o tempo para atualizar o status das tarefas dele.",
+          "correta": false,
+          "explicacao": "Status cabe num texto. A 1:1 é o espaço para o que não aparece em grupo."
+        }
+      ],
+      "contexto": "O Caio chega à 1:1 sem pauta, como nas últimas três semanas. \"Tá tudo tranquilo\", ele diz."
+    },
+    {
+      "id": "sf-escuta-4",
+      "competencia": "escuta",
+      "moduloId": "m12",
+      "tipo": "conceito",
+      "enunciado": "Por que fazer as mesmas perguntas a todos num listening tour?",
+      "alternativas": [
+        {
+          "texto": "Porque perguntas diferentes confundem o time.",
+          "correta": false,
+          "explicacao": "Não há evidência disso. O ponto é comparar."
+        },
+        {
+          "texto": "Para economizar tempo de preparação.",
+          "correta": false,
+          "explicacao": "Ajuda, mas não é o motivo principal."
+        },
+        {
+          "texto": "Para que ninguém ache que foi tratado de forma diferente.",
+          "correta": false,
+          "explicacao": "Pode ser um efeito, mas o valor está na comparação."
+        },
+        {
+          "texto": "Para comparar as respostas e ver onde há consenso e onde há divergência.",
+          "correta": true,
+          "explicacao": "Onde todos concordam, há algo claro. Onde discordam, há algo a entender antes de mudar."
+        }
+      ]
+    },
+    {
+      "id": "sf-feedback-1",
+      "competencia": "feedback",
+      "moduloId": "m5",
+      "tipo": "cenario",
+      "enunciado": "Qual a melhor abertura?",
+      "alternativas": [
+        {
+          "texto": "\"Bruno, você tem sido arrogante nos reviews.\"",
+          "correta": false,
+          "explicacao": "\"Arrogante\" é julgamento, e não comportamento. Ele vai se defender do rótulo, e não ouvir o resto."
+        },
+        {
+          "texto": "Mandar uma mensagem para o time pedindo que todos sejam mais gentis nos reviews.",
+          "correta": false,
+          "explicacao": "Feedback coletivo para um problema individual: o Bruno não se reconhece, e os outros se sentem cobrados à toa."
+        },
+        {
+          "texto": "\"Bruno, você é ótimo tecnicamente, mas... os reviews.\"",
+          "correta": false,
+          "explicacao": "O sanduíche dilui a mensagem, e ele aprende a esperar o \"mas\" depois de todo elogio."
+        },
+        {
+          "texto": "\"No review do PR do Caio, ontem, você escreveu 'isso está errado' em seis comentários, sem explicar. Ele passou a tarde sem saber o que mudar. O que você queria que acontecesse?\"",
+          "correta": true,
+          "explicacao": "SBI com a pergunta de intenção: fatos, impacto e espaço para ouvir."
+        }
+      ],
+      "contexto": "O Bruno é o dev mais experiente do time, e os reviews dele estão afastando o Caio. Você vai falar com ele, em particular."
+    },
+    {
+      "id": "sf-feedback-2",
+      "competencia": "feedback",
+      "moduloId": "m5",
+      "tipo": "conceito",
+      "enunciado": "Segundo Kim Scott, o que é empatia ruinosa?",
+      "alternativas": [
+        {
+          "texto": "Não se importar nem desafiar.",
+          "correta": false,
+          "explicacao": "Isso é insinceridade manipuladora."
+        },
+        {
+          "texto": "Desafiar diretamente sem se importar com a pessoa.",
+          "correta": false,
+          "explicacao": "Isso é agressividade desagradável."
+        },
+        {
+          "texto": "Importar-se com a pessoa, mas não dizer o que precisa ser dito.",
+          "correta": true,
+          "explicacao": "É o quadrante mais comum entre líderes novos: proteger a pessoa do desconforto, e deixá-la sem a informação de que precisa."
+        },
+        {
+          "texto": "Elogiar demais.",
+          "correta": false,
+          "explicacao": "Elogio excessivo pode até aparecer, mas o conceito é sobre o feedback que não é dado."
+        }
+      ]
+    },
+    {
+      "id": "sf-feedback-3",
+      "competencia": "feedback",
+      "moduloId": "m5",
+      "tipo": "cenario",
+      "enunciado": "Qual reconhecimento ensina mais?",
+      "alternativas": [
+        {
+          "texto": "Mencionar o runbook na avaliação de desempenho, daqui a quatro meses.",
+          "correta": false,
+          "explicacao": "Reconhecimento atrasado perde a força. Faça agora, e lembre na avaliação."
+        },
+        {
+          "texto": "\"Thiago, mandou muito bem!\"",
+          "correta": false,
+          "explicacao": "Gentil, mas ele não sabe o que exatamente repetir."
+        },
+        {
+          "texto": "\"Valeu, time, ótimo trabalho no incidente!\"",
+          "correta": false,
+          "explicacao": "Diluído no grupo, o reconhecimento não chega a quem fez a diferença."
+        },
+        {
+          "texto": "\"Thiago, o runbook que você escreveu fez a Letícia resolver o incidente em 10 minutos sem te ligar. Isso tira o time da dependência de uma pessoa só.\"",
+          "correta": true,
+          "explicacao": "Específico: o que ele fez, o impacto e por que importa. É o que faz o comportamento se repetir."
+        }
+      ],
+      "contexto": "O Thiago escreveu um runbook detalhado para o serviço de conciliação. Ontem à noite, a Letícia usou o runbook para resolver um incidente sozinha."
+    },
+    {
+      "id": "sf-feedback-4",
+      "competencia": "feedback",
+      "moduloId": "m12",
+      "tipo": "cenario",
+      "enunciado": "Qual a melhor reação?",
+      "alternativas": [
+        {
+          "texto": "Perguntar se mais alguém do time pensa assim.",
+          "correta": false,
+          "explicacao": "Transforma o feedback dela numa pesquisa, e a expõe."
+        },
+        {
+          "texto": "\"Obrigado por falar. Você lembra de um exemplo recente?\" Depois, dizer o que vai mudar.",
+          "correta": true,
+          "explicacao": "A reação à primeira crítica decide se haverá uma segunda."
+        },
+        {
+          "texto": "Explicar que a mudança veio da diretoria, e não de você.",
+          "correta": false,
+          "explicacao": "Mesmo sendo verdade, soa como defesa. Ela aprende que não adianta dar feedback."
+        },
+        {
+          "texto": "Agradecer e seguir para o próximo assunto.",
+          "correta": false,
+          "explicacao": "Melhor que se defender, mas ela não sabe se algo vai mudar."
+        }
+      ],
+      "contexto": "Você pediu feedback. A Renata diz: \"Às vezes você muda o combinado no meio da sprint e só avisa no canal.\""
+    },
+    {
+      "id": "sf-delegacao-1",
+      "competencia": "delegacao",
+      "moduloId": "m7",
+      "tipo": "cenario",
+      "enunciado": "Como você delega?",
+      "alternativas": [
+        {
+          "texto": "Escrever você mesmo o plano detalhado, e pedir que ela execute.",
+          "correta": false,
+          "explicacao": "Isso é passar tarefa, e não delegar. Ela não desenvolve julgamento."
+        },
+        {
+          "texto": "Deixar com o Bruno, que já fez migrações antes.",
+          "correta": false,
+          "explicacao": "Seguro no curto prazo, mas concentra conhecimento e tira da Letícia a chance de crescer."
+        },
+        {
+          "texto": "Explicar o objetivo e o porquê, os limites (\"o banco não pode ficar mais de 5 minutos fora\"), combinar o nível de decisão e marcar checkpoints.",
+          "correta": true,
+          "explicacao": "Intenção do líder mais nível de delegação: ela decide o como, e você sabe quando vai acompanhar."
+        },
+        {
+          "texto": "\"Letícia, cuida da migração. Qualquer coisa, me chama.\"",
+          "correta": false,
+          "explicacao": "Sem objetivo, limites e nível de decisão, ela vai adivinhar o que você espera, e vai te chamar para tudo."
+        }
+      ],
+      "contexto": "Você quer que a Letícia lidere a migração do banco de pagamentos para o Postgres 16. É a primeira migração que ela conduz."
+    },
+    {
+      "id": "sf-delegacao-2",
+      "competencia": "delegacao",
+      "moduloId": "m7",
+      "tipo": "conceito",
+      "enunciado": "No nível 5 de delegação de Appelo (\"aconselhar\"), quem decide?",
+      "alternativas": [
+        {
+          "texto": "O líder, depois de ouvir o time.",
+          "correta": false,
+          "explicacao": "Esse é o nível 3, consultar."
+        },
+        {
+          "texto": "A pessoa, sem precisar contar ao líder.",
+          "correta": false,
+          "explicacao": "Esse é o nível 7, delegar."
+        },
+        {
+          "texto": "Os dois, juntos.",
+          "correta": false,
+          "explicacao": "Esse é o nível 4, combinar."
+        },
+        {
+          "texto": "A pessoa, depois de ouvir o conselho do líder.",
+          "correta": true,
+          "explicacao": "O líder dá a opinião; a decisão é da pessoa."
+        }
+      ]
+    },
+    {
+      "id": "sf-delegacao-3",
+      "competencia": "delegacao",
+      "moduloId": "m1",
+      "tipo": "cenario",
+      "enunciado": "O que você faz?",
+      "alternativas": [
+        {
+          "texto": "Corrigir você mesmo o PR, para não atrasar a release.",
+          "correta": false,
+          "explicacao": "Resolve hoje e ensina ao time que, quando aperta, o líder pega o teclado."
+        },
+        {
+          "texto": "Sentar com o Caio por 30 minutos, perguntar onde ele travou e deixar que ele faça a correção.",
+          "correta": true,
+          "explicacao": "Custa um pouco mais agora, e ele aprende. Na próxima, trava menos."
+        },
+        {
+          "texto": "Pedir que o Caio se vire, porque ele precisa aprender.",
+          "correta": false,
+          "explicacao": "Autonomia sem apoio, para alguém travado há dois dias, é abandono."
+        },
+        {
+          "texto": "Passar o PR para o Bruno terminar.",
+          "correta": false,
+          "explicacao": "Tira o problema do Caio, e o aprendizado também."
+        }
+      ],
+      "contexto": "O PR do Caio está travado há dois dias. A release é amanhã. Você sabe que resolveria em 40 minutos."
+    },
+    {
+      "id": "sf-delegacao-4",
+      "competencia": "delegacao",
+      "moduloId": "m7",
+      "tipo": "conceito",
+      "enunciado": "O que é \"discordar e se comprometer\"?",
+      "alternativas": [
+        {
+          "texto": "Depois de ser ouvido, executar de verdade a decisão tomada, mesmo discordando dela.",
+          "correta": true,
+          "explicacao": "Evita tanto o consenso eterno quanto a sabotagem silenciosa. Só funciona se a discordância foi ouvida antes."
+        },
+        {
+          "texto": "Discordar em público e se comprometer em particular.",
+          "correta": false,
+          "explicacao": "É quase o oposto do que o conceito propõe."
+        },
+        {
+          "texto": "Votar e seguir a maioria.",
+          "correta": false,
+          "explicacao": "Votação é um processo possível, mas o conceito é outro."
+        },
+        {
+          "texto": "O líder decidir sem ouvir, e o time se comprometer.",
+          "correta": false,
+          "explicacao": "Sem a escuta, o compromisso vira obediência."
+        }
+      ]
+    },
+    {
+      "id": "sf-conflito-1",
+      "competencia": "conflito",
+      "moduloId": "m8",
+      "tipo": "cenario",
+      "enunciado": "Qual o melhor primeiro passo?",
+      "alternativas": [
+        {
+          "texto": "Conversar com cada um em separado, depois juntar os dois para separar o desacordo técnico do desgaste pessoal.",
+          "correta": true,
+          "explicacao": "Primeiro entender cada lado; depois, uma conversa mediada sobre a ideia e sobre o jeito de discordar."
+        },
+        {
+          "texto": "Trocar um dos dois de projeto.",
+          "correta": false,
+          "explicacao": "Separar evita o atrito, mas não ensina o time a discordar."
+        },
+        {
+          "texto": "Decidir você mesmo quem está certo, para encerrar o assunto.",
+          "correta": false,
+          "explicacao": "Encerra o tema técnico, mas o atrito entre os dois continua, e um deles sai perdendo na frente do time."
+        },
+        {
+          "texto": "Pedir que eles resolvam entre si, como adultos.",
+          "correta": false,
+          "explicacao": "Eles já estão tentando, e está piorando. Evitar é uma escolha, e aqui custa caro."
+        }
+      ],
+      "contexto": "O Bruno e a Letícia discordam sobre usar filas ou chamadas síncronas no novo serviço. Os comentários no PR estão cada vez mais ásperos. O resto do time evita comentar."
+    },
+    {
+      "id": "sf-conflito-2",
+      "competencia": "conflito",
+      "moduloId": "m8",
+      "tipo": "conceito",
+      "enunciado": "No STATE, o que significa \"fale com hesitação\"?",
+      "alternativas": [
+        {
+          "texto": "Apresentar a sua interpretação como hipótese, e não como verdade.",
+          "correta": true,
+          "explicacao": "\"Fico com a impressão de que...\" abre espaço para a pessoa corrigir você."
+        },
+        {
+          "texto": "Evitar falar dos fatos.",
+          "correta": false,
+          "explicacao": "Os fatos vêm primeiro, sem hesitação. A hesitação é na história que você conta sobre eles."
+        },
+        {
+          "texto": "Falar devagar.",
+          "correta": false,
+          "explicacao": "O ritmo não é o ponto."
+        },
+        {
+          "texto": "Mostrar insegurança, para a pessoa se sentir à vontade.",
+          "correta": false,
+          "explicacao": "Não é sobre insegurança, e sim sobre como você apresenta a sua interpretação."
+        }
+      ]
+    },
+    {
+      "id": "sf-conflito-3",
+      "competencia": "conflito",
+      "moduloId": "m8",
+      "tipo": "cenario",
+      "enunciado": "O que você faz?",
+      "alternativas": [
+        {
+          "texto": "Esperar mais uma sprint: pode ser uma fase.",
+          "correta": false,
+          "explicacao": "Três sprints já não são uma fase. Cada semana de espera torna a conversa mais difícil."
+        },
+        {
+          "texto": "Abrir com fatos e uma pergunta: \"As três últimas entregas atrasaram, e isso não é o seu padrão. O que está acontecendo?\"",
+          "correta": true,
+          "explicacao": "Fatos, sem rótulo, e espaço para a história dela. A causa pode ser algo que você não imagina."
+        },
+        {
+          "texto": "Redistribuir as tarefas dela sem comentar.",
+          "correta": false,
+          "explicacao": "Ela percebe, e conclui que você desistiu dela."
+        },
+        {
+          "texto": "Dizer que, se continuar, você vai precisar levar ao RH.",
+          "correta": false,
+          "explicacao": "Ameaça antes de entender fecha a conversa."
+        }
+      ],
+      "contexto": "A Renata, QA sênior, está abaixo do esperado há três sprints. Antes, ela era referência no time."
+    },
+    {
+      "id": "sf-conflito-4",
+      "competencia": "conflito",
+      "moduloId": "m10",
+      "tipo": "cenario",
+      "enunciado": "Qual a melhor resposta?",
+      "alternativas": [
+        {
+          "texto": "\"Não dá. A sprint está fechada.\"",
+          "correta": false,
+          "explicacao": "Um não seco empurra a decisão para cima, e você perde a chance de negociar."
+        },
+        {
+          "texto": "\"Vou ver com o time e te falo.\"",
+          "correta": false,
+          "explicacao": "Ganha tempo, mas não muda a conversa."
+        },
+        {
+          "texto": "\"Sem problema, a gente dá um jeito.\"",
+          "correta": false,
+          "explicacao": "O jeito vai sair do fim de semana do time, ou da qualidade."
+        },
+        {
+          "texto": "\"Dá, se a tela de relatórios for para a próxima release. Ou mantemos tudo e o parcelamento vai dia 14. Qual faz mais sentido para o cliente?\"",
+          "correta": true,
+          "explicacao": "\"Sim, se\": mostra o custo e devolve a escolha a quem tem o direito de fazê-la."
+        }
+      ],
+      "contexto": "A Fernanda (PM) pede para incluir o Pix parcelado na release de sexta. A sprint já está cheia."
+    },
+    {
+      "id": "sf-seguranca-1",
+      "competencia": "seguranca",
+      "moduloId": "m6",
+      "tipo": "cenario",
+      "enunciado": "Qual a sua primeira fala na reunião sobre o incidente?",
+      "alternativas": [
+        {
+          "texto": "\"Isso não pode acontecer de novo.\"",
+          "correta": false,
+          "explicacao": "Verdade, mas não ajuda a entender, e soa como ameaça."
+        },
+        {
+          "texto": "Não fazer reunião: o problema já foi corrigido.",
+          "correta": false,
+          "explicacao": "Sem postmortem, o time não aprende, e a mesma falha volta."
+        },
+        {
+          "texto": "\"Quem fez o deploy sem revisão?\"",
+          "correta": false,
+          "explicacao": "A pergunta procura um culpado. A partir dela, todo mundo passa a proteger a si mesmo, e a informação some."
+        },
+        {
+          "texto": "\"O deploy passou sem revisão. O que no nosso processo permitiu isso? E eu começo: eu aprovei a exceção na semana passada.\"",
+          "correta": true,
+          "explicacao": "Pergunta sobre o sistema, e o líder admite a sua parte primeiro."
+        }
+      ],
+      "contexto": "Sexta à noite, um deploy sem revisão derrubou o checkout por 40 minutos. Na segunda, você conduz a conversa com o time."
+    },
+    {
+      "id": "sf-seguranca-2",
+      "competencia": "seguranca",
+      "moduloId": "m6",
+      "tipo": "conceito",
+      "enunciado": "Segundo Amy Edmondson, segurança psicológica é:",
+      "alternativas": [
+        {
+          "texto": "Um ambiente em que ninguém é cobrado por resultado.",
+          "correta": false,
+          "explicacao": "Segurança psicológica convive com padrões altos. Sem eles, vira zona de conforto."
+        },
+        {
+          "texto": "A crença compartilhada de que o time é seguro para riscos interpessoais, como perguntar, discordar ou admitir um erro.",
+          "correta": true,
+          "explicacao": "É sobre o custo social de falar, e não sobre baixar a exigência."
+        },
+        {
+          "texto": "Garantia de que ninguém será demitido.",
+          "correta": false,
+          "explicacao": "Não tem relação com estabilidade de emprego."
+        },
+        {
+          "texto": "Um time em que todos concordam.",
+          "correta": false,
+          "explicacao": "Ao contrário: segurança psicológica aparece como discordância aberta."
+        }
+      ]
+    },
+    {
+      "id": "sf-seguranca-3",
+      "competencia": "seguranca",
+      "moduloId": "m11",
+      "tipo": "cenario",
+      "enunciado": "Qual a melhor mudança?",
+      "alternativas": [
+        {
+          "texto": "Gravar as reuniões para quem é remoto.",
+          "correta": false,
+          "explicacao": "Gravação informa, mas não inclui na decisão."
+        },
+        {
+          "texto": "Pedir à Letícia que fale mais.",
+          "correta": false,
+          "explicacao": "O problema é o formato, e não ela."
+        },
+        {
+          "texto": "Reunião com todos entrando do próprio computador, e decisões valendo só depois de escritas no canal.",
+          "correta": true,
+          "explicacao": "Remoto por padrão: todos na mesma condição de fala, e o canal escrito como fonte da verdade."
+        },
+        {
+          "texto": "Exigir que todos venham ao escritório nos dias de planejamento.",
+          "correta": false,
+          "explicacao": "Exclui quem mora em outra cidade, e não resolve as decisões tomadas no café."
+        }
+      ],
+      "contexto": "O time é híbrido. Nas reuniões de planejamento, quatro pessoas ficam na sala e a Letícia, de Recife, aparece numa TV. Ela quase não fala, e duas decisões da semana foram tomadas no café."
+    },
+    {
+      "id": "sf-seguranca-4",
+      "competencia": "seguranca",
+      "moduloId": "m6",
+      "tipo": "conceito",
+      "enunciado": "Na retro, ninguém traz problemas, e tudo parece \"ok\". O que isso costuma indicar?",
+      "alternativas": [
+        {
+          "texto": "Que o time precisa de mais cobrança.",
+          "correta": false,
+          "explicacao": "Mais cobrança aumenta o custo de falar."
+        },
+        {
+          "texto": "Que falar custa caro, e o líder precisa baixar esse custo: mudar o formato, escrever antes de falar, admitir um erro seu primeiro.",
+          "correta": true,
+          "explicacao": "Formatos anônimos ou escritos e o exemplo do líder costumam destravar."
+        },
+        {
+          "texto": "Que o time está maduro e sem problemas.",
+          "correta": false,
+          "explicacao": "Times de verdade sempre têm algo a melhorar. Silêncio total é um sinal, e não um resultado."
+        },
+        {
+          "texto": "Que a retro deveria ser cancelada.",
+          "correta": false,
+          "explicacao": "Cancelar confirma que falar não serve para nada."
+        }
+      ]
+    },
+    {
+      "id": "sf-energia-1",
+      "competencia": "energia",
+      "moduloId": "m2",
+      "tipo": "cenario",
+      "enunciado": "O que você faz?",
+      "alternativas": [
+        {
+          "texto": "Fazer uma pausa, nomear o que está sentindo e responder depois do almoço, em particular.",
+          "correta": true,
+          "explicacao": "A pausa entre o estímulo e a resposta. Em particular, com calma, a conversa tem chance de ser útil."
+        },
+        {
+          "texto": "Reclamar com o Paulo.",
+          "correta": false,
+          "explicacao": "Pode ser necessário depois, mas pular a conversa direta piora a relação."
+        },
+        {
+          "texto": "Responder na hora, para mostrar que não aceita esse tom.",
+          "correta": false,
+          "explicacao": "No calor, a chance de escrever algo que você vai lamentar é alta, e o canal é público."
+        },
+        {
+          "texto": "Ignorar para sempre.",
+          "correta": false,
+          "explicacao": "Evitar deixa o atrito crescer, e o time percebe."
+        }
+      ],
+      "contexto": "O head de Plataforma escreve no canal público: \"De novo o time de Pagamentos quebrando o ambiente de homologação.\" Você sente o rosto esquentar. O problema não foi do seu time."
+    },
+    {
+      "id": "sf-energia-2",
+      "competencia": "energia",
+      "moduloId": "m9",
+      "tipo": "conceito",
+      "enunciado": "Quais são os três sinais de burnout descritos por Christina Maslach?",
+      "alternativas": [
+        {
+          "texto": "Exaustão, distanciamento cínico do trabalho e sensação de ineficácia.",
+          "correta": true,
+          "explicacao": "E, segundo ela, as causas costumam estar no trabalho: carga, falta de controle, de reconhecimento ou de justiça."
+        },
+        {
+          "texto": "Atrasos, erros e faltas.",
+          "correta": false,
+          "explicacao": "São consequências possíveis, e não as dimensões."
+        },
+        {
+          "texto": "Insônia, irritação e dor de cabeça.",
+          "correta": false,
+          "explicacao": "Sintomas físicos podem existir, mas não são o modelo."
+        },
+        {
+          "texto": "Cansaço, tristeza e ansiedade.",
+          "correta": false,
+          "explicacao": "Podem aparecer, mas não são as três dimensões do modelo."
+        }
+      ]
+    },
+    {
+      "id": "sf-energia-3",
+      "competencia": "energia",
+      "moduloId": "m9",
+      "tipo": "cenario",
+      "enunciado": "O que você faz?",
+      "alternativas": [
+        {
+          "texto": "Nomear o que você observou, perguntar como ele está e mexer na carga: o que sai do prato dele.",
+          "correta": true,
+          "explicacao": "Observação sem diagnóstico, escuta e uma mudança concreta na carga."
+        },
+        {
+          "texto": "Esperar ele pedir ajuda.",
+          "correta": false,
+          "explicacao": "Quem está esgotado raramente pede. \"Tô bem\" é a resposta mais comum."
+        },
+        {
+          "texto": "Mandá-lo tirar férias imediatamente.",
+          "correta": false,
+          "explicacao": "Pode ajudar, mas sem mudar a carga, ele volta para o mesmo lugar."
+        },
+        {
+          "texto": "Elogiar a dedicação dele na frente do time.",
+          "correta": false,
+          "explicacao": "Reforça exatamente o comportamento que está esgotando o Thiago."
+        }
+      ],
+      "contexto": "Há três semanas, o Thiago manda PRs depois das 23h e responde alertas no fim de semana. Na daily, ele fez uma piada amarga: \"Dormir é para os fracos.\""
+    },
+    {
+      "id": "sf-energia-4",
+      "competencia": "energia",
+      "moduloId": "m1",
+      "tipo": "conceito",
+      "enunciado": "Qual o principal problema de uma agenda só de reuniões para um líder técnico?",
+      "alternativas": [
+        {
+          "texto": "Reuniões deixam o time sem acesso ao líder.",
+          "correta": false,
+          "explicacao": "Pode acontecer, mas não é o principal."
+        },
+        {
+          "texto": "Reuniões são sempre improdutivas.",
+          "correta": false,
+          "explicacao": "Muitas são essenciais. O problema é não sobrar tempo para mais nada."
+        },
+        {
+          "texto": "Sem blocos longos de foco, o trabalho que exige concentração some, e o líder passa a fazer isso à noite.",
+          "correta": true,
+          "explicacao": "Agenda de maker e de manager: proteger blocos de foco é cuidar da própria energia e do exemplo para o time."
+        },
+        {
+          "texto": "Nenhum: reunião é o trabalho do líder.",
+          "correta": false,
+          "explicacao": "Parte do trabalho, mas o líder técnico também precisa de tempo para pensar, escrever e revisar."
+        }
+      ]
+    }
+  ]
+}

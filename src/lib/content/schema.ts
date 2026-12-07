@@ -307,3 +307,24 @@ export const ItemKit = z.object({
   modelo: Md,
 });
 export type ItemKit = z.infer<typeof ItemKit>;
+
+/* ---------- Simulado final ---------- */
+export const QuestaoFinal = z
+  .object({
+    id: z.string(),
+    competencia: CompetenciaId,
+    moduloId: z.string(),
+    tipo: z.enum(["cenario", "conceito"]),
+    enunciado: z.string(),
+    contexto: z.string().optional(),
+    alternativas: z.array(z.object({ texto: z.string(), correta: z.boolean(), explicacao: Md })).length(4),
+  })
+  .refine((q) => q.alternativas.filter((a) => a.correta).length === 1, "cada questão precisa de exatamente uma alternativa correta");
+export type QuestaoFinal = z.infer<typeof QuestaoFinal>;
+
+export const SimuladoFinal = z.object({
+  titulo: z.string(),
+  instrucao: z.string(),
+  questoes: z.array(QuestaoFinal).min(20).max(30),
+});
+export type SimuladoFinal = z.infer<typeof SimuladoFinal>;

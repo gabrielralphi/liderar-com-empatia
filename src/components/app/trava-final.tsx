@@ -16,7 +16,7 @@ export function TravaFinal({ moduloId, children }: { moduloId: string; children:
   return (
     <Card>
       <p className="flex items-center gap-2 font-semibold">
-        <Lock aria-hidden className="size-5 text-apoio" /> O Módulo 12 abre depois dos outros 11
+        <Lock aria-hidden className="size-5 text-apoio" /> O Módulo 12 e o encerramento abrem depois dos outros 11 módulos
       </p>
       <p className="mt-2 text-texto-suave">
         Ele fecha o curso: o seu plano 30-60-90, o radar final e a carta do primeiro dia. Falta{faltam.length === 1 ? "" : "m"}{" "}

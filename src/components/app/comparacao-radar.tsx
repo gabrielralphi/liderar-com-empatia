@@ -7,8 +7,13 @@ import type { ResultadoDiagnostico } from "@/lib/storage";
 
 const nomes = { inicio: "Início", meio: "Meio", fim: "Fim" };
 
-/** Radar sobreposto e a variação por competência entre duas medições. */
-export function ComparacaoRadar({ antes, depois }: { antes: ResultadoDiagnostico; depois: ResultadoDiagnostico }) {
+/**
+ * Radar sobreposto e a variação por competência entre a primeira e a última medição.
+ * As do meio, se houver, aparecem só no radar.
+ */
+export function ComparacaoRadar({ medicoes }: { medicoes: ResultadoDiagnostico[] }) {
+  const antes = medicoes[0];
+  const depois = medicoes[medicoes.length - 1];
   const linhas = competencias.map((c) => ({ c, a: antes.notas[c.id], d: depois.notas[c.id], delta: depois.notas[c.id] - antes.notas[c.id] }));
   const maior = [...linhas].sort((x, y) => y.delta - x.delta)[0];
   const quedas = linhas.filter((l) => l.delta < 0);
@@ -16,14 +21,13 @@ export function ComparacaoRadar({ antes, depois }: { antes: ResultadoDiagnostico
     <div className="space-y-6">
       <Card>
         <RadarLideranca
-          series={[
-            { nome: nomes[antes.momento], notas: antes.notas },
-            { nome: nomes[depois.momento], notas: depois.notas },
-          ]}
+          series={medicoes.map((m) => ({ nome: nomes[m.momento], notas: m.notas }))}
         />
       </Card>
       <Card>
-        <h2 className="text-xl">O que mudou</h2>
+        <h2 className="text-xl">
+          O que mudou <span className="text-base font-normal text-texto-suave">({nomes[antes.momento].toLowerCase()} → {nomes[depois.momento].toLowerCase()})</span>
+        </h2>
         <ul className="mt-3 divide-y divide-borda">
           {linhas.map(({ c, a, d, delta }) => {
             const Icone = delta > 0 ? ArrowUp : delta < 0 ? ArrowDown : Minus;
@@ -50,7 +54,7 @@ export function ComparacaoRadar({ antes, depois }: { antes: ResultadoDiagnostico
         )}
         {quedas.length > 0 && (
           <p className="mt-2 text-texto-suave">
-            Uma nota que cai no meio do curso costuma ser sinal de que você passou a enxergar melhor, e não de que piorou. Vale olhar
+            Uma nota que cai depois de estudar o assunto costuma ser sinal de que você passou a enxergar melhor, e não de que piorou. Vale olhar
             com calma para {quedas.map((q) => q.c.nome.toLowerCase()).join(" e ")}.
           </p>
         )}
