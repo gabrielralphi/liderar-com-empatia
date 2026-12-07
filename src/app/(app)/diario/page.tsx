@@ -1,11 +1,15 @@
 "use client";
 import { useState } from "react";
-import { Download, Lock, Pencil, Plus, Printer, Search } from "lucide-react";
+import { Download, Lock, MailOpen, Pencil, Plus, Printer, Search } from "lucide-react";
+import Link from "next/link";
+import { cartaAberta } from "@/lib/encerramento";
+import { moduloFinalLiberado } from "@/lib/progresso";
 import { useLider } from "@/components/app/lider-provider";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Md } from "@/components/ui/md";
 import { Textarea } from "@/components/ui/textarea";
-import { modulos } from "@/lib/content";
+import { conteudos, modulos } from "@/lib/content";
 import { diarioEmMarkdown, filtrarDiario, rotuloTipo } from "@/lib/diario";
 import { dataReaberturaCarta } from "@/lib/onboarding";
 import type { EntradaDiario, TipoEntrada } from "@/lib/storage/types";
@@ -52,6 +56,7 @@ export default function Diario() {
   const [novaNota, setNovaNota] = useState(false);
 
   const carta = lider.diario.find((e) => e.tipo === "carta");
+  const aberta = cartaAberta(lider.perfil, moduloFinalLiberado(conteudos, lider.progresso, lider.missoes));
   const todas = filtrarDiario(lider.diario, {});
   const entradas = filtrarDiario(lider.diario, { busca, moduloId: moduloId || undefined, tipo: tipo || undefined });
   const reabre = dataReaberturaCarta(lider.perfil!.iniciadoEm).toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
@@ -91,17 +96,29 @@ export default function Diario() {
         </div>
       </div>
 
-      {carta && (
-        <Card className="print:hidden">
-          <p className="flex items-center gap-2 font-semibold">
-            <Lock aria-hidden className="size-4 text-apoio" />
-            Carta para daqui a 90 dias
-          </p>
-          <p className="mt-1 text-texto-suave">
-            Escrita em {formatarData(carta.criadaEm)}. Fica fechada até {reabre}.
-          </p>
-        </Card>
-      )}
+      {carta &&
+        (aberta ? (
+          <Card className="print:hidden">
+            <p className="flex items-center gap-2 font-semibold">
+              <MailOpen aria-hidden className="size-4 text-apoio" />
+              Carta do primeiro dia
+            </p>
+            <p className="mt-1 text-texto-suave">Escrita em {formatarData(carta.criadaEm)}. Já pode ser relida.</p>
+            <Link href="/encerramento/carta" className="mt-2 inline-block font-medium text-primaria underline underline-offset-4">
+              Reler a carta
+            </Link>
+          </Card>
+        ) : (
+          <Card className="print:hidden">
+            <p className="flex items-center gap-2 font-semibold">
+              <Lock aria-hidden className="size-4 text-apoio" />
+              Carta para daqui a 90 dias
+            </p>
+            <p className="mt-1 text-texto-suave">
+              Escrita em {formatarData(carta.criadaEm)}. Fica fechada até {reabre}, ou até você chegar ao encerramento do curso.
+            </p>
+          </Card>
+        ))}
 
       {novaNota && (
         <Card className="print:hidden">
@@ -164,7 +181,15 @@ export default function Diario() {
                           {m && `Módulo ${m.numero} · `}
                           {rotuloTipo[e.tipo]} · {formatarData(e.editadaEm)}
                         </p>
-                        {editando !== e.id && (
+                        {editando !== e.id && e.tipo === "plano-30-60-90" && (
+                          <Button asChild variant="fantasma" tamanho="pequeno" className="-mt-2 -mr-2 print:hidden">
+                            <Link href="/encerramento/plano">
+                              <Pencil aria-hidden />
+                              <span className="sr-only">Editar o plano</span>
+                            </Link>
+                          </Button>
+                        )}
+                        {editando !== e.id && e.tipo !== "plano-30-60-90" && (
                           <Button variant="fantasma" tamanho="pequeno" className="-mt-2 -mr-2 print:hidden" onClick={() => setEditando(e.id)}>
                             <Pencil aria-hidden />
                             <span className="sr-only">Editar entrada</span>
@@ -175,7 +200,11 @@ export default function Diario() {
                       {editando === e.id ? (
                         <EditorEntrada inicial={e.texto} onSalvar={(t) => salvarTexto(e, t)} onCancelar={() => setEditando(null)} />
                       ) : (
-                        <p className="mt-2 whitespace-pre-line">{e.texto}</p>
+                        e.tipo === "plano-30-60-90" ? (
+                          <Md className="mt-2 [&_h1]:font-serif [&_h1]:text-xl [&_h2]:mt-4 [&_h2]:font-semibold">{e.texto}</Md>
+                        ) : (
+                          <p className="mt-2 whitespace-pre-line">{e.texto}</p>
+                        )
                       )}
                     </Card>
                   </li>

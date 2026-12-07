@@ -85,6 +85,18 @@ export function ModuloView({ moduloId }: { moduloId: string }) {
             })}
           </ol>
 
+          {moduloId === "m12" && (
+            <Card className="border-2 border-primaria">
+              <p className="font-serif text-xl font-semibold">Encerramento do curso</p>
+              <p className="mt-1 text-texto-suave">
+                Simulado final, diagnóstico final, a carta do primeiro dia, o seu plano 30-60-90 e o certificado.
+              </p>
+              <Button asChild className="mt-4">
+                <Link href="/encerramento">Ir para o encerramento</Link>
+              </Button>
+            </Card>
+          )}
+
           <details className="rounded-md border border-borda bg-superficie p-4">
             <summary className="min-h-8 cursor-pointer font-semibold">Para ir além: referências do módulo</summary>
             <ul className="mt-3 space-y-2 text-texto-suave">

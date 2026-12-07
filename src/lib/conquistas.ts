@@ -65,6 +65,7 @@ export function calcularConquistas(e: EstadoLider, conteudos: Record<string, Con
     { id: "radar-do-meio", titulo: "Radar do meio", descricao: "Refez o diagnóstico no meio do curso e comparou com o início.", tipo: "marco", conquistada: Boolean(meio), em: meio?.feitoEm },
     { id: "sequencia-15", titulo: "Quinze dias seguidos", descricao: "Abriu o curso em quinze dias úteis seguidos. Já é hábito.", tipo: "marco", conquistada: seq >= 15 },
     { id: "todos-modulos", titulo: "Os 12 módulos", descricao: "Concluiu todos os módulos do curso.", tipo: "marco", conquistada: feitos.length >= total },
+    { id: "curso-concluido", titulo: "Curso concluído", descricao: "Simulado final, diagnóstico final, plano 30-60-90 e certificado.", tipo: "marco", conquistada: Boolean(e.perfil?.cursoConcluidoEm), em: e.perfil?.cursoConcluidoEm },
   ];
 
   const dasMissoes: Conquista[] = [];

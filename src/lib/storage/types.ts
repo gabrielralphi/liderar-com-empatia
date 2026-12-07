@@ -13,6 +13,8 @@ export type Perfil = {
   nomeCertificado?: string;
   iniciadoEm: string; // ISO
   onboardingConcluidoEm?: string; // ISO
+  /** Quando o certificado foi emitido pela primeira vez. */
+  cursoConcluidoEm?: string; // ISO
   trilha?: { moduloId: string; motivo: string | null }[];
 };
 
@@ -39,6 +41,8 @@ export type EntradaDiario = {
   moduloId?: string;
   pergunta?: string;
   texto: string;
+  /** Campos estruturados, para entradas editadas por formulário (como o plano 30-60-90). */
+  dados?: Record<string, string>;
   criadaEm: string;
   editadaEm: string;
 };

@@ -24,7 +24,7 @@ export default function RadarDoMeio() {
       {meio && inicio ? (
         <>
           <p className="text-texto-suave">Seu radar de hoje sobre o do primeiro dia. As mesmas perguntas, alguns módulos depois.</p>
-          <ComparacaoRadar antes={inicio} depois={meio} />
+          <ComparacaoRadar medicoes={[inicio, meio]} />
           <Button asChild variant="secundaria">
             <Link href="/progresso">Ver todo o progresso</Link>
           </Button>
