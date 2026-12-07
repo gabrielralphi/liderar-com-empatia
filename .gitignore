@@ -42,7 +42,3 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 
-# Playwright
-/test-results/
-/playwright-report/
-/blob-report/
