@@ -1,0 +1,1539 @@
+{
+  "situacoes": [
+    {
+      "id": "feedback-dificil",
+      "rotulo": "Preciso dar um feedback difícil",
+      "palavras": [
+        "feedback",
+        "critica",
+        "corrigir",
+        "comportamento",
+        "chamar atencao",
+        "falar com ele",
+        "falar com ela",
+        "reclamacao"
+      ]
+    },
+    {
+      "id": "conflito-time",
+      "rotulo": "Duas pessoas do time estão em conflito",
+      "palavras": [
+        "conflito",
+        "briga",
+        "brigando",
+        "discutindo",
+        "atrito",
+        "nao se falam",
+        "tensao",
+        "aspero",
+        "grosseiro"
+      ]
+    },
+    {
+      "id": "irritado",
+      "rotulo": "Estou irritado e preciso responder agora",
+      "palavras": [
+        "irritado",
+        "raiva",
+        "nervoso",
+        "ansioso",
+        "estressado",
+        "gatilho",
+        "chateado",
+        "frustrado",
+        "puto",
+        "explodir"
+      ]
+    },
+    {
+      "id": "incidente-erro",
+      "rotulo": "Alguém errou ou tivemos um incidente",
+      "palavras": [
+        "incidente",
+        "erro",
+        "errou",
+        "falha",
+        "producao",
+        "bug",
+        "caiu",
+        "fora do ar",
+        "postmortem",
+        "rollback"
+      ]
+    },
+    {
+      "id": "one-on-one",
+      "rotulo": "Tenho uma 1:1 daqui a pouco",
+      "palavras": [
+        "1:1",
+        "1-1",
+        "one on one",
+        "reuniao individual",
+        "conversa individual",
+        "pauta"
+      ]
+    },
+    {
+      "id": "delegar",
+      "rotulo": "Preciso delegar algo importante",
+      "palavras": [
+        "delegar",
+        "delegacao",
+        "passar a tarefa",
+        "microgerenciar",
+        "microgerenciando",
+        "teclado",
+        "eu mesmo",
+        "fazer sozinho",
+        "autonomia"
+      ]
+    },
+    {
+      "id": "baixa-performance",
+      "rotulo": "Alguém está abaixo do esperado",
+      "palavras": [
+        "performance",
+        "desempenho",
+        "entrega pouco",
+        "abaixo do esperado",
+        "atrasando",
+        "rendimento",
+        "nao entrega",
+        "improdutivo"
+      ]
+    },
+    {
+      "id": "esgotamento",
+      "rotulo": "Alguém (ou eu) está esgotado",
+      "palavras": [
+        "burnout",
+        "cansado",
+        "cansada",
+        "esgotado",
+        "esgotada",
+        "exausto",
+        "sobrecarregado",
+        "hora extra",
+        "de madrugada",
+        "nao aguento",
+        "energia"
+      ]
+    },
+    {
+      "id": "pedido-que-nao-cabe",
+      "rotulo": "Me pediram algo que não cabe",
+      "palavras": [
+        "nao cabe",
+        "prazo",
+        "urgente",
+        "escopo",
+        "pediram",
+        "mais uma feature",
+        "ranking",
+        "commits",
+        "metrica",
+        "nao da tempo"
+      ]
+    },
+    {
+      "id": "comunicar-para-cima",
+      "rotulo": "Preciso apresentar ou reportar para cima",
+      "palavras": [
+        "apresentar",
+        "apresentacao",
+        "diretoria",
+        "status",
+        "report",
+        "reportar",
+        "head",
+        "stakeholder",
+        "update",
+        "gestor",
+        "chefe"
+      ]
+    },
+    {
+      "id": "carreira",
+      "rotulo": "Alguém quer crescer, ou pode ir embora",
+      "palavras": [
+        "carreira",
+        "promocao",
+        "crescer",
+        "sair",
+        "ir embora",
+        "proposta",
+        "pdi",
+        "desmotivado",
+        "desmotivada",
+        "staff",
+        "gestao"
+      ]
+    },
+    {
+      "id": "time-calado",
+      "rotulo": "O time não fala, ou só alguns falam",
+      "palavras": [
+        "ninguem fala",
+        "calado",
+        "calada",
+        "quieto",
+        "quieta",
+        "silencio",
+        "participacao",
+        "medo de falar",
+        "retro",
+        "introvertido"
+      ]
+    },
+    {
+      "id": "time-novo",
+      "rotulo": "Acabei de assumir um time",
+      "palavras": [
+        "time novo",
+        "assumi",
+        "primeiros dias",
+        "promovido",
+        "promovida",
+        "nova lideranca",
+        "comecando",
+        "comecei"
+      ]
+    },
+    {
+      "id": "decisao-discordancia",
+      "rotulo": "O time discorda de uma decisão",
+      "palavras": [
+        "decisao",
+        "discordo",
+        "discorda",
+        "discordam",
+        "nao concordo",
+        "decidir",
+        "votacao",
+        "consenso"
+      ]
+    },
+    {
+      "id": "reconhecer",
+      "rotulo": "Quero reconhecer alguém",
+      "palavras": [
+        "reconhecer",
+        "reconhecimento",
+        "elogio",
+        "elogiar",
+        "parabenizar",
+        "agradecer",
+        "bom trabalho",
+        "mandou bem"
+      ]
+    },
+    {
+      "id": "mudanca-trabalho",
+      "rotulo": "O jeito de trabalhar está mudando (IA, remoto)",
+      "palavras": [
+        "ia",
+        "agente",
+        "agentes",
+        "inteligencia artificial",
+        "mudanca",
+        "hibrido",
+        "remoto",
+        "assincrono",
+        "reunioes demais"
+      ]
+    }
+  ],
+  "tecnicas": [
+    {
+      "id": "lideranca-situacional",
+      "nome": "Liderança situacional",
+      "origem": "Paul Hersey e Ken Blanchard",
+      "moduloId": "m1",
+      "licaoId": "m1-l3",
+      "resumo": "O estilo de liderança muda conforme a pessoa e a tarefa. Quem está começando precisa de direção; quem já domina precisa de espaço.",
+      "quandoUsar": [
+        "Ao delegar algo para alguém pela primeira vez.",
+        "Quando o mesmo estilo funciona com uma pessoa e falha com outra."
+      ],
+      "quandoEvitar": [
+        "Para rotular pessoas de forma fixa: o nível muda a cada tarefa."
+      ],
+      "roteiro": [
+        "Avalie a competência e o engajamento da pessoa nesta tarefa específica.",
+        "Escolha o estilo: dirigir, orientar, apoiar ou delegar.",
+        "Diga à pessoa qual estilo você vai usar, e por quê.",
+        "Reavalie em algumas semanas e ajuste."
+      ],
+      "exemplo": "\"Caio, como é a sua primeira migração, vou te dar um passo a passo e revisar cada etapa. Na próxima, você monta o plano.\"",
+      "situacoes": [
+        "delegar",
+        "one-on-one"
+      ]
+    },
+    {
+      "id": "lideranca-servidora",
+      "nome": "Liderança servidora",
+      "origem": "Robert K. Greenleaf",
+      "moduloId": "m1",
+      "licaoId": "m1-l2",
+      "resumo": "O líder existe para remover obstáculos e desenvolver o time, e não para ser servido. Servir não é fazer tudo pelo time.",
+      "quandoUsar": [
+        "Quando o time está travado por coisas fora do controle dele.",
+        "Para decidir onde gastar a sua semana."
+      ],
+      "quandoEvitar": [
+        "Como desculpa para nunca dizer não ao time, ou para virar escudo de todos os problemas."
+      ],
+      "roteiro": [
+        "Pergunte ao time: \"o que está atrapalhando vocês?\"",
+        "Escolha os dois obstáculos que só você consegue remover.",
+        "Remova, e conte ao time o que fez.",
+        "Deixe com o time o que o time consegue resolver."
+      ],
+      "exemplo": "\"O que mais travou vocês nesta sprint? Eu cuido da aprovação de acesso com Plataforma.\"",
+      "situacoes": [
+        "delegar",
+        "time-calado"
+      ]
+    },
+    {
+      "id": "maker-vs-manager",
+      "nome": "Agenda de maker e de manager",
+      "origem": "Paul Graham",
+      "moduloId": "m1",
+      "licaoId": "m1-l4",
+      "resumo": "Quem cria precisa de blocos longos sem interrupção; quem gerencia vive de reuniões curtas. O líder técnico precisa proteger os dois.",
+      "quandoUsar": [
+        "Quando a sua semana virou só reuniões.",
+        "Quando o time reclama de interrupções."
+      ],
+      "quandoEvitar": [
+        "Como regra rígida que impede você de estar disponível numa crise."
+      ],
+      "roteiro": [
+        "Agrupe as reuniões em dois ou três dias, ou em períodos fixos.",
+        "Bloqueie pelo menos dois blocos de foco de 2 horas por semana.",
+        "Combine com o time horários sem reunião.",
+        "Reveja a agenda toda sexta."
+      ],
+      "exemplo": "\"Terças e quintas à tarde ficam sem reunião para todo o time, inclusive para mim.\"",
+      "situacoes": [
+        "esgotamento"
+      ]
+    },
+    {
+      "id": "commanders-intent",
+      "nome": "Intenção do líder",
+      "origem": "Doutrina militar; David Marquet",
+      "moduloId": "m7",
+      "licaoId": "m7-l1",
+      "resumo": "Ao delegar, diga o objetivo, o porquê e os limites, e deixe o como para quem executa. Com a intenção clara, o time decide bem sem você.",
+      "quandoUsar": [
+        "Ao delegar qualquer trabalho com mais de uma solução possível.",
+        "Quando o time vive perguntando \"e agora, faço o quê?\"."
+      ],
+      "quandoEvitar": [
+        "Em emergências com uma única resposta certa e nenhum tempo para pensar."
+      ],
+      "roteiro": [
+        "Diga o resultado esperado e por que ele importa.",
+        "Diga os limites: prazo, orçamento, o que não pode quebrar.",
+        "Diga o que você não precisa decidir.",
+        "Peça à pessoa que repita, com as palavras dela."
+      ],
+      "exemplo": "\"Precisamos reduzir o tempo de deploy para menos de 30 minutos, porque estamos perdendo janelas de correção. Não pode mexer no fluxo de aprovação regulatória. O como é seu.\"",
+      "situacoes": [
+        "delegar"
+      ]
+    },
+    {
+      "id": "inteligencia-emocional",
+      "nome": "Inteligência emocional",
+      "origem": "Daniel Goleman",
+      "moduloId": "m2",
+      "licaoId": "m2-l1",
+      "resumo": "Perceber as próprias emoções, regulá-las, perceber as dos outros e usar isso nas relações. O humor do líder contagia o time.",
+      "quandoUsar": [
+        "Antes de uma reunião em que você chega carregado.",
+        "Quando o clima do time muda e você não sabe por quê."
+      ],
+      "quandoEvitar": [
+        "Para reprimir emoções: regular não é esconder."
+      ],
+      "roteiro": [
+        "Nomeie o que você está sentindo, com uma palavra precisa.",
+        "Pergunte: isso tem a ver com esta conversa, ou com outra coisa?",
+        "Decida como quer chegar na próxima interação.",
+        "Observe o efeito do seu humor no time."
+      ],
+      "exemplo": "\"Estou irritado com a reunião anterior, e não com vocês. Me dá 5 minutos e a gente começa.\"",
+      "situacoes": [
+        "irritado"
+      ]
+    },
+    {
+      "id": "scarf",
+      "nome": "Modelo SCARF",
+      "origem": "David Rock",
+      "moduloId": "m2",
+      "licaoId": "m2-l2",
+      "resumo": "Cinco ameaças sociais que disparam reações fortes: Status, Certeza, Autonomia, Relacionamento e Justiça. Ajuda a entender o seu gatilho, e o das pessoas.",
+      "quandoUsar": [
+        "Quando você ou alguém reage de forma desproporcional.",
+        "Antes de anunciar uma mudança."
+      ],
+      "quandoEvitar": [
+        "Como diagnóstico para rotular as pessoas."
+      ],
+      "roteiro": [
+        "Identifique qual dos cinco foi ameaçado.",
+        "Pergunte o que reduziria essa ameaça.",
+        "Na comunicação de mudanças, antecipe as cinco."
+      ],
+      "exemplo": "\"A reorganização mexe com a certeza de todo mundo. O que eu já sei: ninguém muda de time. O que ainda não sei: as datas.\"",
+      "situacoes": [
+        "irritado",
+        "mudanca-trabalho"
+      ]
+    },
+    {
+      "id": "pausa",
+      "nome": "A pausa",
+      "origem": "Viktor Frankl; Daniel Goleman",
+      "moduloId": "m2",
+      "licaoId": "m2-l3",
+      "resumo": "Entre o estímulo e a resposta existe um espaço. Respirar, esperar ou adiar uma resposta evita a frase que você vai lamentar.",
+      "quandoUsar": [
+        "Quando uma mensagem te tira do sério.",
+        "Em reuniões tensas, antes de rebater."
+      ],
+      "quandoEvitar": [
+        "Como forma de nunca responder: adiar não é evitar."
+      ],
+      "roteiro": [
+        "Perceba o sinal físico (calor, aperto, pressa).",
+        "Respire fundo três vezes, ou levante para pegar água.",
+        "Se precisar, diga: \"quero pensar e te respondo às 15h\".",
+        "Volte no horário combinado."
+      ],
+      "exemplo": "\"Quero te responder com calma. Volto nisso depois do almoço.\"",
+      "situacoes": [
+        "irritado"
+      ]
+    },
+    {
+      "id": "gestao-de-energia",
+      "nome": "Gestão de energia",
+      "origem": "Tony Schwartz e Jim Loehr",
+      "moduloId": "m2",
+      "licaoId": "m2-l5",
+      "resumo": "Tempo é finito, mas energia pode ser renovada. Gerir energia física, emocional e mental rende mais que encher a agenda.",
+      "quandoUsar": [
+        "Quando você termina os dias esgotado.",
+        "Para planejar a semana com tarefas pesadas e leves."
+      ],
+      "quandoEvitar": [
+        "Como mais uma meta de produtividade para se cobrar."
+      ],
+      "roteiro": [
+        "Anote, por uma semana, o que te dá e o que te tira energia.",
+        "Coloque as tarefas difíceis nos seus horários de pico.",
+        "Faça pausas curtas a cada 90 minutos.",
+        "Proteja o sono e o fim do expediente."
+      ],
+      "exemplo": "\"Meu pico é de manhã: 1:1s difíceis e escrita ficam antes do almoço.\"",
+      "situacoes": [
+        "esgotamento"
+      ]
+    },
+    {
+      "id": "escuta-em-3-niveis",
+      "nome": "Escuta em três níveis",
+      "origem": "Co-Active Coaching (CTI)",
+      "moduloId": "m3",
+      "licaoId": "m3-l1",
+      "resumo": "Nível 1: ouvir pensando em você. Nível 2: ouvir focado na pessoa. Nível 3: perceber também o que não é dito. O líder precisa sair do nível 1.",
+      "quandoUsar": [
+        "Em 1:1s e conversas difíceis.",
+        "Quando você se pega preparando a resposta enquanto a pessoa fala."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Feche as abas e deixe o celular longe.",
+        "Ouça sem preparar a resposta.",
+        "Repare no tom, nas pausas, no que muda.",
+        "Antes de responder, devolva o que ouviu."
+      ],
+      "exemplo": "\"Você disse que está tudo bem, mas falou mais devagar quando chegou na migração. Tem algo ali?\"",
+      "situacoes": [
+        "one-on-one",
+        "time-calado"
+      ]
+    },
+    {
+      "id": "perguntas-abertas",
+      "nome": "Perguntas abertas e silêncio",
+      "origem": "Edgar Schein, Humble Inquiry",
+      "moduloId": "m3",
+      "licaoId": "m3-l3",
+      "resumo": "Perguntas que começam com \"o que\" e \"como\" abrem a conversa. Depois de perguntar, o silêncio faz o resto.",
+      "quandoUsar": [
+        "Em qualquer 1:1.",
+        "Quando você quer entender antes de opinar."
+      ],
+      "quandoEvitar": [
+        "Perguntas abertas que são conselhos disfarçados (\"você já pensou em...?\")."
+      ],
+      "roteiro": [
+        "Troque \"está tudo bem?\" por \"o que está pesando mais esta semana?\".",
+        "Pergunte uma coisa de cada vez.",
+        "Conte até seis em silêncio antes de falar de novo.",
+        "Aprofunde com \"me conta mais\"."
+      ],
+      "exemplo": "\"O que te fez hesitar em pegar essa tarefa?\"",
+      "situacoes": [
+        "one-on-one",
+        "time-calado"
+      ]
+    },
+    {
+      "id": "parafrase",
+      "nome": "Paráfrase",
+      "origem": "Carl Rogers",
+      "moduloId": "m3",
+      "licaoId": "m3-l3",
+      "resumo": "Devolver, com as suas palavras, o que você entendeu. Mostra que ouviu, e corrige mal-entendidos antes que virem problema.",
+      "quandoUsar": [
+        "Antes de responder a algo importante ou emocional.",
+        "Quando há risco de mal-entendido."
+      ],
+      "quandoEvitar": [
+        "Repetir palavra por palavra, como papagaio."
+      ],
+      "roteiro": [
+        "Resuma o conteúdo: \"Então o problema é...\"",
+        "Nomeie a emoção, se houver: \"e isso te deixou...\"",
+        "Pergunte: \"entendi certo?\""
+      ],
+      "exemplo": "\"Deixa eu ver se entendi: você não se opõe à mudança, mas ficou chateado por não ter sido consultado. É isso?\"",
+      "situacoes": [
+        "conflito-time",
+        "one-on-one"
+      ]
+    },
+    {
+      "id": "empatia-cognitiva",
+      "nome": "Empatia cognitiva",
+      "origem": "Daniel Goleman; Brené Brown",
+      "moduloId": "m3",
+      "licaoId": "m3-l2",
+      "resumo": "Entender o ponto de vista e o sentimento do outro, sem precisar concordar nem sentir o mesmo. Empatia não é concordância.",
+      "quandoUsar": [
+        "Quando você discorda e quer manter a relação.",
+        "Para preparar uma conversa difícil."
+      ],
+      "quandoEvitar": [
+        "Como técnica para manipular: a pessoa percebe."
+      ],
+      "roteiro": [
+        "Pergunte-se: o que essa pessoa vê que eu não vejo?",
+        "Nomeie a perspectiva dela antes de dar a sua.",
+        "Separe \"entendo\" de \"concordo\"."
+      ],
+      "exemplo": "\"Entendo por que essa decisão parece injusta do seu lado. Ainda acho que é a certa, e quero te explicar por quê.\"",
+      "situacoes": [
+        "conflito-time",
+        "decisao-discordancia"
+      ]
+    },
+    {
+      "id": "cnv",
+      "nome": "Comunicação Não Violenta",
+      "origem": "Marshall Rosenberg",
+      "moduloId": "m3",
+      "licaoId": "m3-l4",
+      "resumo": "Quatro passos: observação sem julgamento, sentimento, necessidade e pedido. Ajuda a dizer coisas difíceis sem acusar.",
+      "quandoUsar": [
+        "Quando você precisa expressar um incômodo.",
+        "Para mediar uma conversa tensa."
+      ],
+      "quandoEvitar": [
+        "Como roteiro decorado, que soa artificial."
+      ],
+      "roteiro": [
+        "Observação: o que aconteceu, como uma câmera veria.",
+        "Sentimento: como você se sentiu.",
+        "Necessidade: o que é importante para você.",
+        "Pedido: algo concreto e possível."
+      ],
+      "exemplo": "\"Nas três últimas dailies você chegou 15 minutos depois. Fico preocupado, porque preciso que o time se alinhe no começo do dia. Você consegue chegar no horário, ou mudamos o horário?\"",
+      "situacoes": [
+        "feedback-dificil",
+        "conflito-time"
+      ]
+    },
+    {
+      "id": "1-1",
+      "nome": "1:1 da pessoa",
+      "origem": "Andy Grove; Lara Hogan",
+      "moduloId": "m4",
+      "licaoId": "m4-l1",
+      "resumo": "A 1:1 é da pessoa, e não do líder: a pauta é dela. Semanal ou quinzenal, ela é o principal canal para confiança, carreira e problemas que não aparecem em grupo.",
+      "quandoUsar": [
+        "Toda semana, com cada pessoa.",
+        "Antes de uma conversa difícil, para ter a relação construída."
+      ],
+      "quandoEvitar": [
+        "Para status de projeto: isso cabe num texto."
+      ],
+      "roteiro": [
+        "Mantenha a cadência, mesmo em semana cheia.",
+        "Comece com a pauta da pessoa.",
+        "Use um banco de perguntas para quando a pauta estiver vazia.",
+        "Anote os combinados e retome na próxima."
+      ],
+      "exemplo": "\"Esse tempo é seu. O que você quer trazer hoje?\"",
+      "situacoes": [
+        "one-on-one",
+        "carreira"
+      ]
+    },
+    {
+      "id": "grow",
+      "nome": "GROW",
+      "origem": "John Whitmore",
+      "moduloId": "m4",
+      "licaoId": "m4-l4",
+      "resumo": "Um roteiro de coaching em quatro perguntas: Goal (objetivo), Reality (realidade), Options (opções) e Will (o que vai fazer). Ajuda a pessoa a achar a própria resposta.",
+      "quandoUsar": [
+        "Quando alguém traz um problema que consegue resolver.",
+        "Para desenvolver autonomia."
+      ],
+      "quandoEvitar": [
+        "Em emergências, ou quando a pessoa não tem o conhecimento e precisa de direção."
+      ],
+      "roteiro": [
+        "Objetivo: \"O que você quer que aconteça?\"",
+        "Realidade: \"O que está acontecendo hoje?\"",
+        "Opções: \"O que você poderia fazer?\"",
+        "Vontade: \"O que você vai fazer, e quando?\""
+      ],
+      "exemplo": "\"Das três opções que você listou, qual você vai testar primeiro?\"",
+      "situacoes": [
+        "one-on-one",
+        "delegar"
+      ]
+    },
+    {
+      "id": "stay-interview",
+      "nome": "Stay interview",
+      "origem": "Beverly Kaye e Sharon Jordan-Evans",
+      "moduloId": "m4",
+      "licaoId": "m4-l5",
+      "resumo": "Perguntar a quem está bem por que fica, e o que faria ir embora, antes que a pessoa receba uma proposta.",
+      "quandoUsar": [
+        "A cada seis meses, com cada pessoa.",
+        "Quando o mercado está aquecido."
+      ],
+      "quandoEvitar": [
+        "Logo depois de uma crise, quando soa como desconfiança."
+      ],
+      "roteiro": [
+        "\"O que te faz ficar aqui?\"",
+        "\"O que te faria pensar em sair?\"",
+        "\"O que eu poderia mudar para o seu trabalho ser melhor?\"",
+        "Escolha uma coisa e aja sobre ela."
+      ],
+      "exemplo": "\"Se uma recrutadora te ligasse amanhã, o que te faria atender?\"",
+      "situacoes": [
+        "carreira"
+      ]
+    },
+    {
+      "id": "radical-candor",
+      "nome": "Empatia assertiva (Radical Candor)",
+      "origem": "Kim Scott",
+      "moduloId": "m5",
+      "licaoId": "m5-l1",
+      "resumo": "Importar-se pessoalmente e desafiar diretamente, ao mesmo tempo. Sem cuidado vira agressividade; sem desafio vira empatia ruinosa.",
+      "quandoUsar": [
+        "Antes de qualquer feedback.",
+        "Quando você está adiando uma conversa \"para não magoar\"."
+      ],
+      "quandoEvitar": [
+        "Como desculpa para ser duro: o cuidado vem junto."
+      ],
+      "roteiro": [
+        "Lembre-se do motivo: você quer que a pessoa cresça.",
+        "Diga o que precisa ser dito, cedo e em particular.",
+        "Mostre que se importa, com atenção e não com elogio-sanduíche.",
+        "Peça feedback sobre você também."
+      ],
+      "exemplo": "\"Eu te falo isso porque quero que você seja promovida, e isso está no caminho.\"",
+      "situacoes": [
+        "feedback-dificil",
+        "baixa-performance"
+      ]
+    },
+    {
+      "id": "sbi",
+      "nome": "SBI (e SBII)",
+      "origem": "Center for Creative Leadership",
+      "moduloId": "m5",
+      "licaoId": "m5-l2",
+      "resumo": "Situação, Comportamento, Impacto. O SBII acrescenta a Intenção: perguntar o que a pessoa pretendia. Feedback sobre fatos, e não sobre a personalidade.",
+      "quandoUsar": [
+        "Em qualquer feedback, positivo ou corretivo."
+      ],
+      "quandoEvitar": [
+        "Com julgamentos disfarçados de comportamento (\"você foi arrogante\")."
+      ],
+      "roteiro": [
+        "Situação: quando e onde.",
+        "Comportamento: o que a pessoa fez ou disse, observável.",
+        "Impacto: o efeito no time, no produto ou em você.",
+        "Intenção: \"o que você pretendia?\", e escute."
+      ],
+      "exemplo": "\"No review de ontem (S), você escreveu 'isso está errado' sem explicar (B). O Caio passou a tarde sem saber o que mudar (I). O que você queria que acontecesse (I)?\"",
+      "situacoes": [
+        "feedback-dificil",
+        "reconhecer",
+        "conflito-time"
+      ]
+    },
+    {
+      "id": "reconhecimento-especifico",
+      "nome": "Reconhecimento específico",
+      "origem": "Kim Scott; Gallup",
+      "moduloId": "m5",
+      "licaoId": "m5-l3",
+      "resumo": "Elogio que ensina: diz exatamente o que a pessoa fez e qual foi o impacto. \"Bom trabalho\" não ensina nada; o específico mostra o que repetir.",
+      "quandoUsar": [
+        "Toda semana, para cada pessoa.",
+        "Em público, quando a pessoa gosta; em particular, quando não."
+      ],
+      "quandoEvitar": [
+        "Como sanduíche para amortecer uma crítica."
+      ],
+      "roteiro": [
+        "Diga o que a pessoa fez, com detalhes.",
+        "Diga o impacto.",
+        "Diga por que isso importa para você ou para o time."
+      ],
+      "exemplo": "\"O runbook que você escreveu fez o Thiago resolver o incidente de ontem em 10 minutos, sem te ligar. É esse tipo de coisa que tira o time da dependência de uma pessoa.\"",
+      "situacoes": [
+        "reconhecer",
+        "carreira"
+      ]
+    },
+    {
+      "id": "feedforward",
+      "nome": "Feedforward",
+      "origem": "Marshall Goldsmith",
+      "moduloId": "m5",
+      "licaoId": "m5-l4",
+      "resumo": "Em vez de discutir o passado, sugerir o que fazer daqui para frente. Menos defensivo, mais útil.",
+      "quandoUsar": [
+        "Quando o passado já foi discutido.",
+        "Para pedir sugestões ao time sobre você."
+      ],
+      "quandoEvitar": [
+        "Para pular a conversa sobre algo grave que precisa ser nomeado."
+      ],
+      "roteiro": [
+        "Escolha um comportamento a desenvolver.",
+        "Peça ou dê duas sugestões para o futuro.",
+        "Agradeça, sem discutir as sugestões."
+      ],
+      "exemplo": "\"Na próxima apresentação para a diretoria, experimenta abrir com a conclusão.\"",
+      "situacoes": [
+        "feedback-dificil",
+        "carreira"
+      ]
+    },
+    {
+      "id": "seguranca-psicologica",
+      "nome": "Segurança psicológica",
+      "origem": "Amy Edmondson",
+      "moduloId": "m6",
+      "licaoId": "m6-l1",
+      "resumo": "A crença compartilhada de que o time é um lugar seguro para assumir riscos interpessoais: perguntar, discordar, admitir erro. Não é ser bonzinho, é ter padrões altos sem medo.",
+      "quandoUsar": [
+        "Quando o time não traz problemas cedo.",
+        "Quando só os mesmos falam nas reuniões."
+      ],
+      "quandoEvitar": [
+        "Como sinônimo de evitar conflito ou de baixar a exigência."
+      ],
+      "roteiro": [
+        "Enquadre o trabalho como aprendizado: \"não sabemos tudo\".",
+        "Admita os seus erros primeiro.",
+        "Pergunte de forma genuína, e agradeça quem traz problemas.",
+        "Reaja com curiosidade, e não com punição."
+      ],
+      "exemplo": "\"Obrigado por trazer isso agora, e não na sexta. O que você precisa para resolver?\"",
+      "situacoes": [
+        "time-calado",
+        "incidente-erro",
+        "decisao-discordancia"
+      ]
+    },
+    {
+      "id": "postmortem-sem-culpa",
+      "nome": "Postmortem sem culpa",
+      "origem": "Google SRE; John Allspaw",
+      "moduloId": "m6",
+      "licaoId": "m6-l4",
+      "resumo": "Depois de um incidente, procurar o que no sistema permitiu o erro, e não quem errou. Pessoas que temem punição escondem informação.",
+      "quandoUsar": [
+        "Depois de todo incidente relevante."
+      ],
+      "quandoEvitar": [
+        "Quando há má-fé ou negligência deliberada: isso é outra conversa."
+      ],
+      "roteiro": [
+        "Monte a linha do tempo com fatos.",
+        "Pergunte \"como\" e \"o que permitiu\", nunca \"por que você\".",
+        "Liste ações no sistema: testes, alertas, processos.",
+        "Publique, e agradeça quem esteve envolvido."
+      ],
+      "exemplo": "\"O deploy passou sem revisão. O que no nosso processo permitiu isso?\"",
+      "situacoes": [
+        "incidente-erro"
+      ]
+    },
+    {
+      "id": "falibilidade-do-lider",
+      "nome": "O líder erra primeiro",
+      "origem": "Amy Edmondson",
+      "moduloId": "m6",
+      "licaoId": "m6-l3",
+      "resumo": "Quando o líder admite os próprios erros e limites em público, o time aprende que errar é seguro.",
+      "quandoUsar": [
+        "Depois de um erro seu, por menor que seja.",
+        "Em retros e postmortems."
+      ],
+      "quandoEvitar": [
+        "Como falsa modéstia: o erro precisa ser real."
+      ],
+      "roteiro": [
+        "Conte o erro, sem minimizar.",
+        "Diga o que aprendeu.",
+        "Diga o que vai fazer diferente."
+      ],
+      "exemplo": "\"Eu aprovei esse PR sem ler os testes. Foi pressa minha. Daqui para frente, todo PR de pagamento passa por duas pessoas, inclusive os meus.\"",
+      "situacoes": [
+        "incidente-erro",
+        "time-calado"
+      ]
+    },
+    {
+      "id": "tuckman",
+      "nome": "Fases do time",
+      "origem": "Bruce Tuckman",
+      "moduloId": "m6",
+      "licaoId": "m6-l5",
+      "resumo": "Times passam por formação, conflito, normatização e desempenho. Cada fase pede uma postura diferente do líder.",
+      "quandoUsar": [
+        "Quando o time muda de composição.",
+        "Quando o conflito aparece e você acha que algo deu errado."
+      ],
+      "quandoEvitar": [
+        "Como sequência rígida: times voltam fases."
+      ],
+      "roteiro": [
+        "Identifique a fase atual.",
+        "Formação: dê direção e clareza.",
+        "Conflito: medie e explicite as regras.",
+        "Normatização e desempenho: delegue mais."
+      ],
+      "exemplo": "\"Discordar mais agora é sinal de que o time está saindo da fase de cortesia. Vamos combinar como discordar.\"",
+      "situacoes": [
+        "conflito-time",
+        "time-novo"
+      ]
+    },
+    {
+      "id": "niveis-de-delegacao",
+      "nome": "Sete níveis de delegação",
+      "origem": "Jurgen Appelo, Management 3.0",
+      "moduloId": "m7",
+      "licaoId": "m7-l2",
+      "resumo": "Delegar não é tudo ou nada: do \"eu decido e conto\" ao \"você decide e nem precisa me contar\", há sete níveis. Combine o nível antes.",
+      "quandoUsar": [
+        "Ao passar qualquer decisão para alguém.",
+        "Quando há atrito sobre \"quem deveria decidir isso\"."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "1 Contar: eu decido e explico.",
+        "2 Vender: eu decido e convenço.",
+        "3 Consultar: eu decido depois de ouvir.",
+        "4 Combinar: decidimos juntos.",
+        "5 Aconselhar: você decide depois de me ouvir.",
+        "6 Perguntar: você decide e me conta.",
+        "7 Delegar: você decide."
+      ],
+      "exemplo": "\"Para a escolha da biblioteca de filas, nível 5: você decide, mas me conta o que pensou antes.\"",
+      "situacoes": [
+        "delegar"
+      ]
+    },
+    {
+      "id": "autonomia-maestria-proposito",
+      "nome": "Autonomia, maestria e propósito",
+      "origem": "Daniel Pink",
+      "moduloId": "m7",
+      "licaoId": "m7-l3",
+      "resumo": "Para trabalho criativo, motivação vem de autonomia (escolher como), maestria (ficar melhor) e propósito (saber por quê). Bônus e pressão funcionam pior.",
+      "quandoUsar": [
+        "Quando alguém parece desmotivado.",
+        "Para desenhar como delegar um projeto."
+      ],
+      "quandoEvitar": [
+        "Como substituto de salário justo: primeiro resolva o básico."
+      ],
+      "roteiro": [
+        "Explique o propósito do trabalho.",
+        "Dê escolha sobre o como.",
+        "Escolha tarefas no limite da habilidade da pessoa."
+      ],
+      "exemplo": "\"Esse serviço vai servir os 40 mil lojistas. Como você quer atacar?\"",
+      "situacoes": [
+        "carreira",
+        "delegar"
+      ]
+    },
+    {
+      "id": "disagree-and-commit",
+      "nome": "Discordar e se comprometer",
+      "origem": "Andy Grove; Amazon",
+      "moduloId": "m7",
+      "licaoId": "m7-l4",
+      "resumo": "Depois de ouvir todos, uma decisão é tomada, e quem discordou se compromete a executá-la de verdade. Evita tanto o consenso eterno quanto a sabotagem silenciosa.",
+      "quandoUsar": [
+        "Quando o time não chega a consenso e o prazo pede uma decisão."
+      ],
+      "quandoEvitar": [
+        "Para pular a escuta: o compromisso só vale se a discordância foi ouvida."
+      ],
+      "roteiro": [
+        "Garanta que cada opinião foi ouvida.",
+        "Decida, e explique o porquê.",
+        "Peça compromisso explícito.",
+        "Marque quando a decisão será revista."
+      ],
+      "exemplo": "\"Ouvi os dois lados. Vamos de Kafka. Bruno, sei que você discorda: posso contar com você? Revemos em três meses.\"",
+      "situacoes": [
+        "decisao-discordancia",
+        "conflito-time"
+      ]
+    },
+    {
+      "id": "extreme-ownership",
+      "nome": "Dono do resultado",
+      "origem": "Jocko Willink e Leif Babin",
+      "moduloId": "m7",
+      "licaoId": "m7-l1",
+      "resumo": "O líder responde pelo resultado do time, inclusive pelo que delegou. Delegar a tarefa não delega a responsabilidade.",
+      "quandoUsar": [
+        "Quando algo delegado dá errado.",
+        "Diante de stakeholders, depois de uma falha."
+      ],
+      "quandoEvitar": [
+        "Para pegar de volta o trabalho do time: assumir a culpa não é assumir a tarefa."
+      ],
+      "roteiro": [
+        "Diante de fora, assuma: \"é responsabilidade minha\".",
+        "Com o time, investigue o que faltou: contexto, apoio, clareza.",
+        "Ajuste a forma de delegar."
+      ],
+      "exemplo": "\"O atraso é responsabilidade minha: não deixei claro o prazo do parceiro. Já ajustamos.\"",
+      "situacoes": [
+        "incidente-erro",
+        "comunicar-para-cima"
+      ]
+    },
+    {
+      "id": "conversas-cruciais",
+      "nome": "Conversas cruciais",
+      "origem": "Kerry Patterson e outros",
+      "moduloId": "m8",
+      "licaoId": "m8-l1",
+      "resumo": "Uma conversa é crucial quando há opiniões diferentes, emoções fortes e muito em jogo. A saída é manter o diálogo seguro, e não vencer a discussão.",
+      "quandoUsar": [
+        "Antes de qualquer conversa que você está adiando."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Comece pelo coração: o que eu quero de verdade, para mim, para a pessoa, para a relação?",
+        "Perceba quando a pessoa vai para o silêncio ou para a agressão.",
+        "Restaure a segurança: \"não quero... quero...\".",
+        "Feche com quem faz o quê, e quando."
+      ],
+      "exemplo": "\"Não quero que você saia daqui achando que duvido do seu trabalho. Quero que a gente resolva os atrasos juntos.\"",
+      "situacoes": [
+        "conflito-time",
+        "feedback-dificil",
+        "baixa-performance"
+      ]
+    },
+    {
+      "id": "state",
+      "nome": "STATE",
+      "origem": "Kerry Patterson e outros, Conversas Cruciais",
+      "moduloId": "m8",
+      "licaoId": "m8-l3",
+      "resumo": "Cinco passos para falar de um assunto difícil sem atacar: compartilhe os fatos, conte a sua história, peça a do outro, fale com hesitação e incentive o questionamento.",
+      "quandoUsar": [
+        "Para abrir uma conversa difícil.",
+        "Quando você tem uma interpretação, mas não certeza."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Fatos: o que aconteceu, sem adjetivos.",
+        "Sua história: a interpretação que você está fazendo.",
+        "Pergunte a história dela.",
+        "Fale como hipótese, e não como veredito.",
+        "Incentive que ela discorde."
+      ],
+      "exemplo": "\"As três últimas entregas atrasaram (fato). Fico com a impressão de que algo mudou (minha história). Estou certo? O que está acontecendo do seu lado?\"",
+      "situacoes": [
+        "feedback-dificil",
+        "baixa-performance"
+      ]
+    },
+    {
+      "id": "thomas-kilmann",
+      "nome": "Cinco modos de conflito",
+      "origem": "Kenneth Thomas e Ralph Kilmann",
+      "moduloId": "m8",
+      "licaoId": "m8-l2",
+      "resumo": "Competir, acomodar, evitar, conciliar ou colaborar. Nenhum é sempre certo; o erro é usar sempre o mesmo.",
+      "quandoUsar": [
+        "Para escolher conscientemente como entrar num conflito."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Pergunte quanto importa o resultado, e quanto importa a relação.",
+        "Muito resultado, pouca relação: competir.",
+        "Pouco resultado, muita relação: acomodar.",
+        "Muito os dois: colaborar."
+      ],
+      "exemplo": "\"Isso é importante para os dois lados. Vamos colaborar: cada um traz o critério que não abre mão.\"",
+      "situacoes": [
+        "conflito-time",
+        "decisao-discordancia"
+      ]
+    },
+    {
+      "id": "baixa-performance",
+      "nome": "Baixa performance com empatia",
+      "origem": "Kim Scott; Camille Fournier",
+      "moduloId": "m8",
+      "licaoId": "m8-l5",
+      "resumo": "Antes de concluir que é a pessoa, investigue: clareza, habilidade, motivação ou algo pessoal. Depois, combine um plano com prazo, e cumpra.",
+      "quandoUsar": [
+        "Quando a entrega de alguém caiu de forma consistente."
+      ],
+      "quandoEvitar": [
+        "Quando a queda tem uma causa pessoal grave: comece pelo apoio."
+      ],
+      "roteiro": [
+        "Investigue a causa numa 1:1 com perguntas abertas.",
+        "Seja claro sobre a expectativa e o gap.",
+        "Combine um plano de 30 a 60 dias, com apoio.",
+        "Acompanhe toda semana, e seja honesto sobre o resultado."
+      ],
+      "exemplo": "\"A expectativa para alguém pleno é fechar uma história média por sprint sem ajuda. Hoje você está fechando uma a cada três. O que está dificultando?\"",
+      "situacoes": [
+        "baixa-performance"
+      ]
+    },
+    {
+      "id": "pdi",
+      "nome": "PDI e 70-20-10",
+      "origem": "Morgan McCall e outros",
+      "moduloId": "m9",
+      "licaoId": "m9-l2",
+      "resumo": "70% do aprendizado vem da prática, 20% das relações, 10% de cursos. Um PDI bom é feito de desafios reais, não de uma lista de cursos.",
+      "quandoUsar": [
+        "Duas vezes por ano, com cada pessoa.",
+        "Quando alguém pede para crescer."
+      ],
+      "quandoEvitar": [
+        "Como formulário que ninguém revisita."
+      ],
+      "roteiro": [
+        "Defina com a pessoa um objetivo de 6 a 12 meses.",
+        "Escolha um desafio prático (70).",
+        "Escolha alguém para acompanhar (20).",
+        "Só então, um curso ou livro (10).",
+        "Revise a cada mês na 1:1."
+      ],
+      "exemplo": "\"Para chegar a sênior, que tal liderar a migração das filas, com o Bruno como par?\"",
+      "situacoes": [
+        "carreira"
+      ]
+    },
+    {
+      "id": "carreira-em-y",
+      "nome": "Carreira em Y",
+      "origem": "Prática de mercado; Will Larson",
+      "moduloId": "m9",
+      "licaoId": "m9-l3",
+      "resumo": "Depois de sênior, duas trilhas paralelas: gestão de pessoas e especialista (staff, principal). Nenhuma é promoção da outra.",
+      "quandoUsar": [
+        "Quando alguém sênior acha que só cresce virando gestor."
+      ],
+      "quandoEvitar": [
+        "Em empresas sem trilha técnica real: não prometa o que não existe."
+      ],
+      "roteiro": [
+        "Pergunte o que a pessoa gosta de fazer no dia a dia.",
+        "Mostre o que cada trilha exige de verdade.",
+        "Ofereça um experimento antes da escolha."
+      ],
+      "exemplo": "\"Antes de decidir pela gestão, que tal conduzir as 1:1s dos dois juniores por um trimestre?\"",
+      "situacoes": [
+        "carreira"
+      ]
+    },
+    {
+      "id": "burnout-maslach",
+      "nome": "Sinais de burnout",
+      "origem": "Christina Maslach",
+      "moduloId": "m9",
+      "licaoId": "m9-l4",
+      "resumo": "Burnout tem três sinais: exaustão, distanciamento cínico do trabalho e sensação de ineficácia. Raramente é problema individual: costuma vir de carga, falta de controle ou de reconhecimento.",
+      "quandoUsar": [
+        "Quando alguém trabalha à noite, fica irônico ou some.",
+        "Para olhar para você mesmo."
+      ],
+      "quandoEvitar": [
+        "Para diagnosticar: ajude a pessoa a buscar ajuda profissional quando for o caso."
+      ],
+      "roteiro": [
+        "Nomeie o que você observou, sem diagnosticar.",
+        "Pergunte como a pessoa está, e escute.",
+        "Mexa na carga e no controle: o que sai, o que muda.",
+        "Indique apoio profissional, se fizer sentido."
+      ],
+      "exemplo": "\"Vi que você está mandando PRs às 23h há duas semanas. Como você está? O que a gente pode tirar do seu prato?\"",
+      "situacoes": [
+        "esgotamento"
+      ]
+    },
+    {
+      "id": "bluf",
+      "nome": "BLUF e Pirâmide de Minto",
+      "origem": "Barbara Minto",
+      "moduloId": "m10",
+      "licaoId": "m10-l1",
+      "resumo": "Comece pela conclusão, ou pelo que você precisa da pessoa. Depois, os argumentos; por último, os detalhes.",
+      "quandoUsar": [
+        "Em toda mensagem para quem decide.",
+        "Em apresentações curtas."
+      ],
+      "quandoEvitar": [
+        "Em conversas delicadas, onde abrir com a conclusão soa frio: comece pela relação."
+      ],
+      "roteiro": [
+        "Primeira frase: a resposta, ou o pedido com prazo.",
+        "Depois, dois ou três argumentos.",
+        "Por último, os detalhes, ou um link."
+      ],
+      "exemplo": "\"A migração atrasa uma semana; risco baixo; não precisa de decisão sua. Motivo: sincronização mais lenta. Detalhes no doc.\"",
+      "situacoes": [
+        "comunicar-para-cima"
+      ]
+    },
+    {
+      "id": "managing-up",
+      "nome": "Managing up",
+      "origem": "Lara Hogan; Will Larson",
+      "moduloId": "m10",
+      "licaoId": "m10-l2",
+      "resumo": "Fazer o seu gestor ter sucesso, e ajudá-lo a ajudar você. A regra de ouro: problema com opções e recomendação, cedo.",
+      "quandoUsar": [
+        "Ao levar um risco, um problema ou um pedido para cima."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Avise cedo.",
+        "Leve duas ou três opções, com custo.",
+        "Diga qual recomenda, e por quê.",
+        "Diga até quando precisa da decisão."
+      ],
+      "exemplo": "\"Vamos estourar o prazo em duas semanas. Opções: cortar o parcelamento, pedir um dev emprestado ou aceitar o atraso. Recomendo a primeira. Preciso da decisão até quinta.\"",
+      "situacoes": [
+        "comunicar-para-cima",
+        "pedido-que-nao-cabe"
+      ]
+    },
+    {
+      "id": "dizer-nao",
+      "nome": "Dizer não com alternativas",
+      "origem": "Prática de gestão de produto",
+      "moduloId": "m10",
+      "licaoId": "m10-l3",
+      "resumo": "Todo pedido mexe em escopo, prazo e qualidade. Em vez de \"não\", ofereça \"sim, se...\", e devolva a escolha a quem decide.",
+      "quandoUsar": [
+        "Quando chega um pedido que não cabe."
+      ],
+      "quandoEvitar": [
+        "Quando o pedido é antiético ou ilegal: aí é não."
+      ],
+      "roteiro": [
+        "Reconheça a importância do pedido.",
+        "Mostre o custo: o que sai, ou o que atrasa.",
+        "Ofereça duas opções.",
+        "Peça a decisão a quem tem o poder de tomá-la."
+      ],
+      "exemplo": "\"Dá para sexta, se a tela de relatórios for para o dia 14. Ou mantemos tudo e o parcelamento vai dia 14. Qual faz mais sentido?\"",
+      "situacoes": [
+        "pedido-que-nao-cabe"
+      ]
+    },
+    {
+      "id": "daci",
+      "nome": "RACI e DACI",
+      "origem": "Prática de gestão; Atlassian",
+      "moduloId": "m10",
+      "licaoId": "m10-l4",
+      "resumo": "Deixar explícito quem conduz, quem decide (um só), quem contribui e quem é informado. Metade dos atritos entre áreas vem de não saber quem decide.",
+      "quandoUsar": [
+        "Em qualquer decisão que envolve mais de uma área."
+      ],
+      "quandoEvitar": [
+        "Em decisões pequenas do dia a dia: vira burocracia."
+      ],
+      "roteiro": [
+        "Driver: quem conduz o processo.",
+        "Aprovador: quem decide. Só um.",
+        "Contribuidores: quem é ouvido.",
+        "Informados: quem fica sabendo depois.",
+        "Escreva no topo do documento."
+      ],
+      "exemplo": "\"Decide: Fernanda. Conduz: eu. Contribuem: Bruno e suporte. Informados: Paulo.\"",
+      "situacoes": [
+        "decisao-discordancia",
+        "comunicar-para-cima"
+      ]
+    },
+    {
+      "id": "dora",
+      "nome": "Métricas DORA e SPACE",
+      "origem": "Nicole Forsgren, Jez Humble e Gene Kim",
+      "moduloId": "m10",
+      "licaoId": "m10-l5",
+      "resumo": "Frequência de deploy, tempo de entrega, taxa de falha e tempo de recuperação medem o sistema de entrega. SPACE lembra que produtividade tem cinco dimensões. Métricas de time, nunca ranking individual.",
+      "quandoUsar": [
+        "Quando pedem para medir a produtividade da engenharia."
+      ],
+      "quandoEvitar": [
+        "Para ranquear pessoas: pela Lei de Goodhart, a métrica vira alvo e deixa de medir."
+      ],
+      "roteiro": [
+        "Meça as quatro métricas do time, ao longo do tempo.",
+        "Combine com uma métrica de satisfação.",
+        "Use para achar gargalos, e não culpados.",
+        "Explique aos stakeholders o que cada uma significa."
+      ],
+      "exemplo": "\"Em vez de commits por dev, proponho mostrar tempo de entrega e taxa de falha por time.\"",
+      "situacoes": [
+        "pedido-que-nao-cabe",
+        "comunicar-para-cima"
+      ]
+    },
+    {
+      "id": "okrs",
+      "nome": "OKRs",
+      "origem": "Andy Grove; John Doerr",
+      "moduloId": "m10",
+      "licaoId": "m10-l4",
+      "resumo": "Objetivo qualitativo e resultados-chave mensuráveis, de resultado e não de atividade. Do time, e não de cada pessoa.",
+      "quandoUsar": [
+        "No planejamento do trimestre."
+      ],
+      "quandoEvitar": [
+        "Para cobrar indivíduos, ou para transformar a lista de tarefas em meta."
+      ],
+      "roteiro": [
+        "Escreva um objetivo que inspira.",
+        "Escolha dois a quatro resultados mensuráveis.",
+        "Teste: isto é resultado ou tarefa?",
+        "Deixe o time decidir o como."
+      ],
+      "exemplo": "\"Objetivo: lojistas confiam no nosso checkout. KR: taxa de erro abaixo de 0,1% por 8 semanas.\"",
+      "situacoes": [
+        "comunicar-para-cima"
+      ]
+    },
+    {
+      "id": "adr",
+      "nome": "ADR e cultura de escrita",
+      "origem": "Michael Nygard",
+      "moduloId": "m10",
+      "licaoId": "m10-l5",
+      "resumo": "Um registro curto de cada decisão de arquitetura: contexto, decisão e consequências. Decisões escritas dispensam reuniões e sobrevivem às pessoas.",
+      "quandoUsar": [
+        "Em toda decisão técnica relevante."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Título com número.",
+        "Contexto: o problema e as restrições.",
+        "Decisão.",
+        "Consequências: o que ganhamos e o que pagamos."
+      ],
+      "exemplo": "\"ADR 012: replicação lógica na migração do Postgres. Contexto: o banco não pode ficar 5 minutos fora...\"",
+      "situacoes": [
+        "decisao-discordancia",
+        "mudanca-trabalho"
+      ]
+    },
+    {
+      "id": "remoto-por-padrao",
+      "nome": "Remoto por padrão",
+      "origem": "GitLab Remote Handbook",
+      "moduloId": "m11",
+      "licaoId": "m11-l1",
+      "resumo": "Se uma pessoa está remota, todos estão remotos. Decisões valem só depois de escritas no canal. Evita que quem está longe vire cidadão de segunda classe.",
+      "quandoUsar": [
+        "Em times híbridos.",
+        "Quando decisões estão sendo tomadas no café."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Em reunião com alguém remoto, cada um entra do próprio computador.",
+        "Decisão tomada ao vivo vai para o canal no mesmo dia.",
+        "Faça rodadas de fala, e pergunte a quem falou menos."
+      ],
+      "exemplo": "\"Decidimos no café trocar a fila. Escrevi no canal; quem não estava, comenta até amanhã.\"",
+      "situacoes": [
+        "time-calado",
+        "mudanca-trabalho"
+      ]
+    },
+    {
+      "id": "assincrono",
+      "nome": "Comunicação assíncrona",
+      "origem": "Cal Newport; GitLab",
+      "moduloId": "m11",
+      "licaoId": "m11-l2",
+      "resumo": "Escrito para status, propostas e decisões simples. Ao vivo para conflito, feedback difícil e criatividade. Mensagens completas dispensam a ida e volta.",
+      "quandoUsar": [
+        "Quando o time tem reuniões demais.",
+        "Com pessoas em fusos diferentes."
+      ],
+      "quandoEvitar": [
+        "Para conflito ou feedback difícil: escrito escala."
+      ],
+      "roteiro": [
+        "Inclua contexto, pergunta e prazo na mensagem.",
+        "Combine o tempo de resposta.",
+        "Defina o lugar de cada coisa: doc, canal, telefone.",
+        "Troque uma reunião de status por texto e avalie."
+      ],
+      "exemplo": "\"Sobre o alerta de ontem: disparou 14 vezes com picos de menos de 1 min. Proposta: alertar só depois de 5 min. Algum risco? Mudo até quinta.\"",
+      "situacoes": [
+        "mudanca-trabalho"
+      ]
+    },
+    {
+      "id": "acordos",
+      "nome": "Acordos de trabalho e Team Canvas",
+      "origem": "Alex Ivanov e Mitya Voloshchuk",
+      "moduloId": "m11",
+      "licaoId": "m11-l3",
+      "resumo": "Regras explícitas que o próprio time escreve sobre como trabalha: horários, revisões, canais. Acordo imposto é regra; acordo do time é cumprido pelo time.",
+      "quandoUsar": [
+        "Quando o mesmo atrito de rotina se repete.",
+        "Na formação de um time."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Peça a cada um um atrito de rotina.",
+        "Transformem em três a cinco acordos, escritos pelo time.",
+        "Publique.",
+        "Revise a cada trimestre."
+      ],
+      "exemplo": "\"Acordo 3: mensagem fora do horário é agendada para as 9h.\"",
+      "situacoes": [
+        "conflito-time",
+        "mudanca-trabalho",
+        "time-novo"
+      ]
+    },
+    {
+      "id": "retrospectivas",
+      "nome": "Formatos de retrospectiva",
+      "origem": "Esther Derby e Diana Larsen",
+      "moduloId": "m11",
+      "licaoId": "m11-l3",
+      "resumo": "Start/Stop/Continue, 4Ls e Sailboat. Alternar o formato evita o ritual vazio; terminar com uma ou duas ações com dono evita a retro inútil.",
+      "quandoUsar": [
+        "A cada duas semanas.",
+        "Quando a retro virou formalidade."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Escolha o formato pelo momento do time.",
+        "Peça que todos escrevam antes de falar.",
+        "Agrupe e vote.",
+        "Saia com uma ou duas ações, cada uma com dono.",
+        "Abra a próxima revendo as ações."
+      ],
+      "exemplo": "\"Hoje vamos de veleiro: o que é vento, o que é âncora, onde estão as rochas?\"",
+      "situacoes": [
+        "time-calado"
+      ]
+    },
+    {
+      "id": "carga-cognitiva",
+      "nome": "Carga cognitiva e Team Topologies",
+      "origem": "Matthew Skelton e Manuel Pais",
+      "moduloId": "m11",
+      "licaoId": "m11-l4",
+      "resumo": "Cada time tem um limite do que consegue entender e manter bem. Sistemas demais derrubam qualidade e bem-estar.",
+      "quandoUsar": [
+        "Quando o time herda sistemas.",
+        "Quando só uma pessoa sabe mexer em várias partes."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Liste os sistemas sob responsabilidade do time.",
+        "Para cada um, conte quantas pessoas sabem mantê-lo.",
+        "Leve ao seu gestor os que estão em risco.",
+        "Negocie transferências ou investimento em plataforma."
+      ],
+      "exemplo": "\"Temos sete serviços e três deles dependem só do Bruno. Precisamos transferir um ou ter mais uma pessoa.\"",
+      "situacoes": [
+        "esgotamento",
+        "pedido-que-nao-cabe"
+      ]
+    },
+    {
+      "id": "ia-no-time",
+      "nome": "IA no time sem desumanizar",
+      "origem": "Ethan Mollick; prática de gestão",
+      "moduloId": "m11",
+      "licaoId": "m11-l5",
+      "resumo": "Converse antes de mudar, proteja o aprendizado de quem está começando, conte a revisão como trabalho e nunca meça pessoas pelo uso de IA.",
+      "quandoUsar": [
+        "Ao adotar agentes ou assistentes de código.",
+        "Quando alguém demonstra medo de ser substituído."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Apresente como experimento, com prazo para avaliar.",
+        "Pergunte o que preocupa o time.",
+        "Reserve tarefas de aprendizado para os juniores.",
+        "Divida a revisão de PRs dos agentes, e conte na capacidade.",
+        "Meça o sistema, e não o uso individual."
+      ],
+      "exemplo": "\"Vamos testar os agentes por um mês. Três combinados: tarefa de aprendizado para o Caio, revisão dividida e avaliação juntos no fim.\"",
+      "situacoes": [
+        "mudanca-trabalho",
+        "carreira"
+      ]
+    },
+    {
+      "id": "listening-tour",
+      "nome": "Listening tour",
+      "origem": "Michael Watkins",
+      "moduloId": "m12",
+      "licaoId": "m12-l1",
+      "resumo": "Ao assumir um time, faça as mesmas cinco perguntas a cada pessoa e stakeholder antes de mudar qualquer coisa. Depois, conte o que ouviu e o que vai fazer.",
+      "quandoUsar": [
+        "Nas primeiras semanas num time novo.",
+        "A cada ano, mesmo no time atual."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "O que está funcionando e não devemos mudar?",
+        "Qual o maior desafio hoje?",
+        "Que oportunidade ninguém aproveita?",
+        "Se você fosse eu, no que focaria?",
+        "O que eu deveria saber e não perguntei?"
+      ],
+      "exemplo": "\"Neste primeiro mês, vou mais ouvir que propor. Em 30 dias, conto o que ouvi.\"",
+      "situacoes": [
+        "time-novo"
+      ]
+    },
+    {
+      "id": "plano-30-60-90",
+      "nome": "Plano 30-60-90",
+      "origem": "Michael Watkins",
+      "moduloId": "m12",
+      "licaoId": "m12-l2",
+      "resumo": "Aprender, contribuir, liderar: poucos objetivos por fase, cada um com um sinal de sucesso observável. Inclui uma vitória rápida escolhida a partir do que o time disse.",
+      "quandoUsar": [
+        "Ao assumir um cargo ou time.",
+        "No começo de um novo ciclo."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Dias 1 a 30: aprender, e publicar um diagnóstico.",
+        "Dias 31 a 60: uma ou duas vitórias rápidas.",
+        "Dias 61 a 90: as mudanças maiores, com o time.",
+        "Combine o plano com o seu gestor."
+      ],
+      "exemplo": "\"Dia 30: diagnóstico de uma página revisado pelo time. Dia 60: deploy em menos de 30 minutos.\"",
+      "situacoes": [
+        "time-novo",
+        "comunicar-para-cima"
+      ]
+    },
+    {
+      "id": "manual-do-lider",
+      "nome": "Manual de usuário do líder",
+      "origem": "Lara Hogan; prática de mercado",
+      "moduloId": "m12",
+      "licaoId": "m12-l4",
+      "resumo": "Uma página que conta ao time como você trabalha, o que valoriza, seus pontos cegos e como te dar feedback. É começo de conversa, e não contrato.",
+      "quandoUsar": [
+        "Ao assumir um time.",
+        "Quando há mal-entendidos sobre o seu jeito de trabalhar."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Como eu trabalho.",
+        "O que eu valorizo.",
+        "Meus pontos cegos.",
+        "Como me dar feedback.",
+        "Revise com o time a cada seis meses."
+      ],
+      "exemplo": "\"Quando estou ansioso com prazo, entro no código. Se eu fizer isso, me avise.\"",
+      "situacoes": [
+        "time-novo"
+      ]
+    },
+    {
+      "id": "pedir-feedback",
+      "nome": "Pedir feedback sobre você",
+      "origem": "Kim Scott",
+      "moduloId": "m12",
+      "licaoId": "m12-l5",
+      "resumo": "O líder é quem menos recebe feedback honesto. Peça algo específico, aguente o silêncio e reaja bem à primeira crítica.",
+      "quandoUsar": [
+        "Em toda 1:1, de tempos em tempos.",
+        "Depois de uma reunião difícil que você conduziu."
+      ],
+      "quandoEvitar": [],
+      "roteiro": [
+        "Pergunte: \"o que eu posso fazer, ou parar de fazer, que tornaria mais fácil trabalhar comigo?\"",
+        "Conte até seis em silêncio.",
+        "Agradeça, sem se justificar.",
+        "Mostre o que mudou."
+      ],
+      "exemplo": "\"Obrigado por falar. Você tem um exemplo recente?\"",
+      "situacoes": [
+        "time-calado",
+        "one-on-one"
+      ]
+    }
+  ]
+}

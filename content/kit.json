@@ -1,0 +1,58 @@
+[
+  {
+    "id": "pauta-1-1",
+    "titulo": "Pauta de 1:1",
+    "descricao": "Um documento compartilhado por pessoa, com a pauta dela primeiro.",
+    "moduloId": "m4",
+    "quando": "Toda semana ou a cada duas semanas, com cada pessoa do time.",
+    "modelo": "# 1:1 · [Nome] e [Seu nome]\n\nCadência: [semanal / quinzenal], [dia e horário], 30 minutos.\nEste documento é compartilhado. Qualquer um dos dois pode adicionar pontos a qualquer momento.\n\n---\n\n## [Data]\n\n### Pauta da pessoa (primeiro)\n-\n-\n\n### Pauta do líder\n-\n\n### Perguntas para quando a pauta estiver vazia\n- O que está pesando mais nesta semana?\n- O que te deu energia nos últimos dias? E o que te tirou?\n- Tem algo que eu faço, ou deixo de fazer, que atrapalha o seu trabalho?\n- Em que você gostaria de estar melhor daqui a seis meses?\n- Tem alguma decisão do time que você não entendeu, ou da qual discorda?\n\n### Combinados\n| O quê | Quem | Até quando |\n|---|---|---|\n|  |  |  |\n\n### Retomar na próxima\n-\n\n---\n\n## Uma vez por mês: carreira\n- Como está o objetivo do PDI? O que avançou?\n- Qual o próximo desafio prático?\n\n## A cada seis meses: stay interview\n- O que te faz ficar aqui?\n- O que te faria pensar em sair?\n- O que eu poderia mudar para o seu trabalho ser melhor?\n"
+  },
+  {
+    "id": "roteiro-feedback",
+    "titulo": "Roteiro de feedback",
+    "descricao": "Preparação de um feedback com SBI, intenção e um combinado para frente.",
+    "moduloId": "m5",
+    "quando": "Antes de qualquer feedback corretivo, e também para reconhecer bem.",
+    "modelo": "# Preparação de feedback\n\n**Para:** [nome]  ·  **Quando:** [data e lugar, em particular]  ·  **Tipo:** [corretivo / reconhecimento]\n\n## 1. Por que eu vou dar este feedback?\nEscreva, em uma frase, o que você quer para a pessoa. Se a resposta for \"desabafar\", espere um dia.\n\n>\n\n## 2. Situação\nQuando e onde aconteceu, com precisão.\n\n>\n\n## 3. Comportamento\nO que a pessoa fez ou disse, como uma câmera veria. Sem adjetivos (\"arrogante\", \"desleixado\").\n\n>\n\n## 4. Impacto\nO efeito no time, no produto, no cliente ou em você.\n\n>\n\n## 5. Pergunta de intenção\n> \"O que você pretendia quando...?\" ou \"Como você viu essa situação?\"\n\nDepois de perguntar, escute. Pode ser que a sua leitura esteja errada.\n\n## 6. Olhar para a frente\nO que você pede, de forma concreta, daqui para frente? Ou: o que a pessoa propõe?\n\n>\n\n## 7. Combinado e retomada\n- Combinado:\n- Quando vamos falar disso de novo:\n\n---\n\n**Lembretes**\n- Cedo, em particular, e curto.\n- Um tema por conversa.\n- Sem sanduíche: o elogio verdadeiro merece uma conversa própria.\n- Termine perguntando: \"como você está saindo desta conversa?\"\n"
+  },
+  {
+    "id": "plano-30-60-90",
+    "titulo": "Plano 30-60-90",
+    "descricao": "Três fases, poucos objetivos, sinais de sucesso observáveis.",
+    "moduloId": "m12",
+    "quando": "Ao assumir um time ou cargo, ou no começo de um novo ciclo.",
+    "modelo": "# Plano 30-60-90 · [Seu nome] · [Time]\n\n**Início:** [data]  ·  **Revisões:** dia 30 [data], dia 60 [data], dia 90 [data]\n**Combinado com:** [gestor], em [data]\n\n## Contexto em três linhas\n- O time:\n- O que se espera de mim:\n- A maior incerteza hoje:\n\n---\n\n## Dias 1 a 30 · Aprender\n| Objetivo | Sinal de sucesso (observável) |\n|---|---|\n| Listening tour com [N] pessoas do time e [N] stakeholders | Diagnóstico de uma página publicado e revisado pelo time |\n|  |  |\n\nPerguntas do listening tour:\n1. O que está funcionando e não devemos mudar?\n2. Qual o maior desafio do time hoje?\n3. Que oportunidade ninguém está aproveitando?\n4. Se você fosse eu, no que focaria primeiro?\n5. O que eu deveria saber e ainda não perguntei?\n\n## Dias 31 a 60 · Contribuir\n| Objetivo | Sinal de sucesso (observável) |\n|---|---|\n| Vitória rápida: [algo que o time citou] |  |\n| Rituais funcionando: 1:1s, retro, acordos |  |\n\n## Dias 61 a 90 · Liderar\n| Objetivo | Sinal de sucesso (observável) |\n|---|---|\n|  |  |\n|  |  |\n\n---\n\n## Riscos e como vou perceber cedo\n-\n\n## O que eu não vou fazer nestes 90 dias\n-\n"
+  },
+  {
+    "id": "onboarding-pessoa",
+    "titulo": "Checklist de onboarding",
+    "descricao": "As primeiras semanas de uma pessoa nova no time, antes e depois do primeiro dia.",
+    "moduloId": "m4",
+    "quando": "Uma semana antes de alguém entrar no time.",
+    "modelo": "# Onboarding · [Nome] · início em [data]\n\n**Padrinho ou madrinha:** [nome, alguém que não é o líder]\n\n## Antes do primeiro dia\n- [ ] Acessos pedidos: e-mail, repositórios, canais, ferramentas, ambiente de dev\n- [ ] Computador e equipamentos confirmados\n- [ ] Mensagem de boas-vindas no canal do time, com uma linha sobre a pessoa\n- [ ] Agenda da primeira semana enviada\n- [ ] Primeira tarefa escolhida: pequena, real, que vá para produção\n\n## Semana 1\n- [ ] 1:1 com a liderança no primeiro dia: expectativas, manual de usuário do líder, como pedir ajuda\n- [ ] Conversa de 30 minutos com cada pessoa do time\n- [ ] Visão do produto com a PM\n- [ ] Ambiente de dev funcionando, com o padrinho ao lado\n- [ ] Primeiro PR aberto (pode ser documentação)\n\n## Semanas 2 a 4\n- [ ] Primeiro deploy em produção, acompanhado\n- [ ] Participou de todos os rituais: daily, planejamento, retro\n- [ ] Leu os ADRs e o último postmortem\n- [ ] Uma conversa com cada stakeholder principal do time\n\n## Dia 30\n- [ ] 1:1 de retrospectiva do onboarding: o que faltou, o que sobrou\n- [ ] Atualizar este checklist com o que a pessoa sugeriu\n- [ ] Combinar os objetivos dos próximos 60 dias\n\n## Dia 90\n- [ ] Primeira conversa de carreira e PDI\n"
+  },
+  {
+    "id": "pesquisa-lideranca",
+    "titulo": "Pesquisa de 7 perguntas sobre a sua liderança",
+    "descricao": "Uma pesquisa anônima e curta para o time responder a cada trimestre.",
+    "moduloId": "m12",
+    "quando": "A cada trimestre. Compartilhe o resultado com o time e diga o que vai mudar.",
+    "modelo": "# Pesquisa trimestral sobre a liderança do time\n\nAnônima. Leva 3 minutos. As respostas são lidas só no conjunto, e o resultado é compartilhado com o time.\n\nResponda de 1 (discordo totalmente) a 5 (concordo totalmente).\n\n1. Eu sei o que é prioridade para o time nesta semana.\n2. Eu recebo feedback útil sobre o meu trabalho com a frequência que preciso.\n3. Eu me sinto à vontade para discordar de quem lidera o time.\n4. Quando eu cometo um erro, ele é tratado como aprendizado.\n5. Eu tenho autonomia para decidir como fazer o meu trabalho.\n6. A minha carga de trabalho é sustentável.\n7. Quem lidera o time se interessa pelo meu crescimento.\n\n**Pergunta aberta (opcional):** o que eu poderia fazer, ou parar de fazer, que tornaria mais fácil trabalhar comigo?\n\n---\n\n**Como usar o resultado**\n- Olhe para a tendência de um trimestre para o outro, mais do que para a nota.\n- Escolha uma pergunta para trabalhar, e conte ao time qual e por quê.\n- Nunca tente descobrir quem respondeu o quê.\n- Com menos de 4 pessoas no time, prefira perguntar nas 1:1s: o anonimato não se sustenta.\n"
+  },
+  {
+    "id": "postmortem",
+    "titulo": "Postmortem sem culpa",
+    "descricao": "Um formato curto para aprender com incidentes sem procurar culpados.",
+    "moduloId": "m6",
+    "quando": "Até cinco dias úteis depois de um incidente relevante.",
+    "modelo": "# Postmortem · [título do incidente] · [data]\n\n**Severidade:** [ ]  ·  **Duração:** [início → fim]  ·  **Autoria:** [quem escreveu, com quem]\n\n## Resumo em três linhas\n- O que aconteceu:\n- Quem foi afetado, e quanto:\n- Como foi resolvido:\n\n## Linha do tempo\n| Horário | O que aconteceu |\n|---|---|\n|  |  |\n\n## Fatores que contribuíram\nPergunte \"o que permitiu que isso acontecesse?\", e nunca \"quem errou?\".\n-\n-\n\n## O que funcionou bem\n-\n\n## Ações\n| Ação | Tipo (prevenir / detectar / mitigar) | Dono | Prazo |\n|---|---|---|---|\n|  |  |  |  |\n\n## O que aprendemos\n-\n"
+  },
+  {
+    "id": "adr",
+    "titulo": "ADR: registro de decisão de arquitetura",
+    "descricao": "Uma página por decisão: contexto, decisão e consequências.",
+    "moduloId": "m10",
+    "quando": "Em toda decisão técnica que alguém vai perguntar \"por quê?\" daqui a um ano.",
+    "modelo": "# ADR [número]: [título curto da decisão]\n\n**Status:** [proposta / aceita / substituída pelo ADR N]  ·  **Data:** [data]\n**Decide:** [uma pessoa]  ·  **Consultados:** [nomes]\n\n## Contexto\nO problema, as restrições e o que estava em jogo.\n\n## Opções consideradas\n1.\n2.\n3.\n\n## Decisão\nO que decidimos, em uma ou duas frases.\n\n## Consequências\n- O que ganhamos:\n- O que pagamos:\n- O que precisaremos acompanhar:\n"
+  }
+]

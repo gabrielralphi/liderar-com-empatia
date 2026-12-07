@@ -253,3 +253,47 @@ export const ConteudoModulo = z
     if (m.licoes.filter((l) => l.etapa === "missao").length !== 1) ctx.addIssue({ code: "custom", message: "o módulo precisa de exatamente uma missão" });
   });
 export type ConteudoModulo = z.infer<typeof ConteudoModulo>;
+
+/* ---------- Biblioteca de Técnicas e Kit do líder ---------- */
+
+export const Situacao = z.object({ id: z.string(), rotulo: z.string(), palavras: z.array(z.string()).min(3) });
+export type Situacao = z.infer<typeof Situacao>;
+
+export const Tecnica = z.object({
+  id: z.string(),
+  nome: z.string(),
+  origem: z.string(),
+  moduloId: z.string(),
+  licaoId: z.string(),
+  resumo: Md,
+  quandoUsar: z.array(Md).min(1),
+  quandoEvitar: z.array(Md),
+  roteiro: z.array(Md).min(3),
+  exemplo: Md,
+  situacoes: z.array(z.string()).min(1),
+});
+export type Tecnica = z.infer<typeof Tecnica>;
+
+export const Biblioteca = z
+  .object({ situacoes: z.array(Situacao).min(1), tecnicas: z.array(Tecnica).min(1) })
+  .superRefine((b, ctx) => {
+    const sits = new Set(b.situacoes.map((s) => s.id));
+    const vistos = new Set<string>();
+    for (const t of b.tecnicas) {
+      if (vistos.has(t.id)) ctx.addIssue({ code: "custom", message: `Técnica repetida: ${t.id}` });
+      vistos.add(t.id);
+      for (const s of t.situacoes)
+        if (!sits.has(s)) ctx.addIssue({ code: "custom", message: `Técnica ${t.id} usa a situação inexistente ${s}` });
+    }
+  });
+export type Biblioteca = z.infer<typeof Biblioteca>;
+
+export const ItemKit = z.object({
+  id: z.string(),
+  titulo: z.string(),
+  descricao: z.string(),
+  moduloId: z.string(),
+  quando: z.string(),
+  modelo: Md,
+});
+export type ItemKit = z.infer<typeof ItemKit>;

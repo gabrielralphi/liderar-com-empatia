@@ -70,3 +70,24 @@ export function licaoPorId(id: string) {
   }
   return null;
 }
+
+/* ---------- Biblioteca de Técnicas e Kit do líder ---------- */
+import bibliotecaJson from "@content/tecnicas.json";
+import kitJson from "@content/kit.json";
+import { Biblioteca, ItemKit } from "./schema";
+
+export const biblioteca = Biblioteca.parse(bibliotecaJson);
+export const kit = ItemKit.array().min(1).parse(kitJson);
+export const tecnicaPorId = Object.fromEntries(biblioteca.tecnicas.map((t) => [t.id, t]));
+
+// Toda técnica aponta para uma lição que existe, e toda técnica citada num cenário tem um card.
+for (const t of biblioteca.tecnicas) {
+  const achado = licaoPorId(t.licaoId);
+  if (!achado || achado.conteudo.moduloId !== t.moduloId)
+    throw new Error(`Técnica ${t.id} aponta para a lição inexistente ${t.moduloId}/${t.licaoId}`);
+}
+for (const c of Object.values(cenarios))
+  for (const id of c.techniques)
+    if (!tecnicaPorId[id]) throw new Error(`Cenário ${c.id} cita a técnica ${id}, que não está na Biblioteca`);
+for (const k of kit)
+  if (!conteudos[k.moduloId]) throw new Error(`Modelo ${k.id} aponta para o módulo inexistente ${k.moduloId}`);
