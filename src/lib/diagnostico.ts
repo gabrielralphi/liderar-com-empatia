@@ -1,5 +1,5 @@
 import type { CompetenciaId, PerguntaDiagnostico } from "./content/schema";
-import { competenciaIds } from "./content/schema";
+import { competenciaIds } from "./content/ids";
 
 export type Respostas = Record<string, number>; // id da pergunta → 1 a 5
 export type Notas = Record<CompetenciaId, number>; // 0 a 100

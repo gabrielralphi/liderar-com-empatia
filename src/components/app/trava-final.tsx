@@ -4,11 +4,18 @@ import { Lock } from "lucide-react";
 import { useLider } from "@/components/app/lider-provider";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { conteudos, modulos } from "@/lib/content";
-import { MODULO_FINAL, moduloFinalLiberado, modulosConcluidos } from "@/lib/progresso";
+import modulosJson from "@content/modulos.json";
+import type { Modulo } from "@/lib/content/schema";
+import { type EstruturaModulo, MODULO_FINAL, moduloFinalLiberado, modulosConcluidos } from "@/lib/progresso";
 
-/** Mostra o conteúdo do Módulo 12 só depois dos outros 11. Para os demais módulos, não faz nada. */
-export function TravaFinal({ moduloId, children }: { moduloId: string; children: React.ReactNode }) {
+const modulos = modulosJson as Modulo[];
+
+/**
+ * Mostra o conteúdo do Módulo 12 só depois dos outros 11. Para os demais módulos, não faz nada.
+ * Recebe a estrutura leve dos módulos (`estruturaDosModulos()`), não o texto do curso.
+ */
+export function TravaFinal({ moduloId, estrutura, children }: { moduloId: string; estrutura: Record<string, EstruturaModulo>; children: React.ReactNode }) {
+  const conteudos = estrutura;
   const lider = useLider();
   if (moduloId !== MODULO_FINAL || moduloFinalLiberado(conteudos, lider.progresso, lider.missoes)) return <>{children}</>;
   const feitos = new Set(modulosConcluidos(conteudos, lider.progresso, lider.missoes));

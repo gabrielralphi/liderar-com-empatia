@@ -1,5 +1,5 @@
 import type { CompetenciaId, ConteudoModulo, QuestaoFinal } from "./content/schema";
-import { competenciaIds } from "./content/schema";
+import { competenciaIds } from "./content/ids";
 import type { EntradaDiario, Perfil, ProgressoLicao, RespostaQuestao, ResultadoDiagnostico, StatusMissao } from "./storage/types";
 import { MODULO_FINAL, moduloFinalLiberado, modulosConcluidos } from "./progresso";
 
