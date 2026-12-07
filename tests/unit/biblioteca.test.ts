@@ -39,6 +39,13 @@ describe("Preciso disso agora", () => {
     expect(ids("tivemos um incidente em produção e alguém errou o deploy")).toContain("postmortem-sem-culpa");
   });
 
+  it("mostra primeiro as técnicas priorizadas da situação", () => {
+    expect(ids("a Letícia e o Bruno estão discutindo de forma áspera nos PRs")[0]).toBe("conversas-cruciais");
+    expect(sugerirTecnicas({ situacaoId: "esgotamento" }, situacoes, tecnicas).tecnicas.map((t) => t.id)).toEqual(["burnout-maslach", "gestao-de-energia", "carga-cognitiva"]);
+    for (const s of situacoes)
+      expect(sugerirTecnicas({ situacaoId: s.id }, situacoes, tecnicas).tecnicas[0].id, s.id).toBe(s.prioridade[0]);
+  });
+
   it("dá no máximo 3 sugestões", () => {
     expect(ids("conflito, feedback, burnout, prazo, incidente, carreira").length).toBe(3);
   });

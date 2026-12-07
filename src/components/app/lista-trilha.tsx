@@ -3,18 +3,19 @@ import Link from "next/link";
 import { Lock } from "lucide-react";
 import { useLider } from "@/components/app/lider-provider";
 import { conteudos, modulos } from "@/lib/content";
-import { progressoModulo } from "@/lib/progresso";
+import { moduloFinalLiberado, progressoModulo } from "@/lib/progresso";
 import type { EntradaTrilha } from "@/lib/trilha";
 import { cn } from "@/lib/utils";
 
 /** Lista numerada dos módulos na ordem da trilha, com o motivo dos primeiros. */
 export function ListaTrilha({ trilha, className, links = false }: { trilha: EntradaTrilha[]; className?: string; links?: boolean }) {
   const lider = useLider();
+  const finalLiberado = moduloFinalLiberado(conteudos, lider.progresso, lider.missoes);
   return (
     <ol className={cn("space-y-3", className)}>
       {trilha.map((t, i) => {
         const m = modulos.find((x) => x.id === t.moduloId)!;
-        const ultimo = i === trilha.length - 1;
+        const ultimo = i === trilha.length - 1 && !finalLiberado;
         return (
           <li key={m.id} className="relative flex gap-4 rounded-md border border-borda bg-superficie p-4 transition-colors has-[a:hover]:border-borda-forte">
             <span
@@ -42,7 +43,7 @@ export function ListaTrilha({ trilha, className, links = false }: { trilha: Entr
                 {ultimo && <Lock aria-hidden className="size-3.5" />}
                 {m.duracaoMin} min{ultimo && " · liberado depois dos outros módulos"}
                 {links && !ultimo && !conteudos[m.id] && " · em breve"}
-                {links && conteudos[m.id] && ` · ${Math.round(progressoModulo(conteudos[m.id], lider.progresso, lider.missoes) * 100)}% feito`}
+                {links && !ultimo && conteudos[m.id] && ` · ${Math.round(progressoModulo(conteudos[m.id], lider.progresso, lider.missoes) * 100)}% feito`}
               </p>
               {t.motivo && <p className="mt-1 text-sm font-medium text-primaria">{t.motivo}</p>}
             </div>

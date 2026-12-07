@@ -26,7 +26,8 @@ export type Sugestao = { situacoes: Situacao[]; tecnicas: Tecnica[] };
 
 /**
  * "Preciso disso agora": a partir de uma situação escolhida ou de um texto livre,
- * sugere até `limite` técnicas. Situações mais prováveis pesam mais; citar a técnica pelo nome também conta.
+ * sugere até `limite` técnicas: primeiro as priorizadas de cada situação, com mais peso para a mais provável.
+ * Citar a técnica pelo nome a coloca no topo.
  */
 export function sugerirTecnicas(
   entrada: { situacaoId?: string; texto?: string },
@@ -37,11 +38,16 @@ export function sugerirTecnicas(
   const escolhida = entrada.situacaoId ? situacoes.find((s) => s.id === entrada.situacaoId) : undefined;
   const achadas = escolhida ? [escolhida] : situacoesNoTexto(entrada.texto ?? "", situacoes);
   const alvo = normalizar(entrada.texto ?? "");
-  const peso = new Map(achadas.map((s, i) => [s.id, achadas.length - i]));
   const ranqueadas = tecnicas
     .map((t, i) => {
-      let pontos = t.situacoes.reduce((soma, s) => soma + (peso.get(s) ?? 0) * (t.situacoes[0] === s ? 1.5 : 1), 0);
-      if (!escolhida && alvo && contem(alvo, t.nome.split(/[(:]/)[0].trim())) pontos += 10;
+      let pontos = 0;
+      achadas.forEach((s, ordem) => {
+        const peso = achadas.length - ordem; // a situação mais provável pesa mais
+        const rank = s.prioridade.indexOf(t.id);
+        if (rank >= 0) pontos += peso * (5 - rank);
+        else if (t.situacoes.includes(s.id)) pontos += peso;
+      });
+      if (!escolhida && alvo && contem(alvo, t.nome.split(/[(:]/)[0].trim())) pontos += 100;
       return { t, i, pontos };
     })
     .filter((x) => x.pontos > 0)

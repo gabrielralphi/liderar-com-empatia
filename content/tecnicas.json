@@ -12,6 +12,11 @@
         "falar com ele",
         "falar com ela",
         "reclamacao"
+      ],
+      "prioridade": [
+        "sbi",
+        "radical-candor",
+        "state"
       ]
     },
     {
@@ -27,6 +32,11 @@
         "tensao",
         "aspero",
         "grosseiro"
+      ],
+      "prioridade": [
+        "conversas-cruciais",
+        "sbi",
+        "thomas-kilmann"
       ]
     },
     {
@@ -43,6 +53,11 @@
         "frustrado",
         "puto",
         "explodir"
+      ],
+      "prioridade": [
+        "pausa",
+        "inteligencia-emocional",
+        "scarf"
       ]
     },
     {
@@ -59,6 +74,11 @@
         "fora do ar",
         "postmortem",
         "rollback"
+      ],
+      "prioridade": [
+        "postmortem-sem-culpa",
+        "falibilidade-do-lider",
+        "seguranca-psicologica"
       ]
     },
     {
@@ -71,6 +91,11 @@
         "reuniao individual",
         "conversa individual",
         "pauta"
+      ],
+      "prioridade": [
+        "1-1",
+        "perguntas-abertas",
+        "grow"
       ]
     },
     {
@@ -86,6 +111,11 @@
         "eu mesmo",
         "fazer sozinho",
         "autonomia"
+      ],
+      "prioridade": [
+        "niveis-de-delegacao",
+        "commanders-intent",
+        "lideranca-situacional"
       ]
     },
     {
@@ -100,6 +130,11 @@
         "rendimento",
         "nao entrega",
         "improdutivo"
+      ],
+      "prioridade": [
+        "baixa-performance",
+        "state",
+        "radical-candor"
       ]
     },
     {
@@ -117,6 +152,11 @@
         "de madrugada",
         "nao aguento",
         "energia"
+      ],
+      "prioridade": [
+        "burnout-maslach",
+        "gestao-de-energia",
+        "carga-cognitiva"
       ]
     },
     {
@@ -133,6 +173,11 @@
         "commits",
         "metrica",
         "nao da tempo"
+      ],
+      "prioridade": [
+        "dizer-nao",
+        "managing-up",
+        "dora"
       ]
     },
     {
@@ -150,6 +195,11 @@
         "update",
         "gestor",
         "chefe"
+      ],
+      "prioridade": [
+        "bluf",
+        "managing-up",
+        "daci"
       ]
     },
     {
@@ -167,6 +217,11 @@
         "desmotivada",
         "staff",
         "gestao"
+      ],
+      "prioridade": [
+        "pdi",
+        "stay-interview",
+        "carreira-em-y"
       ]
     },
     {
@@ -183,6 +238,11 @@
         "medo de falar",
         "retro",
         "introvertido"
+      ],
+      "prioridade": [
+        "seguranca-psicologica",
+        "perguntas-abertas",
+        "remoto-por-padrao"
       ]
     },
     {
@@ -197,6 +257,11 @@
         "nova lideranca",
         "comecando",
         "comecei"
+      ],
+      "prioridade": [
+        "listening-tour",
+        "plano-30-60-90",
+        "manual-do-lider"
       ]
     },
     {
@@ -211,6 +276,11 @@
         "decidir",
         "votacao",
         "consenso"
+      ],
+      "prioridade": [
+        "disagree-and-commit",
+        "daci",
+        "empatia-cognitiva"
       ]
     },
     {
@@ -225,6 +295,10 @@
         "agradecer",
         "bom trabalho",
         "mandou bem"
+      ],
+      "prioridade": [
+        "reconhecimento-especifico",
+        "sbi"
       ]
     },
     {
@@ -240,6 +314,11 @@
         "remoto",
         "assincrono",
         "reunioes demais"
+      ],
+      "prioridade": [
+        "ia-no-time",
+        "assincrono",
+        "acordos"
       ]
     }
   ],

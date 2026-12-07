@@ -256,7 +256,13 @@ export type ConteudoModulo = z.infer<typeof ConteudoModulo>;
 
 /* ---------- Biblioteca de Técnicas e Kit do líder ---------- */
 
-export const Situacao = z.object({ id: z.string(), rotulo: z.string(), palavras: z.array(z.string()).min(3) });
+export const Situacao = z.object({
+  id: z.string(),
+  rotulo: z.string(),
+  palavras: z.array(z.string()).min(3),
+  /** As técnicas que o "Preciso disso agora" mostra primeiro, em ordem. */
+  prioridade: z.array(z.string()).min(2),
+});
 export type Situacao = z.infer<typeof Situacao>;
 
 export const Tecnica = z.object({
@@ -278,6 +284,10 @@ export const Biblioteca = z
   .object({ situacoes: z.array(Situacao).min(1), tecnicas: z.array(Tecnica).min(1) })
   .superRefine((b, ctx) => {
     const sits = new Set(b.situacoes.map((s) => s.id));
+    for (const s of b.situacoes)
+      for (const id of s.prioridade)
+        if (!b.tecnicas.some((t) => t.id === id && t.situacoes.includes(s.id)))
+          ctx.addIssue({ code: "custom", message: `Situação ${s.id} prioriza ${id}, que não está marcada para ela` });
     const vistos = new Set<string>();
     for (const t of b.tecnicas) {
       if (vistos.has(t.id)) ctx.addIssue({ code: "custom", message: `Técnica repetida: ${t.id}` });

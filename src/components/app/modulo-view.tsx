@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { ArrowLeft, CircleCheck, CircleDashed, Clock, Lock, PlayCircle } from "lucide-react";
+import { ArrowLeft, CircleCheck, CircleDashed, Clock, PlayCircle } from "lucide-react";
+import { TravaFinal } from "@/components/app/trava-final";
 import { useLider } from "@/components/app/lider-provider";
 import { EmBreve } from "@/components/app/em-breve";
 import { Button } from "@/components/ui/button";
@@ -40,7 +41,7 @@ export function ModuloView({ moduloId }: { moduloId: string }) {
       {!c ? (
         <EmBreve fase={m.numero === 5 ? 2 : 3} titulo="Este módulo ainda está sendo escrito" texto="Enquanto isso, comece pelo Módulo 1: ele é a base de todos os outros." />
       ) : (
-        <>
+        <TravaFinal moduloId={moduloId}>
           <Card>
             <div className="flex items-center gap-3">
               <Progresso valor={fracao * 100} rotulo={`Módulo ${Math.round(fracao * 100)}% concluído`} />
@@ -94,12 +95,7 @@ export function ModuloView({ moduloId }: { moduloId: string }) {
               ))}
             </ul>
           </details>
-        </>
-      )}
-      {m.numero === 12 && (
-        <p className="flex items-center gap-2 text-sm text-texto-suave">
-          <Lock aria-hidden className="size-4" /> Liberado depois dos outros 11 módulos.
-        </p>
+        </TravaFinal>
       )}
     </div>
   );

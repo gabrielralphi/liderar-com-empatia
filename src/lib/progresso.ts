@@ -25,3 +25,19 @@ export function proximaLicao(c: ConteudoModulo, progresso: ProgressoLicao[], mis
   const st = c.licoes.map((l) => ({ l, s: statusLicao(l.id, progresso, missoes, l.etapa) }));
   return st.find((x) => x.s === "em-andamento" && x.l.etapa !== "missao")?.l ?? st.find((x) => x.s === "nao-iniciada")?.l ?? st.find((x) => x.s !== "concluida")?.l ?? null;
 }
+
+/** Ids dos módulos com todas as etapas concluídas. */
+export function modulosConcluidos(conteudos: Record<string, ConteudoModulo>, progresso: ProgressoLicao[], missoes: StatusMissao[]): string[] {
+  return Object.values(conteudos)
+    .filter((c) => progressoModulo(c, progresso, missoes) === 1)
+    .map((c) => c.moduloId);
+}
+
+export const MODULO_FINAL = "m12";
+export const MODULOS_PARA_RADAR_DO_MEIO = 6;
+
+/** O Módulo 12 abre quando todos os outros estão concluídos. */
+export function moduloFinalLiberado(conteudos: Record<string, ConteudoModulo>, progresso: ProgressoLicao[], missoes: StatusMissao[]): boolean {
+  const feitos = new Set(modulosConcluidos(conteudos, progresso, missoes));
+  return Object.keys(conteudos).every((id) => id === MODULO_FINAL || feitos.has(id));
+}
